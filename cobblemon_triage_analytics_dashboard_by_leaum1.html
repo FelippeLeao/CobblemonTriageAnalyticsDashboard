@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-theme="discord">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cobblemon Triage Analytics Dashboard by Leaum1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root, html[data-theme="discord"] {
+      --font-ui: "Inter", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      --bg-page: #1e1f22;
+      --bg-panel: #2b2d31;
+      --bg-elevated: #313338;
+      --bg-card: #232428;
+      --bg-input: #1e1f22;
+      --bg-body-pattern: radial-gradient(circle at 12% 0%, rgba(88, 101, 242, 0.2) 0%, #1e1f22 50%);
+      --border: #3f4147;
+      --border-strong: #5865f2;
+      --text-primary: #f2f3f5;
+      --text-secondary: #b5bac1;
+      --text-muted: #949ba4;
+      --accent-primary: #5865f2;
+      --accent-cyan: #00a8fc;
+      --accent-indigo: #5865f2;
+      --accent-emerald: #23a559;
+      --accent-amber: #f0b232;
+      --accent-rose: #f23f42;
+      --accent-sky: #38bdf8;
+      --accent-slate: #949ba4;
+      --accent-fuchsia: #e879f9;
+      --btn-primary-bg: linear-gradient(135deg, #5865f2, #4752c4);
+      --btn-primary-fg: #ffffff;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-panel: 0 8px 24px rgba(0, 0, 0, 0.3);
+      --pixel-scale: 1;
+    }
+
+    html[data-theme="pokeball"] {
+      --font-ui: "Silkscreen", "Press Start 2P", monospace;
+      --font-display: "Press Start 2P", "Silkscreen", monospace;
+      --bg-page: #211014;
+      --bg-panel: #fff8f8;
+      --bg-elevated: #f3e4e4;
+      --bg-card: #ffffff;
+      --bg-input: #f8eeee;
+      --bg-body-pattern:
+        linear-gradient(180deg, rgba(220, 38, 38, 0.88) 0%, rgba(185, 28, 28, 0.92) 48%, #18181b 48%, #18181b 52%, rgba(244, 244, 245, 0.95) 52%, rgba(228, 228, 231, 0.98) 100%);
+      --border: #18181b;
+      --border-strong: #dc2626;
+      --text-primary: #18181b;
+      --text-secondary: #3f3f46;
+      --text-muted: #52525b;
+      --accent-primary: #dc2626;
+      --accent-cyan: #2563eb;
+      --accent-indigo: #dc2626;
+      --accent-emerald: #16a34a;
+      --accent-amber: #d97706;
+      --accent-rose: #dc2626;
+      --accent-sky: #0284c7;
+      --accent-slate: #52525b;
+      --accent-fuchsia: #9333ea;
+      --btn-primary-bg: #dc2626;
+      --btn-primary-fg: #ffffff;
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 4px;
+      --shadow-panel: 4px 4px 0px #18181b;
+      --pixel-scale: 0.9;
+    }
+
+    html[data-theme="grass"] {
+      --font-ui: "Silkscreen", "Press Start 2P", monospace;
+      --font-display: "Press Start 2P", "Silkscreen", monospace;
+      --bg-page: #3b2818;
+      --bg-panel: #4a3525;
+      --bg-elevated: #5c4330;
+      --bg-card: #3d2b1e;
+      --bg-input: #2b1e15;
+      --bg-body-pattern:
+        linear-gradient(180deg, #56a8f5 0%, #7ec8ff 18%, #5ca12d 18%, #4d8a22 23%, #6e4b30 23%, #5b3e28 100%);
+      --border: #2a1c12;
+      --border-strong: #70c237;
+      --text-primary: #f4f7ec;
+      --text-secondary: #d4e3c1;
+      --text-muted: #b0c29b;
+      --accent-primary: #6ec433;
+      --accent-cyan: #38bdf8;
+      --accent-indigo: #6ec433;
+      --accent-emerald: #55d43d;
+      --accent-amber: #eab308;
+      --accent-rose: #ef4444;
+      --accent-sky: #38bdf8;
+      --accent-slate: #a3b18a;
+      --accent-fuchsia: #c084fc;
+      --btn-primary-bg: #5aa826;
+      --btn-primary-fg: #ffffff;
+      --radius-sm: 2px;
+      --radius-md: 3px;
+      --radius-lg: 4px;
+      --shadow-panel: 4px 4px 0px rgba(0, 0, 0, 0.55);
+      --pixel-scale: 0.9;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-body-pattern);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-variant-numeric: tabular-nums;
+      font-size: calc(13px * var(--pixel-scale));
+    }
+
+    html[data-theme="pokeball"] .app-shell::before,
+    html[data-theme="grass"] .app-shell::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.14;
+      background-image:
+        linear-gradient(to right, rgba(0,0,0,0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,0,0,0.45) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .app-shell {
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 16px 14px 56px;
+    }
+
+    /* Hero Banner */
+    .leaum-banner {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 2px solid var(--border-strong);
+      box-shadow: var(--shadow-panel);
+      margin-bottom: 14px;
+      min-height: 138px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      background: var(--bg-card);
+    }
+
+    .leaum-banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0.9;
+    }
+
+    .leaum-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(90deg, rgba(10, 12, 18, 0.84) 0%, rgba(10, 12, 18, 0.56) 55%, rgba(10, 12, 18, 0.78) 100%);
+    }
+
+    .leaum-banner-content, .leaum-banner-controls {
+      position: relative;
+      z-index: 2;
+    }
+
+    .leaum-banner-title {
+      font-family: var(--font-display);
+      font-size: clamp(16px, 2.2vw, 24px);
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.65);
+      line-height: 1.3;
+    }
+
+    .leaum-banner-sub {
+      font-size: 11px;
+      color: #e2e8f0;
+      margin-top: 6px;
+      text-shadow: 1px 1px 0 rgba(0,0,0,0.65);
+    }
+
+    .leaum-banner-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.65);
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-panel);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-panel);
+    }
+
+    .brand-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-size: clamp(13px, 1.4vw, 17px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--accent-primary);
+      box-shadow: 0 0 10px var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 5px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: rgba(88, 101, 242, 0.16);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .badge.custom { background: rgba(35, 165, 89, 0.2); border-color: var(--accent-emerald); color: #86efac; }
+    .badge.v-keep { background: rgba(35, 165, 89, 0.18); border-color: var(--accent-emerald); color: #4ade80; }
+    .badge.v-review { background: rgba(240, 178, 50, 0.18); border-color: var(--accent-amber); color: #fcd34d; }
+    .badge.v-release { background: rgba(242, 63, 66, 0.18); border-color: var(--accent-rose); color: #fda4af; }
+    .badge.v-trade { background: rgba(56, 189, 248, 0.18); border-color: var(--accent-sky); color: #7dd3fc; }
+    .badge.v-done { background: rgba(148, 163, 184, 0.2); border-color: var(--accent-slate); color: var(--text-secondary); }
+    .badge.cyan { background: rgba(0, 168, 252, 0.16); border-color: var(--accent-cyan); color: #67e8f9; }
+    .badge.tag { background: rgba(232, 121, 249, 0.16); border-color: var(--accent-fuchsia); color: #f5d0fe; }
+
+    html[data-theme="pokeball"] .badge { color: #18181b; }
+
+    .bool-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+
+    .bool-pill.is-true {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(34, 197, 94, 0.65);
+      color: #22c55e;
+    }
+
+    .bool-pill.is-false {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.6);
+      color: #ef4444;
+    }
+
+    .bool-sym {
+      font-size: 12px;
+      line-height: 1;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    button, .btn-like {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 7px 11px;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    button:hover, .btn-like:hover { border-color: var(--accent-primary); filter: brightness(1.06); }
+    button:active { transform: translateY(1px); }
+    button.primary { background: var(--btn-primary-bg); border-color: transparent; color: var(--btn-primary-fg); }
+    button.active { border-color: var(--accent-primary); box-shadow: inset 0 0 0 1px var(--accent-primary); }
+    button.danger { border-color: var(--accent-rose); color: var(--accent-rose); }
+    button.small { padding: 4px 7px; font-size: 10px; }
+
+    .audio-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-panel);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .panel-title { font-family: var(--font-display); font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+    .panel-meta { font-size: 11px; color: var(--text-secondary); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-panel);
+      transition: border-color 0.14s ease, transform 0.1s ease;
+    }
+
+    .kpi-card:hover { border-color: var(--kpi-color, var(--accent-primary)); transform: translateY(-1px); }
+    .kpi-card.is-active { border-color: var(--kpi-color, var(--accent-primary)); box-shadow: 0 0 0 2px var(--kpi-color, var(--accent-primary)); }
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 4px;
+      background: var(--kpi-color, var(--accent-primary));
+    }
+
+    .kpi-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); font-weight: 700; }
+    .kpi-value { font-family: var(--font-display); font-size: 20px; font-weight: 800; margin-top: 5px; }
+    .kpi-sub { font-size: 10px; color: var(--text-muted); margin-top: 3px; }
+
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 9px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 10px; font-weight: 700; color: var(--text-secondary); }
+
+    input, select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2px rgba(88, 101, 242, 0.22);
+    }
+
+    .range-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+
+    .active-filters-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(88, 101, 242, 0.16);
+      border: 1px solid var(--accent-primary);
+      color: var(--text-primary);
+    }
+
+    .filter-pill.exclude {
+      background: rgba(242, 63, 66, 0.16);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    .filter-pill button { padding: 0 2px; border: none; background: transparent; color: inherit; font-size: 13px; line-height: 1; }
+
+    .filter-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Dynamic Analytics Overview */
+    .analytics-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+      padding: 9px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--chart-cols, 3), minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    @media (max-width: 1200px) {
+      .charts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+
+    .chart-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .chart-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .chart-title-input {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      width: auto;
+      min-width: 140px;
+      flex: 1;
+    }
+
+    .chart-title-input:hover, .chart-title-input:focus {
+      border-color: var(--border);
+      background: var(--bg-input);
+    }
+
+    .chart-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .chart-controls-grid select, .chart-controls-grid input {
+      padding: 4px 6px;
+      font-size: 10px;
+    }
+
+    .chart-exclude-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 6px;
+      background: var(--bg-input);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .chart-exclude-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 230px;
+    }
+
+    canvas.chart-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .chart-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .chart-tooltip {
+      position: fixed;
+      z-index: 95;
+      pointer-events: none;
+      background: var(--bg-panel);
+      border: 2px solid var(--accent-primary);
+      color: var(--text-primary);
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      font-size: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+      display: none;
+      max-width: 240px;
+      line-height: 1.45;
+    }
+
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .columns-drawer {
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .columns-drawer.open { display: block; }
+
+    .saved-presets-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding: 9px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+    }
+
+    .visual-toggles-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .col-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .col-check input { width: auto; accent-color: var(--accent-primary); }
+
+    .order-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 6px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 8px;
+      font-size: 11px;
+      cursor: grab;
+    }
+
+    .order-item.dragging { opacity: 0.45; border-color: var(--accent-primary); }
+    .order-item.drag-over { border-color: var(--accent-emerald); }
+    .order-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .order-left span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .order-left input { width: auto; accent-color: var(--accent-primary); }
+    .order-btns { display: flex; gap: 2px; flex-shrink: 0; }
+
+    .top-scroll-track {
+      overflow-x: auto;
+      overflow-y: hidden;
+      height: 14px;
+      margin-bottom: 6px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+
+    .top-scroll-spacer { height: 1px; }
+
+    .table-wrap {
+      overflow: auto;
+      max-height: 620px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+    }
+
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 11px; }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    thead th:hover { color: var(--accent-primary); }
+    tbody tr { cursor: pointer; transition: background 0.1s ease; }
+    tbody tr:hover { background: rgba(88, 101, 242, 0.12); }
+    tbody td { padding: 7px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; vertical-align: middle; }
+
+    thead th.sticky-col, tbody td.sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 4;
+      background: var(--bg-card);
+      box-shadow: 2px 0 6px rgba(0, 0, 0, 0.28);
+    }
+
+    thead th.sticky-col { z-index: 6; background: var(--bg-elevated); }
+
+    .entity-cell { display: inline-flex; align-items: center; gap: 7px; }
+    .species-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .ball-icon { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .micro-stack { display: flex; flex-direction: column; gap: 3px; min-width: 132px; }
+    .micro-bar-row { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--text-secondary); }
+    .micro-track { flex: 1; height: 5px; border-radius: 999px; background: var(--bg-panel); overflow: hidden; border: 1px solid var(--border); }
+    .micro-fill-iv { height: 100%; background: linear-gradient(90deg, #38bdf8, #818cf8); }
+    .micro-fill-ev { height: 100%; background: linear-gradient(90deg, #22c55e, #a3e635); }
+    .scale-pill-bar { display: flex; align-items: center; gap: 6px; }
+    .scale-track { flex: 1; height: 6px; border-radius: 999px; background: var(--bg-panel); overflow: hidden; border: 1px solid var(--border); }
+    .scale-fill { height: 100%; background: linear-gradient(90deg, #22d3ee, #c084fc); }
+    .dmax-meter { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; }
+    .dmax-dots { display: inline-flex; gap: 2px; }
+    .dmax-dot { width: 5px; height: 9px; border-radius: 2px; background: var(--border); }
+    .dmax-dot.on { background: var(--accent-rose); }
+    .dmax-dot.gmax { background: var(--accent-fuchsia); }
+
+    .inline-verdict-select { padding: 4px 6px; font-size: 10px; width: auto; min-width: 146px; }
+    .pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 11px; }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.72);
+      display: none;
+      justify-content: flex-end;
+      z-index: 60;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: min(640px, 100vw);
+      height: 100%;
+      background: var(--bg-panel);
+      border-left: 2px solid var(--border-strong);
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 7px; }
+    .kv-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 7px 9px; }
+    .kv-key { font-size: 9px; color: var(--text-muted); text-transform: uppercase; }
+    .kv-val { font-size: 11px; font-weight: 600; margin-top: 2px; word-break: break-word; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-panel);
+      border: 2px solid var(--accent-primary);
+      color: var(--text-primary);
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      font-weight: 700;
+      z-index: 90;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Hero Banner -->
+    <section class="leaum-banner" aria-label="Dashboard Header Banner">
+      <img id="bannerBgImg" class="leaum-banner-bg" src="" alt="Leaum1 Dashboard Banner" />
+      <div class="leaum-banner-content">
+        <div class="leaum-banner-title">Cobblemon Triage Analytics Dashboard by Leaum1</div>
+        <div class="leaum-banner-sub">Customizable Banner · 3 Themes &amp; Web Audio Engine · Visual Boolean Badges · Dynamic Analytics &amp; Exclusions</div>
+      </div>
+      <div class="leaum-banner-controls">
+        <label class="btn-like small" for="bannerFileInput">Upload Banner</label>
+        <input id="bannerFileInput" type="file" accept="image/*" hidden />
+        <input id="bannerUrlInput" type="url" placeholder="Paste banner URL..." style="width:165px;padding:4px 7px;font-size:10px;" />
+        <button id="applyBannerUrlBtn" type="button" class="small primary">Set URL</button>
+        <button id="clearBannerBtn" type="button" class="small danger">Reset</button>
+      </div>
+    </section>
+
+    <!-- Top Toolbar -->
+    <header class="topbar">
+      <div>
+        <div class="brand-title">
+          <span class="brand-dot"></span>
+          <span>Storage Triage Console</span>
+          <span id="datasetBadge" class="badge">Sample Dataset (60 Pokémon)</span>
+        </div>
+        <div class="brand-sub">5-Verdict Triage · 58 CSV Fields · Separate Shiny &amp; Alpha Summarizers · RFC-4180 CSV/JSON I/O</div>
+      </div>
+      <div class="toolbar-actions">
+        <select id="themeSelect" style="width:auto;min-width:165px;" aria-label="Select Visual Theme">
+          <option value="discord">Theme: Discord Dark</option>
+          <option value="pokeball">Theme: Poké Ball (Red)</option>
+          <option value="grass">Theme: Grass Block (MC)</option>
+        </select>
+        <div class="audio-group" aria-label="Audio Controls">
+          <button id="sfxToggleBtn" type="button" class="small active">SFX: ON</button>
+          <button id="musicToggleBtn" type="button" class="small">Music: OFF</button>
+          <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.5" style="width:68px;padding:0;" title="Audio Volume" aria-label="Audio Volume" />
+        </div>
+        <label class="btn-like" for="csvFileInput">Import CSV/JSON</label>
+        <input id="csvFileInput" type="file" accept=".csv,.json,text/csv,application/json" hidden />
+        <button id="exportCsvBtn" type="button">Export CSV</button>
+        <button id="exportJsonBtn" type="button">Export JSON</button>
+        <button id="resetSampleBtn" type="button" class="primary">Reset Sample</button>
+      </div>
+    </header>
+
+    <!-- KPI Grid (includes separate Shiny & Alpha) -->
+    <section id="kpiGrid" class="kpi-grid" aria-label="Verdict & Specimen Counters"></section>
+
+    <!-- Filters Panel -->
+    <section class="panel" aria-label="Filters">
+      <div class="panel-header">
+        <div class="panel-title">Multi-Facet Triage Filters</div>
+        <div id="matchedSummary" class="panel-meta">Showing 60 of 60 specimens</div>
+      </div>
+
+      <div id="presetRow" class="preset-row">
+        <button type="button" data-preset="ALL" class="active">All Specimens</button>
+        <button type="button" data-preset="KEEP">KEEP</button>
+        <button type="button" data-preset="REVIEW">REVIEW</button>
+        <button type="button" data-preset="RELEASE">RELEASE</button>
+        <button type="button" data-preset="Trade / Sell">Trade / Sell</button>
+        <button type="button" data-preset="Released / Sold / Traded">Released / Sold / Traded</button>
+        <button type="button" data-preset="SHINY">Shiny</button>
+        <button type="button" data-preset="ALPHA">Alpha</button>
+        <button type="button" data-preset="GMAX_DMAX">Dynamax / G-Max</button>
+        <button type="button" data-preset="SKINNED">Has Skin</button>
+      </div>
+
+      <div class="filter-grid">
+        <div class="field">
+          <label for="fSearch">Search (Species, UUID, OT, Reason)</label>
+          <input id="fSearch" type="text" placeholder="e.g. Umbreon, G-Max, OT_Aria..." />
+        </div>
+        <div class="field">
+          <label for="fVerdict">Verdict (5 Options)</label>
+          <select id="fVerdict">
+            <option value="">All Verdicts</option>
+            <option value="KEEP">KEEP</option>
+            <option value="REVIEW">REVIEW</option>
+            <option value="RELEASE">RELEASE</option>
+            <option value="Trade / Sell">Trade / Sell</option>
+            <option value="Released / Sold / Traded">Released / Sold / Traded</option>
+          </select>
+        </div>
+        <div class="field"><label for="fSpecies">Species</label><select id="fSpecies"><option value="">All</option></select></div>
+        <div class="field"><label for="fForm">Form</label><select id="fForm"><option value="">All</option></select></div>
+        <div class="field"><label for="fGender">Gender</label><select id="fGender"><option value="">All</option></select></div>
+        <div class="field"><label for="fFertility">FertilityStatus</label><select id="fFertility"><option value="">All</option></select></div>
+        <div class="field">
+          <label for="fTradeable">Tradeable</label>
+          <select id="fTradeable"><option value="">All</option><option value="true">True</option><option value="false">False</option></select>
+        </div>
+        <div class="field"><label for="fAbility">Ability</label><select id="fAbility"><option value="">All</option></select></div>
+        <div class="field">
+          <label for="fHa">HasHiddenAbility</label>
+          <select id="fHa"><option value="">All</option><option value="true">True</option><option value="false">False</option></select>
+        </div>
+        <div class="field">
+          <label for="fShiny">IsShiny</label>
+          <select id="fShiny"><option value="">All</option><option value="true">True</option><option value="false">False</option></select>
+        </div>
+        <div class="field">
+          <label for="fAlpha">IsAlpha</label>
+          <select id="fAlpha"><option value="">All</option><option value="true">True</option><option value="false">False</option></select>
+        </div>
+        <div class="field"><label for="fOrigNature">Original Nature</label><select id="fOrigNature"><option value="">All</option></select></div>
+        <div class="field"><label for="fMintedNature">Minted Nature</label><select id="fMintedNature"><option value="">All</option></select></div>
+        <div class="field"><label for="fBall">CaughtBall</label><select id="fBall"><option value="">All</option></select></div>
+        <div class="field"><label for="fTeraType">TeraType</label><select id="fTeraType"><option value="">All</option></select></div>
+        <div class="field"><label for="fHiddenPower">HiddenPowerType</label><select id="fHiddenPower"><option value="">All</option></select></div>
+        <div class="field">
+          <label for="fHasDynamax">HasDynamaxFactor</label>
+          <select id="fHasDynamax"><option value="">All</option><option value="true">True</option><option value="false">False</option></select>
+        </div>
+        <div class="field"><label for="fDynamaxFactor">DynamaxFactor</label><select id="fDynamaxFactor"><option value="">All</option></select></div>
+        <div class="field">
+          <label for="fHasGmax">HasGigantamaxFactor</label>
+          <select id="fHasGmax"><option value="">All</option><option value="true">True</option><option value="false">False</option></select>
+        </div>
+        <div class="field">
+          <label for="fHasSkin">HasSkin</label>
+          <select id="fHasSkin"><option value="">All</option><option value="true">True</option><option value="false">False</option></select>
+        </div>
+        <div class="field"><label for="fSkinType">SkinType</label><select id="fSkinType"><option value="">All</option></select></div>
+        <div class="field">
+          <label for="fHasHeldItem">HasHeldItem</label>
+          <select id="fHasHeldItem"><option value="">All</option><option value="true">True</option><option value="false">False</option></select>
+        </div>
+        <div class="field"><label for="fHeldItem">HeldItem</label><select id="fHeldItem"><option value="">All</option></select></div>
+        <div class="field">
+          <label for="fPasture">IsInPasture</label>
+          <select id="fPasture"><option value="">All</option><option value="true">True</option><option value="false">False</option></select>
+        </div>
+        <div class="field"><label for="fMarks">EarnedMarks</label><select id="fMarks"><option value="">All</option></select></div>
+        <div class="field"><label for="fPerfectIv">PerfectIvCount</label><select id="fPerfectIv"><option value="">All</option></select></div>
+        <div class="field">
+          <label>Level (Min - Max)</label>
+          <div class="range-pair"><input id="fLevelMin" type="number" min="1" max="100" placeholder="Min" /><input id="fLevelMax" type="number" min="1" max="100" placeholder="Max" /></div>
+        </div>
+        <div class="field">
+          <label>IV Total (Min - Max)</label>
+          <div class="range-pair"><input id="fIvMin" type="number" min="0" max="186" placeholder="Min" /><input id="fIvMax" type="number" min="0" max="186" placeholder="Max" /></div>
+        </div>
+        <div class="field">
+          <label>EV Total (Min - Max)</label>
+          <div class="range-pair"><input id="fEvMin" type="number" min="0" max="510" placeholder="Min" /><input id="fEvMax" type="number" min="0" max="510" placeholder="Max" /></div>
+        </div>
+        <div class="field">
+          <label>Scale Modifier (Min - Max)</label>
+          <div class="range-pair"><input id="fScaleModMin" type="number" step="0.05" placeholder="Min" /><input id="fScaleModMax" type="number" step="0.05" placeholder="Max" /></div>
+        </div>
+        <div class="field">
+          <label>Base Scale (Min - Max)</label>
+          <div class="range-pair"><input id="fBaseScaleMin" type="number" step="0.05" placeholder="Min" /><input id="fBaseScaleMax" type="number" step="0.05" placeholder="Max" /></div>
+        </div>
+        <div class="field">
+          <label>Effective Scale (Min - Max)</label>
+          <div class="range-pair"><input id="fScaleMin" type="number" step="0.05" placeholder="Min" /><input id="fScaleMax" type="number" step="0.05" placeholder="Max" /></div>
+        </div>
+      </div>
+
+      <div id="activeFiltersBar" class="active-filters-bar"></div>
+
+      <div class="filter-footer">
+        <div class="panel-meta">Manual verdict edits persist in localStorage. Shift+Click, Alt+Click, or Right-Click any chart bar to exclude a group.</div>
+        <button id="clearFiltersBtn" type="button">Clear All Filters</button>
+      </div>
+    </section>
+
+    <!-- Dynamic Analytics Overview -->
+    <section class="panel" aria-label="Dynamic Analytics Overview">
+      <div class="panel-header">
+        <div class="panel-title">Dynamic Analytics Overview</div>
+        <div class="panel-meta">Add/Duplicate/Remove Charts · Exclude Groups per Chart · Click Bar to Filter · Shift/Alt/Right-Click to Exclude</div>
+      </div>
+      <div class="analytics-toolbar">
+        <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;">
+          <button id="addChartBtn" type="button" class="primary small">+ Add Chart</button>
+          <button id="resetChartsBtn" type="button" class="small">Reset Default Charts</button>
+          <button id="clearAllChartExclusionsBtn" type="button" class="small danger">Clear All Exclusions</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;">
+          <label for="chartGridCols" class="panel-meta">Grid Columns:</label>
+          <select id="chartGridCols" style="width:auto;min-width:90px;">
+            <option value="1">1 Col</option>
+            <option value="2">2 Cols</option>
+            <option value="3" selected>3 Cols</option>
+            <option value="4">4 Cols</option>
+          </select>
+        </div>
+      </div>
+      <div id="chartsGrid" class="charts-grid"></div>
+    </section>
+
+    <!-- Specimens & Species Summary -->
+    <section class="panel" aria-label="Listings & Species Summary">
+      <div class="panel-header">
+        <div class="tabs">
+          <button id="tabSpecimens" class="tab-btn active" type="button">Specimens (58 Fields)</button>
+          <button id="tabSummary" class="tab-btn" type="button">Species Summary</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button id="toggleColumnsBtn" type="button">Columns, Visuals &amp; Saved Presets</button>
+          <span class="panel-meta">Click row for 58-field inspector</span>
+        </div>
+      </div>
+
+      <div id="columnsDrawer" class="columns-drawer" aria-label="Column Manager">
+        <div class="saved-presets-bar">
+          <strong style="font-size:11px;">Saved Presets:</strong>
+          <select id="savedPresetSelect" style="width:auto;min-width:170px;"></select>
+          <button id="loadSavedPresetBtn" type="button" class="small">Load</button>
+          <button id="deleteSavedPresetBtn" type="button" class="small danger">Delete</button>
+          <input id="newPresetName" type="text" placeholder="Preset name..." style="width:auto;min-width:140px;" />
+          <button id="savePresetBtn" type="button" class="small primary">Save Preset</button>
+        </div>
+
+        <div class="visual-toggles-bar">
+          <label class="col-check"><input type="checkbox" id="visSprites" checked /><span>Species Sprites</span></label>
+          <label class="col-check"><input type="checkbox" id="visBalls" checked /><span>Ball Icons</span></label>
+          <label class="col-check"><input type="checkbox" id="visBoolIcons" checked /><span>Boolean Icons (✔/✖)</span></label>
+          <label class="col-check"><input type="checkbox" id="visIvEv" checked /><span>IV/EV Bars</span></label>
+          <label class="col-check"><input type="checkbox" id="visScale" checked /><span>Scale Bar</span></label>
+          <label class="col-check"><input type="checkbox" id="visDmax" checked /><span>Dynamax/G-Max Meter</span></label>
+          <label class="col-check"><input type="checkbox" id="visQuickVerdict" checked /><span>Inline Verdict Override</span></label>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <div class="panel-title">Column Visibility &amp; Ordering <span id="visibleColsCount" class="panel-meta"></span></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="small" data-col-preset="compact">Compact</button>
+            <button type="button" class="small" data-col-preset="analytics">Analytics</button>
+            <button type="button" class="small" data-col-preset="scale">Scale &amp; Skin</button>
+            <button type="button" class="small" data-col-preset="all">All 58 Fields</button>
+          </div>
+        </div>
+        <div id="orderList" class="order-list"></div>
+      </div>
+
+      <div id="specimensView">
+        <div id="topScrollTrack" class="top-scroll-track" aria-hidden="true">
+          <div id="topScrollSpacer" class="top-scroll-spacer"></div>
+        </div>
+        <div id="tableWrap" class="table-wrap">
+          <table>
+            <thead><tr id="specimensHead"></tr></thead>
+            <tbody id="specimensBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <div id="pageInfo" class="panel-meta"></div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="pageSizeSelect" style="width:auto;">
+              <option value="15">15 / page</option>
+              <option value="25" selected>25 / page</option>
+              <option value="50">50 / page</option>
+              <option value="100">100 / page</option>
+            </select>
+            <button id="prevPageBtn" type="button">Prev</button>
+            <button id="nextPageBtn" type="button">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="summaryView" style="display:none;">
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="summaryHead"></tr></thead>
+            <tbody id="summaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 58-Field Specimen Inspector Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Specimen Inspector">
+    <div class="drawer">
+      <div class="drawer-header">
+        <div class="entity-cell">
+          <img id="drawerSpeciesIcon" class="species-icon" style="width:48px;height:48px;" alt="" />
+          <div>
+            <h2 id="drawerTitle" style="margin:0;font-size:16px;">Species</h2>
+            <div id="drawerSubtitle" class="panel-meta"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="drawerPrevBtn" type="button" class="small">Prev</button>
+          <button id="drawerNextBtn" type="button" class="small">Next</button>
+          <button id="closeDrawerBtn" type="button" class="small">Close</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <label for="drawerVerdictSelect" class="panel-meta" style="font-weight:700;">Manual Verdict Override:</label>
+        <select id="drawerVerdictSelect" style="width:auto;min-width:210px;">
+          <option value="KEEP">KEEP</option>
+          <option value="REVIEW">REVIEW</option>
+          <option value="RELEASE">RELEASE</option>
+          <option value="Trade / Sell">Trade / Sell</option>
+          <option value="Released / Sold / Traded">Released / Sold / Traded</option>
+        </select>
+      </div>
+      <div id="drawerFields" class="kv-grid"></div>
+    </div>
+  </div>
+
+  <div id="chartTooltip" class="chart-tooltip"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const VERDICTS = ["KEEP", "REVIEW", "RELEASE", "Trade / Sell", "Released / Sold / Traded"];
+
+    const CSV_COLUMNS = [
+      "Box", "Slot", "UUID", "Species", "Form", "Level", "Gender", "IsUnbreedable",
+      "FertilityStatus", "Tradeable", "Ability", "HasHiddenAbility", "IsShiny", "IsAlpha",
+      "Original Nature", "Minted Nature", "Size", "SizeUnit", "SizeModifiers",
+      "Effective Scale", "Scale Modifier", "Base Scale", "TeraType", "HiddenPowerType",
+      "HasDynamaxFactor", "DynamaxFactor", "HasGigantamaxFactor", "HasHiddenAbility.1",
+      "PossibleSpeciesAbilities", "HasSkin", "SkinType", "HasHeldItem", "HeldItem",
+      "IsInPasture", "PerfectIvCount", "BaseIvs", "hpIv", "atkIv", "defIv", "spaIv",
+      "spdIv", "speIv", "IvTotal", "BaseEvs", "hpEv", "atkEv", "defEv", "spaEv",
+      "spdEv", "speEv", "EvTotal", "CaughtBall", "EarnedMarks", "OriginalTrainer",
+      "Aspects", "IsTradeable", "Verdict", "Reason"
+    ];
+
+    const BOOLEAN_COLUMNS = new Set([
+      "IsUnbreedable", "Tradeable", "HasHiddenAbility", "IsShiny", "IsAlpha",
+      "HasDynamaxFactor", "HasGigantamaxFactor", "HasHiddenAbility.1",
+      "HasSkin", "HasHeldItem", "IsInPasture", "IsTradeable"
+    ]);
+
+    const COMPUTED_DIMENSIONS = [
+      { key: "__shinyAlpha", label: "Computed: Shiny/Alpha Trait" },
+      { key: "__ivTier", label: "Computed: IV Tier" },
+      { key: "__levelTier", label: "Computed: Level Tier" },
+      { key: "__scaleTier", label: "Computed: Effective Scale Tier" },
+      { key: "__gmaxDmax", label: "Computed: Dynamax/G-Max Status" }
+    ];
+
+    const DEFAULT_COLUMN_ORDER = [
+      "Box", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "SkinType",
+      "CaughtBall", "HasHiddenAbility", "IsInPasture", "PerfectIvCount",
+      "IvTotal", "EvTotal", "Effective Scale", "HeldItem", "Reason"
+    ];
+
+    const COLUMN_PRESETS = {
+      compact: {
+        order: ["Box", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "CaughtBall", "IvTotal"],
+        visible: ["Box", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "CaughtBall", "IvTotal"]
+      },
+      analytics: { order: DEFAULT_COLUMN_ORDER, visible: DEFAULT_COLUMN_ORDER },
+      scale: {
+        order: ["Box", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "HasSkin", "SkinType", "Base Scale", "Scale Modifier", "Effective Scale", "HasDynamaxFactor", "DynamaxFactor", "HasGigantamaxFactor"],
+        visible: ["Box", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "HasSkin", "SkinType", "Base Scale", "Scale Modifier", "Effective Scale", "DynamaxFactor", "HasGigantamaxFactor"]
+      },
+      all: { order: ["Visuals", ...CSV_COLUMNS], visible: ["Visuals", ...CSV_COLUMNS] }
+    };
+
+    const DEX_NUMBERS = {
+      Charizard: 6, Umbreon: 197, Sylveon: 700, Garchomp: 445, Dragapult: 887,
+      Corviknight: 823, Gengar: 94, Lucario: 448, Eevee: 133, Gardevoir: 282,
+      Metagross: 376, Volcarona: 637, "Iron Valiant": 1006, "Flutter Mane": 987,
+      Dragonite: 149, Toxapex: 748, Kingambit: 983, Ceruledge: 937, Tinkaton: 959,
+      Lapras: 131, Snorlax: 143, Rotom: 479, Arcanine: 59, Zoroark: 571,
+      Rayquaza: 384, Miraidon: 1007, Meowscarada: 908, Skeledirge: 911,
+      Quaquaval: 914, Mimikyu: 778
+    };
+
+    const STORAGE_KEY_VERDICTS = "cobblemon_triage_verdicts_v6";
+    const STORAGE_KEY_PRESETS = "cobblemon_triage_col_presets_v6";
+    const STORAGE_KEY_STATE = "cobblemon_triage_col_state_v6";
+    const STORAGE_KEY_ANALYTICS = "cobblemon_triage_analytics_v3";
+    const STORAGE_KEY_THEME = "cobblemon_triage_theme_v2";
+    const STORAGE_KEY_BANNER = "cobblemon_triage_banner_v2";
+
+    /* Theme Audio Engine (Web Audio API) */
+    const ThemeAudio = (() => {
+      let ctx = null;
+      let sfxEnabled = true;
+      let musicEnabled = false;
+      let volume = 0.5;
+      let musicTimer = null;
+      let stepIdx = 0;
+
+      const TRACKS = {
+        pokeball: { wave: "square", tempoMs: 220, notes: [261.63, 329.63, 392.0, 523.25, 392.0, 329.63, 293.66, 392.0, 261.63, 392.0, 440.0, 523.25] },
+        grass: { wave: "triangle", tempoMs: 460, notes: [392.0, 440.0, 493.88, 392.0, 329.63, 392.0, 293.66, 329.63, 261.63, 329.63] },
+        discord: { wave: "sine", tempoMs: 380, notes: [220.0, 261.63, 329.63, 392.0, 329.63, 261.63, 246.94, 293.66] }
+      };
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+        return ctx;
+      }
+
+      function playTone(freq, dur, wave, gainBase) {
+        if (!sfxEnabled || volume <= 0) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, c.currentTime);
+        const peak = gainBase * volume;
+        g.gain.setValueAtTime(Math.max(0.0005, peak), c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + dur);
+        osc.connect(g);
+        g.connect(c.destination);
+        osc.start();
+        osc.stop(c.currentTime + dur);
+      }
+
+      function playSfx(kind, theme) {
+        const t = theme || document.documentElement.dataset.theme || "discord";
+        if (t === "pokeball") {
+          if (kind === "theme") { playTone(523.25, 0.08, "square", 0.06); setTimeout(() => playTone(783.99, 0.14, "square", 0.06), 80); }
+          else if (kind === "exclude") playTone(220, 0.1, "square", 0.05);
+          else playTone(740, 0.055, "square", 0.045);
+        } else if (t === "grass") {
+          if (kind === "theme") { playTone(329.63, 0.09, "triangle", 0.08); setTimeout(() => playTone(493.88, 0.16, "triangle", 0.08), 90); }
+          else if (kind === "exclude") playTone(260, 0.09, "triangle", 0.07);
+          else playTone(440, 0.065, "triangle", 0.065);
+        } else {
+          if (kind === "theme") { playTone(523.25, 0.1, "sine", 0.055); setTimeout(() => playTone(659.25, 0.15, "sine", 0.05), 95); }
+          else if (kind === "exclude") playTone(330, 0.08, "sine", 0.045);
+          else playTone(620, 0.045, "sine", 0.035);
+        }
+      }
+
+      function startMusic(theme) {
+        stopMusic();
+        const c = ensureCtx();
+        if (!c) return;
+        const tr = TRACKS[theme] || TRACKS.discord;
+        musicTimer = setInterval(() => {
+          if (!musicEnabled || volume <= 0) return;
+          const note = tr.notes[stepIdx % tr.notes.length];
+          stepIdx++;
+          const osc = c.createOscillator();
+          const g = c.createGain();
+          osc.type = tr.wave;
+          osc.frequency.setValueAtTime(note, c.currentTime);
+          const base = tr.wave === "square" ? 0.022 : 0.04;
+          g.gain.setValueAtTime(Math.max(0.0004, base * volume), c.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + (tr.tempoMs / 1000) * 0.85);
+          osc.connect(g);
+          g.connect(c.destination);
+          osc.start();
+          osc.stop(c.currentTime + (tr.tempoMs / 1000) * 0.9);
+        }, tr.tempoMs);
+      }
+
+      function stopMusic() {
+        if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+      }
+
+      return {
+        playSfx,
+        setVolume: (v) => { volume = Math.min(1, Math.max(0, Number(v) || 0)); },
+        setSfx: (v) => { sfxEnabled = Boolean(v); return sfxEnabled; },
+        getSfx: () => sfxEnabled,
+        setMusic: (v, theme) => {
+          musicEnabled = Boolean(v);
+          if (musicEnabled) startMusic(theme);
+          else stopMusic();
+          return musicEnabled;
+        },
+        getMusic: () => musicEnabled,
+        restartIfPlaying: (theme) => { if (musicEnabled) startMusic(theme); }
+      };
+    })();
+
+    function getDefaultBannerSvg(theme) {
+      if (theme === "pokeball") {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200"><rect width="1200" height="100" fill="#dc2626"/><rect y="100" width="1200" height="100" fill="#f8fafc"/><rect y="90" width="1200" height="20" fill="#18181b"/><circle cx="1050" cy="100" r="42" fill="#f8fafc" stroke="#18181b" stroke-width="12"/><circle cx="1050" cy="100" r="16" fill="#facc15" stroke="#18181b" stroke-width="6"/></svg>`;
+        return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+      }
+      if (theme === "grass") {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200"><rect width="1200" height="72" fill="#6ec433"/><rect y="72" width="1200" height="16" fill="#4f9421"/><rect y="88" width="1200" height="112" fill="#7c5635"/><g fill="#593b22" opacity="0.65"><rect x="60" y="110" width="32" height="18"/><rect x="240" y="140" width="38" height="20"/><rect x="520" y="116" width="28" height="16"/><rect x="810" y="138" width="40" height="20"/><rect x="1040" y="112" width="34" height="18"/></g></svg>`;
+        return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+      }
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200"><defs><linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5865f2"/><stop offset="55%" stop-color="#2b2d31"/><stop offset="100%" stop-color="#1e1f22"/></linearGradient></defs><rect width="1200" height="200" fill="url(#d)"/><circle cx="1040" cy="95" r="115" fill="#00a8fc" opacity="0.14"/><circle cx="140" cy="170" r="90" fill="#5865f2" opacity="0.22"/></svg>`;
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+    }
+
+    function applyBanner() {
+      const img = document.getElementById("bannerBgImg");
+      if (!img) return;
+      let saved = "";
+      try { saved = localStorage.getItem(STORAGE_KEY_BANNER) || ""; } catch {}
+      const theme = document.documentElement.dataset.theme || "discord";
+      img.onerror = () => { img.onerror = null; img.src = getDefaultBannerSvg(theme); };
+      img.src = saved || getDefaultBannerSvg(theme);
+    }
+
+    function applyTheme(theme, playSound = false) {
+      const valid = ["discord", "pokeball", "grass"].includes(theme) ? theme : "discord";
+      document.documentElement.dataset.theme = valid;
+      const sel = document.getElementById("themeSelect");
+      if (sel) sel.value = valid;
+      try { localStorage.setItem(STORAGE_KEY_THEME, valid); } catch {}
+      applyBanner();
+      ThemeAudio.restartIfPlaying(valid);
+      if (playSound) ThemeAudio.playSfx("theme", valid);
+      renderAnalyticsCards();
+    }
+
+    function createRng(seed) {
+      let s = seed >>> 0;
+      return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    }
+
+    function toNum(v, fallback = 0) { const n = Number(v); return Number.isFinite(n) ? n : fallback; }
+    function toBool(v) {
+      if (typeof v === "boolean") return v;
+      const s = String(v ?? "").trim().toLowerCase();
+      return s === "true" || s === "1" || s === "yes";
+    }
+
+    function normalizeVerdict(v) {
+      const s = String(v ?? "").trim();
+      if (VERDICTS.includes(s)) return s;
+      const low = s.toLowerCase();
+      if (low === "keep") return "KEEP";
+      if (low === "review") return "REVIEW";
+      if (low === "release") return "RELEASE";
+      if (low.includes("trade") && low.includes("sell")) return "Trade / Sell";
+      if (low.includes("released") || low.includes("sold") || low.includes("traded")) return "Released / Sold / Traded";
+      return "REVIEW";
+    }
+
+    function verdictBadgeClass(v) {
+      if (v === "KEEP") return "v-keep";
+      if (v === "RELEASE") return "v-release";
+      if (v === "Trade / Sell") return "v-trade";
+      if (v === "Released / Sold / Traded") return "v-done";
+      return "v-review";
+    }
+
+    function renderBooleanBadge(val) {
+      return toBool(val)
+        ? `<span class="bool-pill is-true" title="true" aria-label="true"><span class="bool-sym">✔</span><span>TRUE</span></span>`
+        : `<span class="bool-pill is-false" title="false" aria-label="false"><span class="bool-sym">✖</span><span>FALSE</span></span>`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function getSpeciesSpriteUrl(species, isShiny) {
+      const dex = DEX_NUMBERS[String(species || "").trim()];
+      if (!dex) return "";
+      return isShiny
+        ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/${dex}.png`
+        : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${dex}.png`;
+    }
+
+    function renderFallbackSpeciesSvgDataUri(species, isShiny) {
+      const initials = String(species || "?").trim().slice(0, 2).toUpperCase();
+      const bg = isShiny ? "#312e81" : "#1e293b";
+      const fg = isShiny ? "#67e8f9" : "#e2e8f0";
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="${bg}"/><text x="16" y="21" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="${fg}">${initials}</text></svg>`;
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+    }
+
+    function renderBallSvg(ballName) {
+      const b = String(ballName || "").toLowerCase();
+      let top = "#ef4444", accent = "#f8fafc";
+      if (b.includes("great")) { top = "#2563eb"; accent = "#ef4444"; }
+      else if (b.includes("ultra")) { top = "#1e293b"; accent = "#facc15"; }
+      else if (b.includes("luxury")) { top = "#111827"; accent = "#f59e0b"; }
+      else if (b.includes("moon")) { top = "#312e81"; accent = "#facc15"; }
+      else if (b.includes("premier")) { top = "#f8fafc"; accent = "#ef4444"; }
+      else if (b.includes("beast")) { top = "#1d4ed8"; accent = "#22d3ee"; }
+      return `<svg class="ball-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+        <path d="M2 12 A10 10 0 0 1 22 12 Z" fill="${top}"/>
+        <line x1="2" y1="12" x2="22" y2="12" stroke="#0f172a" stroke-width="2.2"/>
+        <circle cx="12" cy="12" r="3.5" fill="${accent}" stroke="#0f172a" stroke-width="2"/>
+      </svg>`;
+    }
+
+    function generateSyntheticSample60() {
+      const rng = createRng(20261218);
+      const speciesList = Object.keys(DEX_NUMBERS);
+      const balls = ["Poke Ball", "Great Ball", "Ultra Ball", "Luxury Ball", "Moon Ball", "Premier Ball", "Beast Ball"];
+      const natures = ["Adamant", "Modest", "Timid", "Jolly", "Bold", "Impish", "Calm", "Careful"];
+      const teraTypes = ["Fire", "Water", "Fairy", "Steel", "Ghost", "Dragon", "Ground", "Electric"];
+      const hpTypes = ["Ice", "Fire", "Ground", "Electric", "Rock", "Fighting"];
+      const items = ["None", "Leftovers", "Choice Specs", "Choice Band", "Heavy-Duty Boots", "Life Orb", "Focus Sash"];
+      const marks = ["None", "Mightiest Mark", "Destiny Mark", "Cloudy Mark", "Dawn Mark"];
+      const trainers = ["OT_Aria", "OT_Kael", "OT_Nova", "OT_Soren", "OT_Lyra"];
+      const skinTypes = ["none", "none", "none", "skin-digitalexpedition-upgrade", "skin-animeallstars", "skin-bundle-clockwork", "skin-halloween2025"];
+      const pick = (arr) => arr[Math.floor(rng() * arr.length)];
+
+      return Array.from({ length: 60 }, (_, i) => {
+        const species = speciesList[i % speciesList.length];
+        const box = Math.floor(i / 12) + 1;
+        const slot = (i % 12) + 1;
+        const level = 35 + Math.floor(rng() * 66);
+        const gender = ["Rotom", "Metagross", "Rayquaza", "Miraidon"].includes(species) ? "GENDERLESS" : (rng() < 0.5 ? "MALE" : "FEMALE");
+        const ivs = Array.from({ length: 6 }, () => Math.floor(rng() * 32));
+        if (i % 6 === 0) { ivs[0] = 31; ivs[1] = 31; ivs[5] = 31; }
+        const [hpIv, atkIv, defIv, spaIv, spdIv, speIv] = ivs;
+        const ivTotal = ivs.reduce((a, b) => a + b, 0);
+        const perfectIvCount = ivs.filter((v) => v === 31).length;
+        const evs = Array.from({ length: 6 }, () => Math.floor(rng() * 5) * 63);
+        const [hpEv, atkEv, defEv, spaEv, spdEv, speEv] = evs;
+        const evTotal = evs.reduce((a, b) => a + b, 0);
+        const isShiny = rng() < 0.18;
+        const isAlpha = rng() < 0.2;
+        const hasHa = rng() < 0.34;
+        const origNature = pick(natures);
+        const mintedNature = rng() < 0.32 ? pick(natures) : "None";
+        const baseScale = Number((0.75 + rng() * 0.65).toFixed(2));
+        const scaleMod = Number((isAlpha ? 1.25 + rng() * 0.45 : 0.75 + rng() * 0.55).toFixed(2));
+        const effectiveScale = Number((baseScale * scaleMod).toFixed(2));
+        const hasDyn = rng() < 0.54;
+        const dynFactor = hasDyn ? Math.floor(1 + rng() * 10) : 0;
+        const hasGmax = hasDyn && rng() < 0.25;
+        const skinType = pick(skinTypes);
+        const hasSkin = skinType !== "none";
+        const heldItem = pick(items);
+        const hasHeldItem = heldItem !== "None";
+        const earnedMarks = pick(marks);
+        const fertility = ["FERTILE", "LOW_FERTILITY", "STERILE"][i % 3];
+        const isUnbreedable = fertility === "STERILE" || gender === "GENDERLESS";
+        const tradeable = i % 10 !== 0;
+        const isInPasture = i % 4 === 0;
+        const verdict = VERDICTS[i % 5];
+        let reason = "Balanced stats; manual check";
+        if (verdict === "KEEP") reason = isShiny ? "Shiny collector asset" : hasGmax ? "Gigantamax factor" : "High IV / competitive core";
+        else if (verdict === "REVIEW") reason = hasSkin ? "Cosmetic skin pending check" : "Moderate IVs; check nature";
+        else if (verdict === "RELEASE") reason = "Low IVs and no special traits";
+        else if (verdict === "Trade / Sell") reason = isAlpha ? "Alpha duplicate for market" : "Extra HA / mark breedject";
+        else if (verdict === "Released / Sold / Traded") reason = "Completed storage disposition";
+
+        return {
+          Box: String(box), Slot: String(slot), UUID: `cbl-60-${String(i + 1).padStart(3, "0")}`,
+          Species: species, Form: isAlpha ? "Alpha" : "Standard", Level: String(level), Gender: gender,
+          IsUnbreedable: String(isUnbreedable), FertilityStatus: fertility, Tradeable: String(tradeable),
+          Ability: hasHa ? "HiddenAbility" : "StandardAbility", HasHiddenAbility: String(hasHa),
+          IsShiny: String(isShiny), IsAlpha: String(isAlpha), "Original Nature": origNature,
+          "Minted Nature": mintedNature, Size: (effectiveScale * 1.4).toFixed(2), SizeUnit: "m",
+          SizeModifiers: isAlpha ? "alpha_scale" : scaleMod > 1.15 ? "xl_mod" : "none",
+          "Effective Scale": String(effectiveScale), "Scale Modifier": String(scaleMod),
+          "Base Scale": String(baseScale), TeraType: pick(teraTypes), HiddenPowerType: pick(hpTypes),
+          HasDynamaxFactor: String(hasDyn), DynamaxFactor: String(dynFactor),
+          HasGigantamaxFactor: String(hasGmax), "HasHiddenAbility.1": String(hasHa),
+          PossibleSpeciesAbilities: "StandardAbility,HiddenAbility", HasSkin: String(hasSkin),
+          SkinType: skinType, HasHeldItem: String(hasHeldItem), HeldItem: heldItem,
+          IsInPasture: String(isInPasture), PerfectIvCount: String(perfectIvCount),
+          BaseIvs: `${hpIv}/${atkIv}/${defIv}/${spaIv}/${spdIv}/${speIv}`,
+          hpIv: String(hpIv), atkIv: String(atkIv), defIv: String(defIv),
+          spaIv: String(spaIv), spdIv: String(spdIv), speIv: String(speIv),
+          IvTotal: String(ivTotal), BaseEvs: `${hpEv}/${atkEv}/${defEv}/${spaEv}/${spdEv}/${speEv}`,
+          hpEv: String(hpEv), atkEv: String(atkEv), defEv: String(defEv),
+          spaEv: String(spaEv), spdEv: String(spdEv), speEv: String(speEv),
+          EvTotal: String(evTotal), CaughtBall: pick(balls), EarnedMarks: earnedMarks,
+          OriginalTrainer: pick(trainers),
+          Aspects: [isShiny ? "shiny" : "", hasSkin ? skinType : ""].filter(Boolean).join(",") || "none",
+          IsTradeable: String(tradeable), Verdict: verdict, Reason: reason
+        };
+      });
+    }
+
+    function getDefaultCharts() {
+      return [
+        { id: "c1", title: "Verdict Breakdown", field: "Verdict", type: "hbar", metric: "count", sort: "val_desc", topN: 10, excludedGroups: [] },
+        { id: "c2", title: "SkinType Distribution", field: "SkinType", type: "hbar", metric: "count", sort: "val_desc", topN: 10, excludedGroups: [] },
+        { id: "c3", title: "Reason Breakdown", field: "Reason", type: "hbar", metric: "count", sort: "val_desc", topN: 8, excludedGroups: [] },
+        { id: "c4", title: "PerfectIvCount", field: "PerfectIvCount", type: "vbar", metric: "count", sort: "label_asc", topN: 10, excludedGroups: [] },
+        { id: "c5", title: "Shiny/Alpha Traits", field: "__shinyAlpha", type: "donut", metric: "count", sort: "val_desc", topN: 10, excludedGroups: [] },
+        { id: "c6", title: "CaughtBall by Verdict", field: "CaughtBall", type: "stacked", metric: "count", sort: "val_desc", topN: 10, excludedGroups: [] }
+      ];
+    }
+
+    function loadJson(key, fallback) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+    }
+
+    function saveJson(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cell += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else cell += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ",") { row.push(cell); cell = ""; }
+          else if (ch === "\n" || (ch === "\r" && next === "\n")) {
+            if (ch === "\r") i++;
+            row.push(cell); rows.push(row); row = []; cell = "";
+          } else cell += ch;
+        }
+      }
+      if (cell.length || row.length) { row.push(cell); rows.push(row); }
+      if (!rows.length) return [];
+      const headers = rows[0].map((h) => h.trim());
+      return rows.slice(1).filter((r) => r.some((v) => v.trim() !== "")).map((r) => {
+        const obj = {};
+        CSV_COLUMNS.forEach((col) => { obj[col] = ""; });
+        headers.forEach((h, idx) => { obj[h] = (r[idx] ?? "").trim(); });
+        if (!obj.UUID) obj.UUID = `imp-${Math.random().toString(36).slice(2, 9)}`;
+        obj.Verdict = normalizeVerdict(obj.Verdict);
+        if (!obj.SkinType) obj.SkinType = "none";
+        return obj;
+      });
+    }
+
+    function toCsv(rows) {
+      const esc = (v) => {
+        const s = String(v ?? "");
+        return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      return [CSV_COLUMNS.map(esc).join(","), ...rows.map((r) => CSV_COLUMNS.map((c) => esc(r[c])).join(","))].join("\n");
+    }
+
+    const savedColState = loadJson(STORAGE_KEY_STATE, null);
+    const savedAnalytics = loadJson(STORAGE_KEY_ANALYTICS, null);
+
+    const state = {
+      dataset: (() => {
+        const base = generateSyntheticSample60();
+        const overrides = loadJson(STORAGE_KEY_VERDICTS, {});
+        return base.map((r) => overrides[r.UUID] ? { ...r, Verdict: normalizeVerdict(overrides[r.UUID]) } : r);
+      })(),
+      isCustomDataset: false,
+      preset: "ALL",
+      activeTab: "specimens",
+      columnOrder: savedColState?.columnOrder?.length ? savedColState.columnOrder : ["Visuals", ...CSV_COLUMNS],
+      visibleCols: savedColState?.visibleCols?.length ? savedColState.visibleCols : [...DEFAULT_COLUMN_ORDER],
+      visuals: savedColState?.visuals || { sprites: true, balls: true, boolIcons: true, ivEv: true, scale: true, dmax: true, quickVerdict: true },
+      sortKey: "Box",
+      sortDir: 1,
+      summarySortKey: "count",
+      summarySortDir: -1,
+      page: 1,
+      pageSize: 25,
+      selectedUuid: null,
+      analytics: {
+        gridCols: savedAnalytics?.gridCols || 3,
+        charts: Array.isArray(savedAnalytics?.charts) && savedAnalytics.charts.length
+          ? savedAnalytics.charts.map((c) => ({ ...c, excludedGroups: Array.isArray(c.excludedGroups) ? c.excludedGroups : [] }))
+          : getDefaultCharts()
+      },
+      filters: {
+        search: "", verdict: "", species: "", form: "", gender: "", fertility: "",
+        tradeable: "", ability: "", ha: "", shiny: "", alpha: "", origNature: "",
+        mintedNature: "", ball: "", tera: "", hpType: "", hasDyn: "", dynFactor: "",
+        hasGmax: "", hasSkin: "", skinType: "", hasHeldItem: "", heldItem: "",
+        pasture: "", marks: "", perfectIv: "", levelMin: "", levelMax: "",
+        ivMin: "", ivMax: "", evMin: "", evMax: "", scaleModMin: "", scaleModMax: "",
+        baseScaleMin: "", baseScaleMax: "", scaleMin: "", scaleMax: ""
+      }
+    };
+
+    const chartHitboxes = new Map();
+
+    function persistColState() {
+      saveJson(STORAGE_KEY_STATE, { columnOrder: state.columnOrder, visibleCols: state.visibleCols, visuals: state.visuals });
+    }
+
+    function persistAnalytics() {
+      saveJson(STORAGE_KEY_ANALYTICS, state.analytics);
+    }
+
+    function getDimensionValue(row, field) {
+      if (field === "__shinyAlpha") {
+        const s = toBool(row.IsShiny), a = toBool(row.IsAlpha);
+        if (s && a) return "Shiny + Alpha";
+        if (s) return "Shiny Only";
+        if (a) return "Alpha Only";
+        return "Standard";
+      }
+      if (field === "__ivTier") {
+        const iv = toNum(row.IvTotal);
+        if (iv >= 150) return "150–186 (Elite)";
+        if (iv >= 120) return "120–149 (High)";
+        if (iv >= 90) return "90–119 (Mid)";
+        return "0–89 (Low)";
+      }
+      if (field === "__levelTier") {
+        const lv = toNum(row.Level);
+        if (lv >= 90) return "Lv 90–100";
+        if (lv >= 70) return "Lv 70–89";
+        if (lv >= 50) return "Lv 50–69";
+        return "Lv 1–49";
+      }
+      if (field === "__scaleTier") {
+        const sc = toNum(row["Effective Scale"], 1);
+        if (sc >= 1.6) return "Huge (1.6x+)";
+        if (sc >= 1.2) return "Large (1.2–1.59x)";
+        if (sc >= 0.85) return "Normal (0.85–1.19x)";
+        return "Small (<0.85x)";
+      }
+      if (field === "__gmaxDmax") {
+        if (toBool(row.HasGigantamaxFactor)) return "G-Max";
+        if (toBool(row.HasDynamaxFactor)) return "Dynamax";
+        return "None";
+      }
+      const raw = row[field];
+      return raw === undefined || raw === null || String(raw).trim() === "" ? "(Empty)" : String(raw).trim();
+    }
+
+    function computeMetric(rows, metric) {
+      if (!rows.length) return 0;
+      if (metric === "count") return rows.length;
+      if (metric === "avgIv") return Number((rows.reduce((s, r) => s + toNum(r.IvTotal), 0) / rows.length).toFixed(1));
+      if (metric === "maxIv") return Math.max(...rows.map((r) => toNum(r.IvTotal)));
+      if (metric === "avgEv") return Number((rows.reduce((s, r) => s + toNum(r.EvTotal), 0) / rows.length).toFixed(1));
+      if (metric === "avgLevel") return Number((rows.reduce((s, r) => s + toNum(r.Level), 0) / rows.length).toFixed(1));
+      return rows.length;
+    }
+
+    function uniqueSorted(rows, col) {
+      return [...new Set(rows.map((r) => String(r[col] ?? "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    }
+
+    function populateSelects() {
+      const fill = (id, col) => {
+        const el = document.getElementById(id);
+        const cur = el.value;
+        const vals = uniqueSorted(state.dataset, col);
+        el.innerHTML = `<option value="">All</option>` + vals.map((v) => `<option value="${v}">${v}</option>`).join("");
+        if (vals.includes(cur)) el.value = cur;
+      };
+      fill("fSpecies", "Species"); fill("fForm", "Form"); fill("fGender", "Gender");
+      fill("fFertility", "FertilityStatus"); fill("fAbility", "Ability");
+      fill("fOrigNature", "Original Nature"); fill("fMintedNature", "Minted Nature");
+      fill("fBall", "CaughtBall"); fill("fTeraType", "TeraType"); fill("fHiddenPower", "HiddenPowerType");
+      fill("fDynamaxFactor", "DynamaxFactor"); fill("fSkinType", "SkinType");
+      fill("fHeldItem", "HeldItem"); fill("fMarks", "EarnedMarks"); fill("fPerfectIv", "PerfectIvCount");
+    }
+
+    function getFilteredRows() {
+      const f = state.filters;
+      const q = f.search.trim().toLowerCase();
+      return state.dataset.filter((r) => {
+        if (VERDICTS.includes(state.preset) && r.Verdict !== state.preset) return false;
+        if (state.preset === "SHINY" && !toBool(r.IsShiny)) return false;
+        if (state.preset === "ALPHA" && !toBool(r.IsAlpha)) return false;
+        if (state.preset === "GMAX_DMAX" && !toBool(r.HasDynamaxFactor) && !toBool(r.HasGigantamaxFactor)) return false;
+        if (state.preset === "SKINNED" && !toBool(r.HasSkin) && (!r.SkinType || r.SkinType === "none")) return false;
+        if (q) {
+          const hay = `${r.Species} ${r.UUID} ${r.OriginalTrainer} ${r.Ability} ${r.SkinType} ${r.Verdict} ${r.Reason}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (f.verdict && r.Verdict !== f.verdict) return false;
+        if (f.species && r.Species !== f.species) return false;
+        if (f.form && r.Form !== f.form) return false;
+        if (f.gender && r.Gender !== f.gender) return false;
+        if (f.fertility && r.FertilityStatus !== f.fertility) return false;
+        if (f.tradeable && String(toBool(r.Tradeable)) !== f.tradeable) return false;
+        if (f.ability && r.Ability !== f.ability) return false;
+        if (f.ha && String(toBool(r.HasHiddenAbility)) !== f.ha) return false;
+        if (f.shiny && String(toBool(r.IsShiny)) !== f.shiny) return false;
+        if (f.alpha && String(toBool(r.IsAlpha)) !== f.alpha) return false;
+        if (f.origNature && r["Original Nature"] !== f.origNature) return false;
+        if (f.mintedNature && r["Minted Nature"] !== f.mintedNature) return false;
+        if (f.ball && r.CaughtBall !== f.ball) return false;
+        if (f.tera && r.TeraType !== f.tera) return false;
+        if (f.hpType && r.HiddenPowerType !== f.hpType) return false;
+        if (f.hasDyn && String(toBool(r.HasDynamaxFactor)) !== f.hasDyn) return false;
+        if (f.dynFactor && r.DynamaxFactor !== f.dynFactor) return false;
+        if (f.hasGmax && String(toBool(r.HasGigantamaxFactor)) !== f.hasGmax) return false;
+        if (f.hasSkin && String(toBool(r.HasSkin)) !== f.hasSkin) return false;
+        if (f.skinType && r.SkinType !== f.skinType) return false;
+        if (f.hasHeldItem && String(toBool(r.HasHeldItem)) !== f.hasHeldItem) return false;
+        if (f.heldItem && r.HeldItem !== f.heldItem) return false;
+        if (f.pasture && String(toBool(r.IsInPasture)) !== f.pasture) return false;
+        if (f.marks && r.EarnedMarks !== f.marks) return false;
+        if (f.perfectIv && r.PerfectIvCount !== f.perfectIv) return false;
+        const lvl = toNum(r.Level);
+        if (f.levelMin !== "" && lvl < Number(f.levelMin)) return false;
+        if (f.levelMax !== "" && lvl > Number(f.levelMax)) return false;
+        const iv = toNum(r.IvTotal);
+        if (f.ivMin !== "" && iv < Number(f.ivMin)) return false;
+        if (f.ivMax !== "" && iv > Number(f.ivMax)) return false;
+        const ev = toNum(r.EvTotal);
+        if (f.evMin !== "" && ev < Number(f.evMin)) return false;
+        if (f.evMax !== "" && ev > Number(f.evMax)) return false;
+        const sm = toNum(r["Scale Modifier"], 1);
+        if (f.scaleModMin !== "" && sm < Number(f.scaleModMin)) return false;
+        if (f.scaleModMax !== "" && sm > Number(f.scaleModMax)) return false;
+        const bs = toNum(r["Base Scale"], 1);
+        if (f.baseScaleMin !== "" && bs < Number(f.baseScaleMin)) return false;
+        if (f.baseScaleMax !== "" && bs > Number(f.baseScaleMax)) return false;
+        const es = toNum(r["Effective Scale"], 1);
+        if (f.scaleMin !== "" && es < Number(f.scaleMin)) return false;
+        if (f.scaleMax !== "" && es > Number(f.scaleMax)) return false;
+        return true;
+      });
+    }
+
+    function renderActiveFilterPills() {
+      const f = state.filters;
+      const pills = [];
+      const add = (key, label, clearKeys) => { if (f[key] !== "") pills.push({ label, clearKeys }); };
+      add("verdict", `Verdict: ${f.verdict}`, ["verdict"]);
+      add("shiny", `Shiny: ${f.shiny}`, ["shiny"]);
+      add("alpha", `Alpha: ${f.alpha}`, ["alpha"]);
+      add("species", `Species: ${f.species}`, ["species"]);
+      add("skinType", `SkinType: ${f.skinType}`, ["skinType"]);
+      add("ball", `Ball: ${f.ball}`, ["ball"]);
+      add("origNature", `Orig Nature: ${f.origNature}`, ["origNature"]);
+      add("mintedNature", `Minted: ${f.mintedNature}`, ["mintedNature"]);
+      add("dynFactor", `DynFactor: ${f.dynFactor}`, ["dynFactor"]);
+      add("perfectIv", `Perfect IVs: ${f.perfectIv}`, ["perfectIv"]);
+      document.getElementById("activeFiltersBar").innerHTML = pills.map((p, idx) =>
+        `<span class="filter-pill">${p.label} <button type="button" data-pill-idx="${idx}" title="Remove">×</button></span>`
+      ).join("");
+      renderActiveFilterPills._pills = pills;
+    }
+
+    function renderKpis(rows) {
+      const total = rows.length;
+      const counts = Object.fromEntries(VERDICTS.map((v) => [v, rows.filter((r) => r.Verdict === v).length]));
+      const shinyCount = rows.filter((r) => toBool(r.IsShiny)).length;
+      const alphaCount = rows.filter((r) => toBool(r.IsAlpha)).length;
+
+      const cards = [
+        { label: "Total Specimens", value: total, sub: `of ${state.dataset.length} stored`, color: "#00a8fc", action: "clear", active: false },
+        { label: "KEEP", value: counts["KEEP"], sub: "Vault / core", color: "#22c55e", action: "verdict", val: "KEEP", active: state.filters.verdict === "KEEP" },
+        { label: "REVIEW", value: counts["REVIEW"], sub: "Manual check", color: "#f59e0b", action: "verdict", val: "REVIEW", active: state.filters.verdict === "REVIEW" },
+        { label: "RELEASE", value: counts["RELEASE"], sub: "Discard queue", color: "#ef4444", action: "verdict", val: "RELEASE", active: state.filters.verdict === "RELEASE" },
+        { label: "Trade / Sell", value: counts["Trade / Sell"], sub: "Market ready", color: "#38bdf8", action: "verdict", val: "Trade / Sell", active: state.filters.verdict === "Trade / Sell" },
+        { label: "Released / Sold / Traded", value: counts["Released / Sold / Traded"], sub: "Completed", color: "#94a3b8", action: "verdict", val: "Released / Sold / Traded", active: state.filters.verdict === "Released / Sold / Traded" },
+        { label: "Shiny", value: shinyCount, sub: "Click to toggle", color: "#22d3ee", action: "shiny", active: state.filters.shiny === "true" },
+        { label: "Alpha", value: alphaCount, sub: "Click to toggle", color: "#e879f9", action: "alpha", active: state.filters.alpha === "true" }
+      ];
+
+      document.getElementById("kpiGrid").innerHTML = cards.map((c) => `
+        <div class="kpi-card ${c.active ? "is-active" : ""}" style="--kpi-color:${c.color}" data-kpi-action="${c.action}" data-kpi-val="${c.val || ""}">
+          <div class="kpi-label">${c.label}</div>
+          <div class="kpi-value">${c.value}</div>
+          <div class="kpi-sub">${c.sub}</div>
+        </div>
+      `).join("");
+    }
+
+    function getChartPalette() {
+      const t = document.documentElement.dataset.theme || "discord";
+      if (t === "pokeball") return ["#dc2626", "#2563eb", "#16a34a", "#d97706", "#9333ea", "#0891b2", "#52525b"];
+      if (t === "grass") return ["#6ec433", "#38bdf8", "#eab308", "#a16207", "#ef4444", "#c084fc", "#86efac"];
+      return ["#5865f2", "#00a8fc", "#23a559", "#f0b232", "#f23f42", "#e879f9", "#949ba4"];
+    }
+
+    const VERDICT_COLORS = {
+      "KEEP": "#22c55e", "REVIEW": "#f59e0b", "RELEASE": "#ef4444",
+      "Trade / Sell": "#38bdf8", "Released / Sold / Traded": "#94a3b8"
+    };
+
+    function renderAnalyticsCards() {
+      const grid = document.getElementById("chartsGrid");
+      grid.style.setProperty("--chart-cols", String(state.analytics.gridCols || 3));
+      document.getElementById("chartGridCols").value = String(state.analytics.gridCols || 3);
+
+      const fieldOpts = [
+        ...CSV_COLUMNS.map((c) => `<option value="${c}">${c}</option>`),
+        ...COMPUTED_DIMENSIONS.map((d) => `<option value="${d.key}">${d.label}</option>`)
+      ].join("");
+
+      const allFiltered = getFilteredRows();
+
+      grid.innerHTML = state.analytics.charts.map((ch) => {
+        const uniqueGroups = [...new Set(allFiltered.map((r) => getDimensionValue(r, ch.field)))].sort();
+        const availableToExclude = uniqueGroups.filter((g) => !ch.excludedGroups.includes(g));
+        const excludeOpts = availableToExclude.map((g) => `<option value="${g}">${g}</option>`).join("");
+        const chips = ch.excludedGroups.map((g) =>
+          `<span class="filter-pill exclude">${g} <button type="button" data-unexclude="${g}" data-cid="${ch.id}" title="Restore">×</button></span>`
+        ).join("");
+
+        return `
+          <div class="chart-card" data-cid="${ch.id}">
+            <div class="chart-card-head">
+              <input class="chart-title-input" data-ch-prop="title" data-cid="${ch.id}" value="${ch.title}" />
+              <div style="display:flex;gap:3px;">
+                <button type="button" class="small" data-ch-act="dup" data-cid="${ch.id}" title="Duplicate">⧉</button>
+                <button type="button" class="small danger" data-ch-act="del" data-cid="${ch.id}" title="Remove">✕</button>
+              </div>
+            </div>
+            <div class="chart-controls-grid">
+              <select data-ch-prop="field" data-cid="${ch.id}" title="Dimension Field">${fieldOpts}</select>
+              <select data-ch-prop="type" data-cid="${ch.id}" title="Chart Type">
+                <option value="hbar">Horizontal Bar</option>
+                <option value="vbar">Vertical Bar</option>
+                <option value="donut">Donut / Pie</option>
+                <option value="stacked">Stacked by Verdict</option>
+              </select>
+              <select data-ch-prop="metric" data-cid="${ch.id}" title="Metric">
+                <option value="count">Count</option>
+                <option value="avgIv">Avg IV Total</option>
+                <option value="maxIv">Max IV Total</option>
+                <option value="avgEv">Avg EV Total</option>
+                <option value="avgLevel">Avg Level</option>
+              </select>
+              <select data-ch-prop="sort" data-cid="${ch.id}" title="Sort Order">
+                <option value="val_desc">Value Desc</option>
+                <option value="val_asc">Value Asc</option>
+                <option value="label_asc">Label A→Z</option>
+                <option value="label_desc">Label Z→A</option>
+              </select>
+            </div>
+            <div class="chart-exclude-bar">
+              <select data-exclude-sel="${ch.id}" style="flex:1;min-width:110px;">
+                <option value="">Exclude group...</option>
+                ${excludeOpts}
+              </select>
+              <button type="button" class="small danger" data-ch-act="exclude" data-cid="${ch.id}">Exclude</button>
+              ${ch.excludedGroups.length ? `<button type="button" class="small" data-ch-act="clearEx" data-cid="${ch.id}">Clear (${ch.excludedGroups.length})</button>` : ""}
+              <div class="chart-exclude-chips">${chips}</div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas class="chart-canvas" id="canvas-${ch.id}" data-cid="${ch.id}"></canvas>
+            </div>
+            <div class="chart-foot">
+              <span id="foot-${ch.id}"></span>
+              <button type="button" class="small" data-ch-act="showAll" data-cid="${ch.id}">${ch.topN >= 999 ? "Top 10" : "Show All"}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      state.analytics.charts.forEach((ch) => {
+        const card = grid.querySelector(`.chart-card[data-cid="${ch.id}"]`);
+        if (!card) return;
+        card.querySelector('[data-ch-prop="field"]').value = ch.field;
+        card.querySelector('[data-ch-prop="type"]').value = ch.type;
+        card.querySelector('[data-ch-prop="metric"]').value = ch.metric;
+        card.querySelector('[data-ch-prop="sort"]').value = ch.sort;
+      });
+
+      drawAllAnalyticsCharts(allFiltered);
+    }
+
+    function drawAllAnalyticsCharts(rows) {
+      const palette = getChartPalette();
+      const styles = getComputedStyle(document.documentElement);
+      const textMuted = styles.getPropertyValue("--text-secondary").trim() || "#94a3b8";
+      const textMain = styles.getPropertyValue("--text-primary").trim() || "#f1f5f9";
+
+      state.analytics.charts.forEach((ch) => {
+        const canvas = document.getElementById(`canvas-${ch.id}`);
+        if (!canvas) return;
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(240, rect.width || 300);
+        const h = Math.max(200, rect.height || 230);
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        const excluded = new Set(ch.excludedGroups || []);
+        const groupMap = new Map();
+        rows.forEach((r) => {
+          const g = getDimensionValue(r, ch.field);
+          if (excluded.has(g)) return;
+          if (!groupMap.has(g)) groupMap.set(g, []);
+          groupMap.get(g).push(r);
+        });
+
+        let entries = [...groupMap.entries()].map(([label, grpRows]) => ({
+          label,
+          count: grpRows.length,
+          value: computeMetric(grpRows, ch.metric),
+          rows: grpRows
+        }));
+
+        if (ch.sort === "val_desc") entries.sort((a, b) => b.value - a.value);
+        else if (ch.sort === "val_asc") entries.sort((a, b) => a.value - b.value);
+        else if (ch.sort === "label_asc") entries.sort((a, b) => a.label.localeCompare(b.label));
+        else entries.sort((a, b) => b.label.localeCompare(a.label));
+
+        const totalGroups = entries.length;
+        const shown = entries.slice(0, ch.topN || 10);
+        const foot = document.getElementById(`foot-${ch.id}`);
+        if (foot) {
+          const hid = totalGroups - shown.length;
+          foot.textContent = `${shown.length}/${totalGroups} groups${hid > 0 ? ` (+${hid} hidden)` : ""}${excluded.size ? ` · ${excluded.size} excluded` : ""}`;
+        }
+
+        const hits = [];
+        chartHitboxes.set(ch.id, hits);
+
+        if (!shown.length) {
+          ctx.fillStyle = textMuted;
+          ctx.font = "12px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("No data (check filters/exclusions)", w / 2, h / 2);
+          return;
+        }
+
+        const maxVal = Math.max(0.001, ...shown.map((e) => e.value));
+
+        if (ch.type === "donut") {
+          const totalSum = shown.reduce((s, e) => s + e.value, 0) || 1;
+          const cx = w * 0.36, cy = h * 0.5, rad = Math.min(w * 0.28, h * 0.38);
+          let start = -Math.PI / 2;
+          shown.forEach((e, i) => {
+            const slice = (e.value / totalSum) * Math.PI * 2;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, rad, start, start + slice);
+            ctx.closePath();
+            ctx.fillStyle = VERDICT_COLORS[e.label] || palette[i % palette.length];
+            ctx.fill();
+            hits.push({ kind: "arc", cx, cy, r: rad, innerR: rad * 0.52, start, end: start + slice, entry: e });
+            start += slice;
+          });
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad * 0.52, 0, Math.PI * 2);
+          ctx.fillStyle = styles.getPropertyValue("--bg-input").trim() || "#0f172a";
+          ctx.fill();
+          ctx.fillStyle = textMain;
+          ctx.font = "bold 12px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(String(totalSum.toFixed(ch.metric === "count" ? 0 : 1)), cx, cy + 4);
+
+          shown.slice(0, 7).forEach((e, i) => {
+            const ly = 24 + i * 24;
+            ctx.fillStyle = VERDICT_COLORS[e.label] || palette[i % palette.length];
+            ctx.fillRect(w * 0.68, ly - 8, 10, 10);
+            ctx.fillStyle = textMuted;
+            ctx.font = "10px Inter, sans-serif";
+            ctx.textAlign = "left";
+            ctx.fillText(`${e.label.slice(0, 12)} (${e.value})`, w * 0.68 + 14, ly + 1);
+          });
+        } else if (ch.type === "vbar") {
+          const padL = 36, padR = 12, padT = 16, padB = 42;
+          const bw = Math.max(8, (w - padL - padR) / shown.length - 6);
+          shown.forEach((e, i) => {
+            const x = padL + i * ((w - padL - padR) / shown.length) + 3;
+            const bh = Math.max(3, ((h - padT - padB) * e.value) / maxVal);
+            const y = h - padB - bh;
+            ctx.fillStyle = VERDICT_COLORS[e.label] || palette[i % palette.length];
+            ctx.fillRect(x, y, bw, bh);
+            ctx.fillStyle = textMain;
+            ctx.font = "10px Inter, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(String(e.value), x + bw / 2, y - 4);
+            ctx.fillStyle = textMuted;
+            ctx.fillText(e.label.slice(0, 8), x + bw / 2, h - padB + 14);
+            hits.push({ kind: "rect", x, y, w: bw, h: bh, entry: e });
+          });
+        } else if (ch.type === "stacked") {
+          const padL = 108, padR = 32, padT = 10, padB = 12;
+          const rowH = (h - padT - padB) / shown.length;
+          const maxCnt = Math.max(1, ...shown.map((e) => e.count));
+          shown.forEach((e, i) => {
+            const y = padT + i * rowH;
+            const barMaxW = w - padL - padR;
+            ctx.fillStyle = textMuted;
+            ctx.font = "10px Inter, sans-serif";
+            ctx.textAlign = "right";
+            ctx.fillText(e.label.slice(0, 17), padL - 7, y + rowH * 0.65);
+            let curX = padL;
+            VERDICTS.forEach((v) => {
+              const cnt = e.rows.filter((r) => r.Verdict === v).length;
+              if (!cnt) return;
+              const segW = (cnt / maxCnt) * barMaxW;
+              ctx.fillStyle = VERDICT_COLORS[v];
+              ctx.fillRect(curX, y + 3, segW, Math.max(8, rowH - 7));
+              curX += segW;
+            });
+            ctx.fillStyle = textMain;
+            ctx.textAlign = "left";
+            ctx.fillText(String(e.count), curX + 4, y + rowH * 0.65);
+            hits.push({ kind: "rect", x: padL, y: y + 3, w: curX - padL, h: Math.max(8, rowH - 7), entry: e });
+          });
+        } else {
+          const padL = 112, padR = 36, padT = 10, padB = 12;
+          const rowH = (h - padT - padB) / shown.length;
+          shown.forEach((e, i) => {
+            const y = padT + i * rowH;
+            const bw = Math.max(3, ((w - padL - padR) * e.value) / maxVal);
+            ctx.fillStyle = textMuted;
+            ctx.font = "10px Inter, sans-serif";
+            ctx.textAlign = "right";
+            ctx.fillText(e.label.slice(0, 18), padL - 7, y + rowH * 0.65);
+            ctx.fillStyle = VERDICT_COLORS[e.label] || palette[i % palette.length];
+            ctx.fillRect(padL, y + 3, bw, Math.max(8, rowH - 7));
+            ctx.fillStyle = textMain;
+            ctx.textAlign = "left";
+            ctx.fillText(String(e.value), padL + bw + 5, y + rowH * 0.65);
+            hits.push({ kind: "rect", x: padL, y: y + 3, w: bw, h: Math.max(8, rowH - 7), entry: e });
+          });
+        }
+      });
+    }
+
+    function hitTestChart(cid, mx, my) {
+      const hits = chartHitboxes.get(cid) || [];
+      for (const hb of hits) {
+        if (hb.kind === "rect") {
+          if (mx >= hb.x && mx <= hb.x + hb.w && my >= hb.y && my <= hb.y + hb.h) return hb.entry;
+        } else if (hb.kind === "arc") {
+          const dx = mx - hb.cx, dy = my - hb.cy;
+          const dist = Math.hypot(dx, dy);
+          if (dist >= hb.innerR && dist <= hb.r) {
+            let ang = Math.atan2(dy, dx);
+            if (ang < -Math.PI / 2) ang += Math.PI * 2;
+            if (ang >= hb.start && ang <= hb.end) return hb.entry;
+          }
+        }
+      }
+      return null;
+    }
+
+    function excludeGroupFromChart(cid, groupName) {
+      const ch = state.analytics.charts.find((c) => c.id === cid);
+      if (!ch || !groupName) return;
+      if (!ch.excludedGroups.includes(groupName)) {
+        ch.excludedGroups.push(groupName);
+        persistAnalytics();
+        renderAnalyticsCards();
+        ThemeAudio.playSfx("exclude");
+        showToast(`Excluded "${groupName}" from ${ch.title}`);
+      }
+    }
+
+    function renderColumnsManager() {
+      document.getElementById("visSprites").checked = state.visuals.sprites;
+      document.getElementById("visBalls").checked = state.visuals.balls;
+      document.getElementById("visBoolIcons").checked = state.visuals.boolIcons !== false;
+      document.getElementById("visIvEv").checked = state.visuals.ivEv;
+      document.getElementById("visScale").checked = state.visuals.scale;
+      document.getElementById("visDmax").checked = state.visuals.dmax;
+      document.getElementById("visQuickVerdict").checked = state.visuals.quickVerdict;
+
+      const allCols = ["Visuals", ...CSV_COLUMNS];
+      const ordered = [...state.columnOrder.filter((c) => allCols.includes(c)), ...allCols.filter((c) => !state.columnOrder.includes(c))];
+      state.columnOrder = ordered;
+
+      document.getElementById("visibleColsCount").textContent = `(${state.visibleCols.length} / ${allCols.length})`;
+      document.getElementById("orderList").innerHTML = ordered.map((col, idx) => {
+        const checked = state.visibleCols.includes(col) ? "checked" : "";
+        return `<div class="order-item" draggable="true" data-col="${col}">
+          <div class="order-left"><input type="checkbox" data-col-toggle="${col}" ${checked} /><span title="${col}">${idx + 1}. ${col}</span></div>
+          <div class="order-btns">
+            <button type="button" class="small" data-move-up="${col}">↑</button>
+            <button type="button" class="small" data-move-down="${col}">↓</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function renderInlineVisuals(r) {
+      const v = state.visuals;
+      const parts = [];
+      if (v.ivEv) {
+        const ivPct = Math.min(100, (toNum(r.IvTotal) / 186) * 100);
+        const evPct = Math.min(100, (toNum(r.EvTotal) / 510) * 100);
+        parts.push(`<div class="micro-bar-row"><span>IV</span><div class="micro-track"><div class="micro-fill-iv" style="width:${ivPct.toFixed(1)}%"></div></div></div>`);
+        parts.push(`<div class="micro-bar-row"><span>EV</span><div class="micro-track"><div class="micro-fill-ev" style="width:${evPct.toFixed(1)}%"></div></div></div>`);
+      }
+      if (v.scale) {
+        const es = toNum(r["Effective Scale"], 1);
+        const sp = Math.min(100, Math.max(8, (es / 2.4) * 100));
+        parts.push(`<div class="scale-pill-bar"><div class="scale-track"><div class="scale-fill" style="width:${sp.toFixed(1)}%"></div></div><span style="font-size:10px;">${es.toFixed(2)}x</span></div>`);
+      }
+      if (v.dmax) {
+        const df = Math.min(10, Math.max(0, toNum(r.DynamaxFactor)));
+        const isGmax = toBool(r.HasGigantamaxFactor);
+        const dots = Array.from({ length: 5 }, (_, i) => `<span class="dmax-dot ${df >= (i + 1) * 2 ? (isGmax ? "gmax" : "on") : ""}"></span>`).join("");
+        parts.push(`<div class="dmax-meter"><span class="dmax-dots">${dots}</span><span>${isGmax ? "G-MAX" : `DF ${df}`}</span></div>`);
+      }
+      return parts.length ? `<div class="micro-stack">${parts.join("")}</div>` : `<span class="panel-meta">Off</span>`;
+    }
+
+    function syncTopScrollbar() {
+      const wrap = document.getElementById("tableWrap");
+      const topTrack = document.getElementById("topScrollTrack");
+      const spacer = document.getElementById("topScrollSpacer");
+      const table = wrap.querySelector("table");
+      if (!table) return;
+      spacer.style.width = `${table.scrollWidth}px`;
+      topTrack.style.display = table.scrollWidth > wrap.clientWidth + 4 ? "block" : "none";
+    }
+
+    function renderSpecimensTable(rows) {
+      const activeCols = state.columnOrder.filter((c) => state.visibleCols.includes(c));
+      const sorted = [...rows].sort((a, b) => {
+        const key = state.sortKey === "Visuals" ? "IvTotal" : state.sortKey;
+        const av = a[key] ?? "", bv = b[key] ?? "";
+        const an = Number(av), bn = Number(bv);
+        if (Number.isFinite(an) && Number.isFinite(bn) && av !== "" && bv !== "") return (an - bn) * state.sortDir;
+        return String(av).localeCompare(String(bv)) * state.sortDir;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(sorted.length / state.pageSize));
+      if (state.page > totalPages) state.page = totalPages;
+      const pageRows = sorted.slice((state.page - 1) * state.pageSize, state.page * state.pageSize);
+
+      document.getElementById("specimensHead").innerHTML = activeCols.map((col, idx) => {
+        const arrow = state.sortKey === col ? (state.sortDir === 1 ? " ▲" : " ▼") : "";
+        return `<th class="${idx === 0 ? "sticky-col" : ""}" data-col="${col}">${col}${arrow}</th>`;
+      }).join("");
+
+      document.getElementById("specimensBody").innerHTML = pageRows.map((r) => {
+        const isShiny = toBool(r.IsShiny);
+        const spriteUrl = getSpeciesSpriteUrl(r.Species, isShiny);
+        const fallbackUri = renderFallbackSpeciesSvgDataUri(r.Species, isShiny);
+        const tags = [
+          isShiny ? `<span class="badge cyan">Shiny</span>` : "",
+          toBool(r.IsAlpha) ? `<span class="badge tag">Alpha</span>` : "",
+          toBool(r.HasGigantamaxFactor) ? `<span class="badge tag">G-Max</span>` : ""
+        ].join("");
+
+        const cells = activeCols.map((col, idx) => {
+          const sticky = idx === 0 ? ` class="sticky-col"` : "";
+          if (col === "Species") {
+            const img = state.visuals.sprites
+              ? `<img class="species-icon" src="${spriteUrl || fallbackUri}" data-fallback="${fallbackUri}" onerror="this.onerror=null;this.src=this.dataset.fallback;" alt="${r.Species}" />`
+              : "";
+            return `<td${sticky}><div class="entity-cell">${img}<div><strong>${r.Species}</strong> ${tags}</div></div></td>`;
+          }
+          if (col === "CaughtBall") {
+            const icon = state.visuals.balls ? renderBallSvg(r.CaughtBall) : "";
+            return `<td${sticky}><div class="entity-cell">${icon}<span>${r.CaughtBall}</span></div></td>`;
+          }
+          if (col === "Verdict") {
+            if (state.visuals.quickVerdict) {
+              const opts = VERDICTS.map((v) => `<option value="${v}" ${r.Verdict === v ? "selected" : ""}>${v}</option>`).join("");
+              return `<td${sticky}><select class="inline-verdict-select" data-quick-uuid="${r.UUID}">${opts}</select></td>`;
+            }
+            return `<td${sticky}><span class="badge ${verdictBadgeClass(r.Verdict)}">${r.Verdict}</span></td>`;
+          }
+          if (col === "Visuals") return `<td${sticky}>${renderInlineVisuals(r)}</td>`;
+          if (BOOLEAN_COLUMNS.has(col) && state.visuals.boolIcons !== false) return `<td${sticky}>${renderBooleanBadge(r[col])}</td>`;
+          return `<td${sticky}>${r[col] ?? ""}</td>`;
+        }).join("");
+
+        return `<tr data-uuid="${r.UUID}">${cells}</tr>`;
+      }).join("");
+
+      requestAnimationFrame(syncTopScrollbar);
+      document.getElementById("pageInfo").textContent = `Page ${state.page} of ${totalPages} · ${sorted.length} matched rows`;
+      document.getElementById("matchedSummary").textContent = `Showing ${sorted.length} of ${state.dataset.length} specimens`;
+    }
+
+    function renderSummaryTable(rows) {
+      const total = Math.max(1, rows.length);
+      const groups = new Map();
+      rows.forEach((r) => {
+        const k = r.Species || "Unknown";
+        if (!groups.has(k)) groups.set(k, []);
+        groups.get(k).push(r);
+      });
+
+      const list = [...groups.entries()].map(([species, g]) => ({
+        species, count: g.length, share: Number(((g.length / total) * 100).toFixed(1)),
+        avgIv: Number((g.reduce((s, x) => s + toNum(x.IvTotal), 0) / g.length).toFixed(1)),
+        maxIv: Math.max(...g.map((x) => toNum(x.IvTotal))),
+        shiny: g.filter((x) => toBool(x.IsShiny)).length,
+        alpha: g.filter((x) => toBool(x.IsAlpha)).length,
+        pasture: g.filter((x) => toBool(x.IsInPasture)).length,
+        keep: g.filter((x) => x.Verdict === "KEEP").length,
+        review: g.filter((x) => x.Verdict === "REVIEW").length,
+        release: g.filter((x) => x.Verdict === "RELEASE").length,
+        trade: g.filter((x) => x.Verdict === "Trade / Sell").length,
+        done: g.filter((x) => x.Verdict === "Released / Sold / Traded").length
+      }));
+
+      list.sort((a, b) => state.summarySortKey === "species" ? a.species.localeCompare(b.species) * state.summarySortDir : (a[state.summarySortKey] - b[state.summarySortKey]) * state.summarySortDir);
+
+      const cols = [
+        ["species", "Species"], ["count", "Specimens"], ["share", "Share %"],
+        ["avgIv", "Avg IV"], ["maxIv", "Max IV"], ["shiny", "Shiny"], ["alpha", "Alpha"],
+        ["pasture", "Pasture"], ["keep", "KEEP"], ["review", "REVIEW"],
+        ["release", "RELEASE"], ["trade", "Trade / Sell"], ["done", "Released / Sold / Traded"]
+      ];
+      document.getElementById("summaryHead").innerHTML = cols.map(([k, l]) => `<th data-sum-col="${k}">${l}${state.summarySortKey === k ? (state.summarySortDir === 1 ? " ▲" : " ▼") : ""}</th>`).join("");
+      document.getElementById("summaryBody").innerHTML = list.map((s) => {
+        const img = state.visuals.sprites ? `<img class="species-icon" src="${getSpeciesSpriteUrl(s.species, false) || renderFallbackSpeciesSvgDataUri(s.species, false)}" onerror="this.onerror=null;this.src='${renderFallbackSpeciesSvgDataUri(s.species, false)}';" alt="" />` : "";
+        return `<tr><td><div class="entity-cell">${img}<strong>${s.species}</strong></div></td><td>${s.count}</td><td>${s.share}%</td><td>${s.avgIv}</td><td>${s.maxIv}</td><td>${s.shiny}</td><td>${s.alpha}</td><td>${s.pasture}</td><td>${s.keep}</td><td>${s.review}</td><td>${s.release}</td><td>${s.trade}</td><td>${s.done}</td></tr>`;
+      }).join("");
+    }
+
+    function openDrawer(uuid) {
+      const rec = state.dataset.find((r) => r.UUID === uuid);
+      if (!rec) return;
+      state.selectedUuid = uuid;
+      const isShiny = toBool(rec.IsShiny);
+      const fb = renderFallbackSpeciesSvgDataUri(rec.Species, isShiny);
+      const icon = document.getElementById("drawerSpeciesIcon");
+      icon.onerror = () => { icon.onerror = null; icon.src = fb; };
+      icon.src = getSpeciesSpriteUrl(rec.Species, isShiny) || fb;
+      document.getElementById("drawerTitle").textContent = `${rec.Species} (${rec.Form})`;
+      document.getElementById("drawerSubtitle").innerHTML = `Box ${rec.Box} · Slot ${rec.Slot} · Lv.${rec.Level} · ${rec.UUID}`;
+      document.getElementById("drawerVerdictSelect").value = normalizeVerdict(rec.Verdict);
+      document.getElementById("drawerFields").innerHTML = CSV_COLUMNS.map((col) => {
+        const val = BOOLEAN_COLUMNS.has(col) && state.visuals.boolIcons !== false ? renderBooleanBadge(rec[col]) : (rec[col] ?? "");
+        return `<div class="kv-item"><div class="kv-key">${col}</div><div class="kv-val">${val}</div></div>`;
+      }).join("");
+      document.getElementById("drawerBackdrop").classList.add("open");
+      const rows = getFilteredRows();
+      const idx = rows.findIndex((r) => r.UUID === uuid);
+      document.getElementById("drawerPrevBtn").disabled = idx <= 0;
+      document.getElementById("drawerNextBtn").disabled = idx < 0 || idx >= rows.length - 1;
+    }
+
+    function setVerdictForUuid(uuid, verdict) {
+      const v = normalizeVerdict(verdict);
+      const rec = state.dataset.find((r) => r.UUID === uuid);
+      if (!rec) return;
+      rec.Verdict = v;
+      const map = loadJson(STORAGE_KEY_VERDICTS, {});
+      map[uuid] = v;
+      saveJson(STORAGE_KEY_VERDICTS, map);
+      ThemeAudio.playSfx("click");
+      renderAll();
+      showToast(`${rec.Species} → ${v}`);
+    }
+
+    function refreshSavedPresetDropdown() {
+      const custom = loadJson(STORAGE_KEY_PRESETS, {});
+      const sel = document.getElementById("savedPresetSelect");
+      sel.innerHTML = `<option value="">-- Select Saved Preset --</option>` + Object.keys(custom).sort().map((n) => `<option value="${n}">${n}</option>`).join("");
+    }
+
+    function renderAll() {
+      const rows = getFilteredRows();
+      renderActiveFilterPills();
+      renderKpis(rows);
+      renderSpecimensTable(rows);
+      renderSummaryTable(rows);
+      renderAnalyticsCards();
+      const badge = document.getElementById("datasetBadge");
+      badge.textContent = state.isCustomDataset ? `Imported Dataset (${state.dataset.length} Pokémon)` : `Sample Dataset (${state.dataset.length} Pokémon)`;
+      badge.classList.toggle("custom", state.isCustomDataset);
+    }
+
+    function bindEvents() {
+      document.getElementById("themeSelect").addEventListener("change", (e) => {
+        applyTheme(e.target.value, true);
+        showToast(`Theme: ${e.target.options[e.target.selectedIndex].text}`);
+      });
+
+      document.getElementById("sfxToggleBtn").addEventListener("click", (e) => {
+        const next = ThemeAudio.setSfx(!ThemeAudio.getSfx());
+        e.currentTarget.textContent = next ? "SFX: ON" : "SFX: OFF";
+        e.currentTarget.classList.toggle("active", next);
+        if (next) ThemeAudio.playSfx("click");
+      });
+
+      document.getElementById("musicToggleBtn").addEventListener("click", (e) => {
+        const theme = document.documentElement.dataset.theme || "discord";
+        const next = ThemeAudio.setMusic(!ThemeAudio.getMusic(), theme);
+        e.currentTarget.textContent = next ? "Music: ON" : "Music: OFF";
+        e.currentTarget.classList.toggle("active", next);
+        showToast(next ? `Playing ${theme} music loop.` : "Music stopped.");
+      });
+
+      document.getElementById("volumeSlider").addEventListener("input", (e) => ThemeAudio.setVolume(e.target.value));
+
+      document.getElementById("bannerFileInput").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try { localStorage.setItem(STORAGE_KEY_BANNER, String(reader.result || "")); } catch {}
+          applyBanner();
+          showToast("Banner image uploaded.");
+        };
+        reader.readAsDataURL(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("applyBannerUrlBtn").addEventListener("click", () => {
+        const url = document.getElementById("bannerUrlInput").value.trim();
+        if (!url) { showToast("Enter a banner URL first."); return; }
+        try { localStorage.setItem(STORAGE_KEY_BANNER, url); } catch {}
+        applyBanner();
+        showToast("Banner URL updated.");
+      });
+
+      document.getElementById("clearBannerBtn").addEventListener("click", () => {
+        try { localStorage.removeItem(STORAGE_KEY_BANNER); } catch {}
+        document.getElementById("bannerUrlInput").value = "";
+        applyBanner();
+        showToast("Banner reset to theme default.");
+      });
+
+      const filterMap = [
+        ["fSearch", "search"], ["fVerdict", "verdict"], ["fSpecies", "species"], ["fForm", "form"],
+        ["fGender", "gender"], ["fFertility", "fertility"], ["fTradeable", "tradeable"], ["fAbility", "ability"],
+        ["fHa", "ha"], ["fShiny", "shiny"], ["fAlpha", "alpha"], ["fOrigNature", "origNature"],
+        ["fMintedNature", "mintedNature"], ["fBall", "ball"], ["fTeraType", "tera"], ["fHiddenPower", "hpType"],
+        ["fHasDynamax", "hasDyn"], ["fDynamaxFactor", "dynFactor"], ["fHasGmax", "hasGmax"],
+        ["fHasSkin", "hasSkin"], ["fSkinType", "skinType"], ["fHasHeldItem", "hasHeldItem"],
+        ["fHeldItem", "heldItem"], ["fPasture", "pasture"], ["fMarks", "marks"], ["fPerfectIv", "perfectIv"],
+        ["fLevelMin", "levelMin"], ["fLevelMax", "levelMax"], ["fIvMin", "ivMin"], ["fIvMax", "ivMax"],
+        ["fEvMin", "evMin"], ["fEvMax", "evMax"], ["fScaleModMin", "scaleModMin"], ["fScaleModMax", "scaleModMax"],
+        ["fBaseScaleMin", "baseScaleMin"], ["fBaseScaleMax", "baseScaleMax"], ["fScaleMin", "scaleMin"], ["fScaleMax", "scaleMax"]
+      ];
+      filterMap.forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        const fn = () => { state.filters[key] = el.value; state.page = 1; renderAll(); };
+        el.addEventListener("input", fn);
+        el.addEventListener("change", fn);
+      });
+
+      document.getElementById("kpiGrid").addEventListener("click", (e) => {
+        const card = e.target.closest(".kpi-card");
+        if (!card) return;
+        const act = card.dataset.kpiAction;
+        if (act === "verdict") {
+          const v = card.dataset.kpiVal;
+          state.filters.verdict = state.filters.verdict === v ? "" : v;
+          document.getElementById("fVerdict").value = state.filters.verdict;
+        } else if (act === "shiny") {
+          state.filters.shiny = state.filters.shiny === "true" ? "" : "true";
+          document.getElementById("fShiny").value = state.filters.shiny;
+        } else if (act === "alpha") {
+          state.filters.alpha = state.filters.alpha === "true" ? "" : "true";
+          document.getElementById("fAlpha").value = state.filters.alpha;
+        } else if (act === "clear") {
+          state.filters.verdict = ""; state.filters.shiny = ""; state.filters.alpha = "";
+          document.getElementById("fVerdict").value = ""; document.getElementById("fShiny").value = ""; document.getElementById("fAlpha").value = "";
+        }
+        ThemeAudio.playSfx("click");
+        state.page = 1;
+        renderAll();
+      });
+
+      document.getElementById("presetRow").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-preset]");
+        if (!btn) return;
+        state.preset = btn.dataset.preset;
+        document.querySelectorAll("#presetRow button").forEach((b) => b.classList.toggle("active", b === btn));
+        ThemeAudio.playSfx("click");
+        state.page = 1;
+        renderAll();
+      });
+
+      document.getElementById("activeFiltersBar").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-pill-idx]");
+        if (!btn) return;
+        const pill = (renderActiveFilterPills._pills || [])[Number(btn.dataset.pillIdx)];
+        if (!pill) return;
+        pill.clearKeys.forEach((k) => {
+          state.filters[k] = "";
+          const found = filterMap.find(([, fk]) => fk === k);
+          if (found) document.getElementById(found[0]).value = "";
+        });
+        state.page = 1;
+        renderAll();
+      });
+
+      document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+        state.preset = "ALL";
+        document.querySelectorAll("#presetRow button").forEach((b) => b.classList.toggle("active", b.dataset.preset === "ALL"));
+        filterMap.forEach(([id, key]) => { state.filters[key] = ""; document.getElementById(id).value = ""; });
+        state.page = 1;
+        renderAll();
+      });
+
+      /* Dynamic Analytics Controls */
+      document.getElementById("chartGridCols").addEventListener("change", (e) => {
+        state.analytics.gridCols = Number(e.target.value) || 3;
+        persistAnalytics();
+        renderAnalyticsCards();
+      });
+
+      document.getElementById("addChartBtn").addEventListener("click", () => {
+        state.analytics.charts.push({
+          id: `c-${Date.now()}`, title: "New Analysis", field: "CaughtBall",
+          type: "hbar", metric: "count", sort: "val_desc", topN: 10, excludedGroups: []
+        });
+        persistAnalytics();
+        renderAnalyticsCards();
+        ThemeAudio.playSfx("click");
+      });
+
+      document.getElementById("resetChartsBtn").addEventListener("click", () => {
+        state.analytics.charts = getDefaultCharts();
+        persistAnalytics();
+        renderAnalyticsCards();
+        showToast("Reset default charts.");
+      });
+
+      document.getElementById("clearAllChartExclusionsBtn").addEventListener("click", () => {
+        state.analytics.charts.forEach((c) => { c.excludedGroups = []; });
+        persistAnalytics();
+        renderAnalyticsCards();
+        showToast("Cleared all chart exclusions.");
+      });
+
+      const chartsGrid = document.getElementById("chartsGrid");
+      chartsGrid.addEventListener("change", (e) => {
+        const prop = e.target.dataset.chProp;
+        const cid = e.target.dataset.cid;
+        if (!prop || !cid) return;
+        const ch = state.analytics.charts.find((c) => c.id === cid);
+        if (!ch) return;
+        ch[prop] = e.target.value;
+        if (prop === "field") ch.excludedGroups = [];
+        persistAnalytics();
+        renderAnalyticsCards();
+      });
+
+      chartsGrid.addEventListener("click", (e) => {
+        const unex = e.target.closest("button[data-unexclude]");
+        if (unex) {
+          const ch = state.analytics.charts.find((c) => c.id === unex.dataset.cid);
+          if (ch) {
+            ch.excludedGroups = ch.excludedGroups.filter((g) => g !== unex.dataset.unexclude);
+            persistAnalytics();
+            renderAnalyticsCards();
+          }
+          return;
+        }
+        const btn = e.target.closest("button[data-ch-act]");
+        if (btn) {
+          const act = btn.dataset.chAct, cid = btn.dataset.cid;
+          const idx = state.analytics.charts.findIndex((c) => c.id === cid);
+          if (idx < 0) return;
+          const ch = state.analytics.charts[idx];
+          if (act === "dup") state.analytics.charts.splice(idx + 1, 0, { ...ch, id: `c-${Date.now()}`, title: `${ch.title} (Copy)`, excludedGroups: [...ch.excludedGroups] });
+          else if (act === "del") state.analytics.charts.splice(idx, 1);
+          else if (act === "showAll") ch.topN = ch.topN >= 999 ? 10 : 999;
+          else if (act === "clearEx") ch.excludedGroups = [];
+          else if (act === "exclude") {
+            const sel = chartsGrid.querySelector(`select[data-exclude-sel="${cid}"]`);
+            if (sel && sel.value) excludeGroupFromChart(cid, sel.value);
+            return;
+          }
+          persistAnalytics();
+          renderAnalyticsCards();
+          return;
+        }
+        const canvas = e.target.closest("canvas.chart-canvas");
+        if (canvas) {
+          const rect = canvas.getBoundingClientRect();
+          const entry = hitTestChart(canvas.dataset.cid, e.clientX - rect.left, e.clientY - rect.top);
+          if (!entry) return;
+          if (e.shiftKey || e.altKey) {
+            excludeGroupFromChart(canvas.dataset.cid, entry.label);
+            return;
+          }
+          const ch = state.analytics.charts.find((c) => c.id === canvas.dataset.cid);
+          if (ch && ch.field === "Verdict") { state.filters.verdict = state.filters.verdict === entry.label ? "" : entry.label; document.getElementById("fVerdict").value = state.filters.verdict; renderAll(); }
+          else if (ch && ch.field === "Species") { state.filters.species = state.filters.species === entry.label ? "" : entry.label; document.getElementById("fSpecies").value = state.filters.species; renderAll(); }
+          else if (ch && ch.field === "CaughtBall") { state.filters.ball = state.filters.ball === entry.label ? "" : entry.label; document.getElementById("fBall").value = state.filters.ball; renderAll(); }
+          else if (ch && ch.field === "SkinType") { state.filters.skinType = state.filters.skinType === entry.label ? "" : entry.label; document.getElementById("fSkinType").value = state.filters.skinType; renderAll(); }
+          ThemeAudio.playSfx("click");
+        }
+      });
+
+      chartsGrid.addEventListener("contextmenu", (e) => {
+        const canvas = e.target.closest("canvas.chart-canvas");
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const entry = hitTestChart(canvas.dataset.cid, e.clientX - rect.left, e.clientY - rect.top);
+        if (entry) {
+          e.preventDefault();
+          excludeGroupFromChart(canvas.dataset.cid, entry.label);
+        }
+      });
+
+      const tip = document.getElementById("chartTooltip");
+      chartsGrid.addEventListener("mousemove", (e) => {
+        const canvas = e.target.closest("canvas.chart-canvas");
+        if (!canvas) { tip.style.display = "none"; return; }
+        const rect = canvas.getBoundingClientRect();
+        const entry = hitTestChart(canvas.dataset.cid, e.clientX - rect.left, e.clientY - rect.top);
+        if (!entry) { tip.style.display = "none"; return; }
+        tip.innerHTML = `<strong>${entry.label}</strong><br/>Value: ${entry.value} · Rows: ${entry.count}<br/><span style="opacity:.75">Click: filter · Shift/Right-click: exclude</span>`;
+        tip.style.left = `${e.clientX + 12}px`;
+        tip.style.top = `${e.clientY + 12}px`;
+        tip.style.display = "block";
+      });
+      chartsGrid.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+
+      /* Tabs, Columns & Presets */
+      document.getElementById("tabSpecimens").addEventListener("click", () => {
+        state.activeTab = "specimens";
+        document.getElementById("tabSpecimens").classList.add("active");
+        document.getElementById("tabSummary").classList.remove("active");
+        document.getElementById("specimensView").style.display = "block";
+        document.getElementById("summaryView").style.display = "none";
+        syncTopScrollbar();
+      });
+
+      document.getElementById("tabSummary").addEventListener("click", () => {
+        state.activeTab = "summary";
+        document.getElementById("tabSummary").classList.add("active");
+        document.getElementById("tabSpecimens").classList.remove("active");
+        document.getElementById("specimensView").style.display = "none";
+        document.getElementById("summaryView").style.display = "block";
+      });
+
+      refreshSavedPresetDropdown();
+      renderColumnsManager();
+
+      document.getElementById("toggleColumnsBtn").addEventListener("click", () => {
+        document.getElementById("columnsDrawer").classList.toggle("open");
+      });
+
+      [["visSprites", "sprites"], ["visBalls", "balls"], ["visBoolIcons", "boolIcons"], ["visIvEv", "ivEv"], ["visScale", "scale"], ["visDmax", "dmax"], ["visQuickVerdict", "quickVerdict"]].forEach(([id, key]) => {
+        document.getElementById(id).addEventListener("change", (e) => {
+          state.visuals[key] = e.target.checked;
+          persistColState();
+          renderAll();
+        });
+      });
+
+      document.getElementById("savePresetBtn").addEventListener("click", () => {
+        const name = document.getElementById("newPresetName").value.trim();
+        if (!name) { showToast("Enter a preset name."); return; }
+        const custom = loadJson(STORAGE_KEY_PRESETS, {});
+        custom[name] = { columnOrder: [...state.columnOrder], visibleCols: [...state.visibleCols], visuals: { ...state.visuals } };
+        saveJson(STORAGE_KEY_PRESETS, custom);
+        refreshSavedPresetDropdown();
+        document.getElementById("savedPresetSelect").value = name;
+        document.getElementById("newPresetName").value = "";
+        showToast(`Saved preset "${name}".`);
+      });
+
+      document.getElementById("loadSavedPresetBtn").addEventListener("click", () => {
+        const name = document.getElementById("savedPresetSelect").value;
+        const custom = loadJson(STORAGE_KEY_PRESETS, {});
+        if (!name || !custom[name]) return;
+        const p = custom[name];
+        state.columnOrder = [...p.columnOrder]; state.visibleCols = [...p.visibleCols];
+        state.visuals = { ...state.visuals, ...(p.visuals || {}) };
+        persistColState(); renderColumnsManager(); renderAll();
+        showToast(`Loaded "${name}".`);
+      });
+
+      document.getElementById("deleteSavedPresetBtn").addEventListener("click", () => {
+        const name = document.getElementById("savedPresetSelect").value;
+        const custom = loadJson(STORAGE_KEY_PRESETS, {});
+        if (!name || !custom[name]) return;
+        delete custom[name];
+        saveJson(STORAGE_KEY_PRESETS, custom);
+        refreshSavedPresetDropdown();
+        showToast(`Deleted "${name}".`);
+      });
+
+      const orderList = document.getElementById("orderList");
+      let draggedCol = null;
+      orderList.addEventListener("dragstart", (e) => { const item = e.target.closest(".order-item"); if (item) { draggedCol = item.dataset.col; item.classList.add("dragging"); } });
+      orderList.addEventListener("dragover", (e) => { e.preventDefault(); const item = e.target.closest(".order-item"); if (item && item.dataset.col !== draggedCol) item.classList.add("drag-over"); });
+      orderList.addEventListener("dragleave", (e) => { const item = e.target.closest(".order-item"); if (item) item.classList.remove("drag-over"); });
+      orderList.addEventListener("drop", (e) => {
+        e.preventDefault();
+        const item = e.target.closest(".order-item");
+        orderList.querySelectorAll(".order-item").forEach((el) => el.classList.remove("dragging", "drag-over"));
+        if (!item || !draggedCol || item.dataset.col === draggedCol) return;
+        const from = state.columnOrder.indexOf(draggedCol), to = state.columnOrder.indexOf(item.dataset.col);
+        if (from >= 0 && to >= 0) {
+          state.columnOrder.splice(from, 1); state.columnOrder.splice(to, 0, draggedCol);
+          persistColState(); renderColumnsManager(); renderAll();
+        }
+        draggedCol = null;
+      });
+      orderList.addEventListener("click", (e) => {
+        const up = e.target.closest("[data-move-up]"), down = e.target.closest("[data-move-down]"), cb = e.target.closest("input[data-col-toggle]");
+        if (up) {
+          const i = state.columnOrder.indexOf(up.dataset.moveUp);
+          if (i > 0) { [state.columnOrder[i - 1], state.columnOrder[i]] = [state.columnOrder[i], state.columnOrder[i - 1]]; persistColState(); renderColumnsManager(); renderAll(); }
+        } else if (down) {
+          const i = state.columnOrder.indexOf(down.dataset.moveDown);
+          if (i >= 0 && i < state.columnOrder.length - 1) { [state.columnOrder[i + 1], state.columnOrder[i]] = [state.columnOrder[i], state.columnOrder[i + 1]]; persistColState(); renderColumnsManager(); renderAll(); }
+        } else if (cb) {
+          const col = cb.dataset.colToggle;
+          if (cb.checked && !state.visibleCols.includes(col)) state.visibleCols.push(col);
+          else if (!cb.checked && state.visibleCols.length > 1) state.visibleCols = state.visibleCols.filter((c) => c !== col);
+          else cb.checked = true;
+          persistColState(); renderColumnsManager(); renderAll();
+        }
+      });
+
+      document.getElementById("columnsDrawer").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-col-preset]");
+        if (!btn) return;
+        const p = COLUMN_PRESETS[btn.dataset.colPreset];
+        if (!p) return;
+        state.columnOrder = [...p.order]; state.visibleCols = [...p.visible];
+        persistColState(); renderColumnsManager(); renderAll();
+      });
+
+      document.getElementById("specimensHead").addEventListener("click", (e) => {
+        const th = e.target.closest("th[data-col]");
+        if (!th) return;
+        const col = th.dataset.col;
+        if (state.sortKey === col) state.sortDir *= -1;
+        else { state.sortKey = col; state.sortDir = 1; }
+        renderAll();
+      });
+
+      document.getElementById("summaryHead").addEventListener("click", (e) => {
+        const th = e.target.closest("th[data-sum-col]");
+        if (!th) return;
+        const col = th.dataset.sumCol;
+        if (state.summarySortKey === col) state.summarySortDir *= -1;
+        else { state.summarySortKey = col; state.summarySortDir = col === "species" ? 1 : -1; }
+        renderAll();
+      });
+
+      document.getElementById("specimensBody").addEventListener("change", (e) => {
+        const sel = e.target.closest("select[data-quick-uuid]");
+        if (!sel) return;
+        e.stopPropagation();
+        setVerdictForUuid(sel.dataset.quickUuid, sel.value);
+      });
+
+      document.getElementById("specimensBody").addEventListener("click", (e) => {
+        if (e.target.closest("select")) return;
+        const tr = e.target.closest("tr[data-uuid]");
+        if (tr) openDrawer(tr.dataset.uuid);
+      });
+
+      document.getElementById("pageSizeSelect").addEventListener("change", (e) => { state.pageSize = Number(e.target.value) || 25; state.page = 1; renderAll(); });
+      document.getElementById("prevPageBtn").addEventListener("click", () => { if (state.page > 1) { state.page--; renderAll(); } });
+      document.getElementById("nextPageBtn").addEventListener("click", () => {
+        const maxPage = Math.max(1, Math.ceil(getFilteredRows().length / state.pageSize));
+        if (state.page < maxPage) { state.page++; renderAll(); }
+      });
+
+      const topTrack = document.getElementById("topScrollTrack"), wrap = document.getElementById("tableWrap");
+      let syncing = false;
+      topTrack.addEventListener("scroll", () => { if (syncing) return; syncing = true; wrap.scrollLeft = topTrack.scrollLeft; syncing = false; });
+      wrap.addEventListener("scroll", () => { if (syncing) return; syncing = true; topTrack.scrollLeft = wrap.scrollLeft; syncing = false; });
+
+      document.getElementById("closeDrawerBtn").addEventListener("click", () => document.getElementById("drawerBackdrop").classList.remove("open"));
+      document.getElementById("drawerBackdrop").addEventListener("click", (e) => { if (e.target.id === "drawerBackdrop") e.currentTarget.classList.remove("open"); });
+      document.getElementById("drawerVerdictSelect").addEventListener("change", (e) => { if (state.selectedUuid) setVerdictForUuid(state.selectedUuid, e.target.value); });
+      const stepDrawer = (delta) => {
+        const rows = getFilteredRows();
+        const idx = rows.findIndex((r) => r.UUID === state.selectedUuid);
+        const next = rows[idx + delta];
+        if (next) openDrawer(next.UUID);
+      };
+      document.getElementById("drawerPrevBtn").addEventListener("click", () => stepDrawer(-1));
+      document.getElementById("drawerNextBtn").addEventListener("click", () => stepDrawer(1));
+
+      document.getElementById("csvFileInput").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const raw = String(reader.result || "");
+            let parsed = [];
+            if (file.name.toLowerCase().endsWith(".json") || raw.trim().startsWith("[")) {
+              const arr = JSON.parse(raw);
+              if (Array.isArray(arr)) {
+                parsed = arr.map((item, i) => {
+                  const obj = {};
+                  CSV_COLUMNS.forEach((c) => { obj[c] = item[c] ?? ""; });
+                  obj.UUID = obj.UUID || `imp-json-${i + 1}`;
+                  obj.Verdict = normalizeVerdict(obj.Verdict);
+                  obj.SkinType = obj.SkinType || "none";
+                  return obj;
+                });
+              }
+            } else {
+              parsed = parseCsv(raw);
+            }
+            if (!parsed.length) { showToast("No rows found."); return; }
+            const overrides = loadJson(STORAGE_KEY_VERDICTS, {});
+            state.dataset = parsed.map((r) => overrides[r.UUID] ? { ...r, Verdict: normalizeVerdict(overrides[r.UUID]) } : r);
+            state.isCustomDataset = true;
+            state.page = 1;
+            populateSelects();
+            renderAll();
+            showToast(`Imported ${parsed.length} rows.`);
+          } catch { showToast("Failed to parse file."); }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      const download = (name, content, mime) => {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = name; a.click();
+        URL.revokeObjectURL(url);
+      };
+      document.getElementById("exportCsvBtn").addEventListener("click", () => { download("cobblemon_triage_5verdicts.csv", toCsv(getFilteredRows()), "text/csv;charset=utf-8"); showToast("Exported CSV."); });
+      document.getElementById("exportJsonBtn").addEventListener("click", () => { download("cobblemon_triage_5verdicts.json", JSON.stringify(getFilteredRows(), null, 2), "application/json"); showToast("Exported JSON."); });
+      document.getElementById("resetSampleBtn").addEventListener("click", () => {
+        try { localStorage.removeItem(STORAGE_KEY_VERDICTS); } catch {}
+        state.dataset = generateSyntheticSample60();
+        state.isCustomDataset = false;
+        state.page = 1;
+        populateSelects();
+        renderAll();
+        showToast("Reset to 60-Pokémon sample.");
+      });
+
+      window.addEventListener("resize", () => {
+        drawAllAnalyticsCharts(getFilteredRows());
+        syncTopScrollbar();
+      });
+    }
+
+    const initialTheme = (() => { try { return localStorage.getItem(STORAGE_KEY_THEME) || "discord"; } catch { return "discord"; } })();
+    populateSelects();
+    bindEvents();
+    applyTheme(initialTheme, false);
+    renderAll();
+  </script>
+</body>
+</html>
