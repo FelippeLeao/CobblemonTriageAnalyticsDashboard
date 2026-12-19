@@ -816,13 +816,13 @@
         <div class="leaum-banner-sub">Customizable Banner · 3 Themes &amp; Web Audio Engine · Visual Boolean Badges · Dynamic Analytics &amp; Exclusions</div>
       </div> -->
       <!-- <div class="leaum-banner-controls"> -->
-      <div class="">
+      <!-- <div class="">
         <label class="btn-like small" for="bannerFileInput">Upload Banner</label>
         <input id="bannerFileInput" type="file" accept="image/*" hidden />
         <input id="bannerUrlInput" type="url" placeholder="Paste banner URL..." style="width:165px;padding:4px 7px;font-size:10px;" />
         <button id="applyBannerUrlBtn" type="button" class="small primary">Set URL</button>
         <button id="clearBannerBtn" type="button" class="small danger">Reset</button>
-      </div>
+      </div> -->
     </section>
 
     <!-- Top Toolbar -->
@@ -1186,7 +1186,7 @@
     const STORAGE_KEY_STATE = "cobblemon_triage_col_state_v6";
     const STORAGE_KEY_ANALYTICS = "cobblemon_triage_analytics_v3";
     const STORAGE_KEY_THEME = "cobblemon_triage_theme_v2";
-    const STORAGE_KEY_BANNER = "cobblemon_triage_banner_v2";
+    // const STORAGE_KEY_BANNER = "cobblemon_triage_banner_v2";
 
     /* YouTube IFrame API Music Player */
     const YT_TRACKS = {
@@ -1336,28 +1336,28 @@
       };
     })();
 
-    function getDefaultBannerSvg(theme) {
-      if (theme === "pokeball") {
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200"><rect width="1200" height="100" fill="#dc2626"/><rect y="100" width="1200" height="100" fill="#f8fafc"/><rect y="90" width="1200" height="20" fill="#18181b"/><circle cx="1050" cy="100" r="42" fill="#f8fafc" stroke="#18181b" stroke-width="12"/><circle cx="1050" cy="100" r="16" fill="#facc15" stroke="#18181b" stroke-width="6"/></svg>`;
-        return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-      }
-      if (theme === "grass") {
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200"><rect width="1200" height="72" fill="#6ec433"/><rect y="72" width="1200" height="16" fill="#4f9421"/><rect y="88" width="1200" height="112" fill="#7c5635"/><g fill="#593b22" opacity="0.65"><rect x="60" y="110" width="32" height="18"/><rect x="240" y="140" width="38" height="20"/><rect x="520" y="116" width="28" height="16"/><rect x="810" y="138" width="40" height="20"/><rect x="1040" y="112" width="34" height="18"/></g></svg>`;
-        return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-      }
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200"><defs><linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5865f2"/><stop offset="55%" stop-color="#2b2d31"/><stop offset="100%" stop-color="#1e1f22"/></linearGradient></defs><rect width="1200" height="200" fill="url(#d)"/><circle cx="1040" cy="95" r="115" fill="#00a8fc" opacity="0.14"/><circle cx="140" cy="170" r="90" fill="#5865f2" opacity="0.22"/></svg>`;
-      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-    }
+    // function getDefaultBannerSvg(theme) {
+    //   if (theme === "pokeball") {
+    //     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200"><rect width="1200" height="100" fill="#dc2626"/><rect y="100" width="1200" height="100" fill="#f8fafc"/><rect y="90" width="1200" height="20" fill="#18181b"/><circle cx="1050" cy="100" r="42" fill="#f8fafc" stroke="#18181b" stroke-width="12"/><circle cx="1050" cy="100" r="16" fill="#facc15" stroke="#18181b" stroke-width="6"/></svg>`;
+    //     return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+    //   }
+    //   if (theme === "grass") {
+    //     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200"><rect width="1200" height="72" fill="#6ec433"/><rect y="72" width="1200" height="16" fill="#4f9421"/><rect y="88" width="1200" height="112" fill="#7c5635"/><g fill="#593b22" opacity="0.65"><rect x="60" y="110" width="32" height="18"/><rect x="240" y="140" width="38" height="20"/><rect x="520" y="116" width="28" height="16"/><rect x="810" y="138" width="40" height="20"/><rect x="1040" y="112" width="34" height="18"/></g></svg>`;
+    //     return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+    //   }
+    //   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200"><defs><linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5865f2"/><stop offset="55%" stop-color="#2b2d31"/><stop offset="100%" stop-color="#1e1f22"/></linearGradient></defs><rect width="1200" height="200" fill="url(#d)"/><circle cx="1040" cy="95" r="115" fill="#00a8fc" opacity="0.14"/><circle cx="140" cy="170" r="90" fill="#5865f2" opacity="0.22"/></svg>`;
+    //   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+    // }
 
-    function applyBanner() {
-      const img = document.getElementById("bannerBgImg");
-      if (!img) return;
-      let saved = "";
-      try { saved = localStorage.getItem(STORAGE_KEY_BANNER) || ""; } catch {}
-      const theme = document.documentElement.dataset.theme || "discord";
-      img.onerror = () => { img.onerror = null; img.src = getDefaultBannerSvg(theme); };
-      img.src = saved || getDefaultBannerSvg(theme);
-    }
+    // function applyBanner() {
+    //   const img = document.getElementById("bannerBgImg");
+    //   if (!img) return;
+    //   let saved = "";
+    //   try { saved = localStorage.getItem(STORAGE_KEY_BANNER) || ""; } catch {}
+    //   const theme = document.documentElement.dataset.theme || "discord";
+    //   img.onerror = () => { img.onerror = null; img.src = getDefaultBannerSvg(theme); };
+    //   img.src = saved || getDefaultBannerSvg(theme);
+    // }
 
     function applyTheme(theme, playSound = false) {
       const valid = ["discord", "pokeball", "grass"].includes(theme) ? theme : "discord";
@@ -1365,7 +1365,7 @@
       const sel = document.getElementById("themeSelect");
       if (sel) sel.value = valid;
       try { localStorage.setItem(STORAGE_KEY_THEME, valid); } catch {}
-      applyBanner();
+      /*applyBanner();*/
       ThemeAudio.restartIfPlaying(valid);
       if (playSound) ThemeAudio.playSfx("theme", valid);
       renderAnalyticsCards();
@@ -2335,33 +2335,33 @@
       document.getElementById("volumeSlider").addEventListener("input", (e) => ThemeAudio.setVolume(e.target.value));
 
 
-      document.getElementById("bannerFileInput").addEventListener("change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try { localStorage.setItem(STORAGE_KEY_BANNER, String(reader.result || "")); } catch {}
-          applyBanner();
-          showToast("Banner image uploaded.");
-        };
-        reader.readAsDataURL(file);
-        e.target.value = "";
-      });
+      // document.getElementById("bannerFileInput").addEventListener("change", (e) => {
+      //   const file = e.target.files?.[0];
+      //   if (!file) return;
+      //   const reader = new FileReader();
+      //   reader.onload = () => {
+      //     try { localStorage.setItem(STORAGE_KEY_BANNER, String(reader.result || "")); } catch {}
+      //     applyBanner();
+      //     showToast("Banner image uploaded.");
+      //   };
+      //   reader.readAsDataURL(file);
+      //   e.target.value = "";
+      // });
 
-      document.getElementById("applyBannerUrlBtn").addEventListener("click", () => {
-        const url = document.getElementById("bannerUrlInput").value.trim();
-        if (!url) { showToast("Enter a banner URL first."); return; }
-        try { localStorage.setItem(STORAGE_KEY_BANNER, url); } catch {}
-        applyBanner();
-        showToast("Banner URL updated.");
-      });
+      // document.getElementById("applyBannerUrlBtn").addEventListener("click", () => {
+      //   const url = document.getElementById("bannerUrlInput").value.trim();
+      //   if (!url) { showToast("Enter a banner URL first."); return; }
+      //   try { localStorage.setItem(STORAGE_KEY_BANNER, url); } catch {}
+      //   applyBanner();
+      //   showToast("Banner URL updated.");
+      // });
 
-      document.getElementById("clearBannerBtn").addEventListener("click", () => {
-        try { localStorage.removeItem(STORAGE_KEY_BANNER); } catch {}
-        document.getElementById("bannerUrlInput").value = "";
-        applyBanner();
-        showToast("Banner reset to theme default.");
-      });
+      // document.getElementById("clearBannerBtn").addEventListener("click", () => {
+      //   try { localStorage.removeItem(STORAGE_KEY_BANNER); } catch {}
+      //   document.getElementById("bannerUrlInput").value = "";
+      //   applyBanner();
+      //   showToast("Banner reset to theme default.");
+      // });
 
       const filterMap = [
         ["fSearch", "search"], ["fVerdict", "verdict"], ["fSpecies", "species"], ["fForm", "form"],
