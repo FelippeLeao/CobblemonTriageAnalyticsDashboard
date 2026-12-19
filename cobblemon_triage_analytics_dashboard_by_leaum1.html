@@ -149,7 +149,7 @@
       border: 2px solid var(--border-strong);
       box-shadow: var(--shadow-panel);
       margin-bottom: 14px;
-      min-height: 138px;
+      min-height: 200px;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
@@ -165,7 +165,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      z-index: 0;
+      z-index: 2;
       opacity: 0.9;
     }
 
@@ -811,11 +811,12 @@
     <!-- Hero Banner -->
     <section class="leaum-banner" aria-label="Dashboard Header Banner">
       <img id="bannerBgImg" class="leaum-banner-bg" src="" alt="Leaum1 Dashboard Banner" />
-      <div class="leaum-banner-content">
+      <!-- <div class="leaum-banner-content">
         <div class="leaum-banner-title">Cobblemon Triage Analytics Dashboard by Leaum1</div>
         <div class="leaum-banner-sub">Customizable Banner · 3 Themes &amp; Web Audio Engine · Visual Boolean Badges · Dynamic Analytics &amp; Exclusions</div>
-      </div>
-      <div class="leaum-banner-controls">
+      </div> -->
+      <!-- <div class="leaum-banner-controls"> -->
+      <div class="">
         <label class="btn-like small" for="bannerFileInput">Upload Banner</label>
         <input id="bannerFileInput" type="file" accept="image/*" hidden />
         <input id="bannerUrlInput" type="url" placeholder="Paste banner URL..." style="width:165px;padding:4px 7px;font-size:10px;" />
@@ -832,7 +833,8 @@
           <span>Storage Triage Console</span>
           <span id="datasetBadge" class="badge">Sample Dataset (60 Pokémon)</span>
         </div>
-        <div class="brand-sub">5-Verdict Triage · 58 CSV Fields · Separate Shiny &amp; Alpha Summarizers · RFC-4180 CSV/JSON I/O</div>
+        <!-- <div class="brand-sub">5-Verdict Triage · 58 CSV Fields · Separate Shiny &amp; Alpha Summarizers · RFC-4180 CSV/JSON I/O</div> -->
+         <div class="brand-sub">Play · Analyze · Organize · Trade</div>
       </div>
       <div class="toolbar-actions">
         <select id="themeSelect" style="width:auto;min-width:165px;" aria-label="Select Visual Theme">
@@ -1117,6 +1119,9 @@
   <div id="chartTooltip" class="chart-tooltip"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <div id="yt-music-player" style="display:none;"></div>
+  <script src="https://www.youtube.com/iframe_api"></script>
+
   <script>
     const VERDICTS = ["KEEP", "REVIEW", "RELEASE", "Trade / Sell", "Released / Sold / Traded"];
 
@@ -1184,6 +1189,73 @@
     const STORAGE_KEY_BANNER = "cobblemon_triage_banner_v2";
 
     /* Theme Audio Engine (Web Audio API) */
+
+    const YT_TRACKS = {
+      pokeball: "/watch?v=biLeC5D4S48",
+      grass: "/watch?v=atgjKEgSqSU",
+      discord: "/watch?v=rqQMxm6er8o"
+    };
+
+    let ytPlayer = null;
+    let ytReady = false;
+    let currentTheme = "discord";
+    let musicEnabled = false;
+    let musicVolume = 35; // 0 to 100
+
+    // YouTube calls this automatically once the API loads
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player("yt-music-player", {
+        height: "1",
+        width: "1",
+        videoId: YT_TRACKS[currentTheme],
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          loop: 1,
+          playlist: YT_TRACKS[currentTheme] // required by YouTube for single-video looping
+        },
+        events: {
+          onReady: () => {
+            ytReady = true;
+            ytPlayer.setVolume(musicVolume);
+          }
+        }
+      });
+    }
+
+    // Call when clicking your Play / Mute button
+    function toggleMusic(enable) {
+      musicEnabled = enable;
+      if (!ytReady) return;
+      if (musicEnabled) {
+        ytPlayer.playVideo();
+      } else {
+        ytPlayer.pauseVideo();
+      }
+    }
+
+    // Call when switching themes
+    function switchThemeMusic(themeName) {
+      currentTheme = themeName;
+      if (!ytReady || !YT_TRACKS[themeName]) return;
+
+      const videoId = YT_TRACKS[themeName];
+      if (musicEnabled) {
+        ytPlayer.loadVideoById(videoId);
+        ytPlayer.setLoop(true);
+      } else {
+        ytPlayer.cueVideoById(videoId);
+      }
+    }
+
+    // Call from your volume slider (expects 0–100)
+    function setMusicVolume(vol) {
+      musicVolume = vol;
+      if (ytReady) ytPlayer.setVolume(vol);
+    }
+
+
+
     const ThemeAudio = (() => {
       let ctx = null;
       let sfxEnabled = true;
@@ -1275,12 +1347,16 @@
         getSfx: () => sfxEnabled,
         setMusic: (v, theme) => {
           musicEnabled = Boolean(v);
-          if (musicEnabled) startMusic(theme);
-          else stopMusic();
+          /*if (musicEnabled) startMusic(theme);*/
+          if (musicEnabled) toggleMusic(theme);
+          /*else stopMusic();*/
+          else setMusicVolume(0);
+          
           return musicEnabled;
         },
         getMusic: () => musicEnabled,
-        restartIfPlaying: (theme) => { if (musicEnabled) startMusic(theme); }
+        /*restartIfPlaying: (theme) => { if (musicEnabled) startMusic(theme); }*/
+        restartIfPlaying: (theme) => { if (musicEnabled) switchThemeMusic(theme); }
       };
     })();
 
@@ -2279,7 +2355,9 @@
         showToast(next ? `Playing ${theme} music loop.` : "Music stopped.");
       });
 
-      document.getElementById("volumeSlider").addEventListener("input", (e) => ThemeAudio.setVolume(e.target.value));
+      /*document.getElementById("volumeSlider").addEventListener("input", (e) => ThemeAudio.setVolume(e.target.value));*/
+      document.getElementById("volumeSlider").addEventListener("input", (e) => setMusicVolume(e.target.value));
+
 
       document.getElementById("bannerFileInput").addEventListener("change", (e) => {
         const file = e.target.files?.[0];
