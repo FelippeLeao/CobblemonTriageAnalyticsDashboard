@@ -1119,7 +1119,7 @@
   <div id="chartTooltip" class="chart-tooltip"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <div id="yt-music-player" style="display:none;"></div>
+  <div id="yt-music-player" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;"></div>
   <script src="https://www.youtube.com/iframe_api"></script>
 
   <script>
@@ -1188,87 +1188,96 @@
     const STORAGE_KEY_THEME = "cobblemon_triage_theme_v2";
     const STORAGE_KEY_BANNER = "cobblemon_triage_banner_v2";
 
-    /* Theme Audio Engine (Web Audio API) */
-
+    /* YouTube IFrame API Music Player */
     const YT_TRACKS = {
-      pokeball: "/watch?v=biLeC5D4S48",
-      grass: "/watch?v=atgjKEgSqSU",
-      discord: "/watch?v=rqQMxm6er8o"
+      pokeball: "biLeC5D4S48",
+      grass: "atgjKEgSqSU",
+      discord: "rqQMxm6er8o"
     };
 
     let ytPlayer = null;
     let ytReady = false;
-    let currentTheme = "discord";
+    let currentMusicTheme = "discord";
     let musicEnabled = false;
-    let musicVolume = 35; // 0 to 100
+    let musicVolume = 50; // 0 to 100 for YouTube API
 
-    // YouTube calls this automatically once the API loads
     function onYouTubeIframeAPIReady() {
+      const videoId = YT_TRACKS[currentMusicTheme] || YT_TRACKS.discord;
       ytPlayer = new YT.Player("yt-music-player", {
         height: "1",
         width: "1",
-        videoId: YT_TRACKS[currentTheme],
+        videoId,
         playerVars: {
           autoplay: 0,
           controls: 0,
           loop: 1,
-          playlist: YT_TRACKS[currentTheme] // required by YouTube for single-video looping
+          playlist: videoId
         },
         events: {
           onReady: () => {
             ytReady = true;
             ytPlayer.setVolume(musicVolume);
+            if (musicEnabled) {
+              ytPlayer.playVideo();
+            }
+          },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.ENDED && musicEnabled) {
+              ytPlayer.playVideo();
+            }
           }
         }
       });
     }
 
-    // Call when clicking your Play / Mute button
-    function toggleMusic(enable) {
-      musicEnabled = enable;
-      if (!ytReady) return;
+    function setYtVolume(normalizedVol) {
+      const clamped = Math.min(1, Math.max(0, Number(normalizedVol) || 0));
+      musicVolume = Math.round(clamped * 100);
+      if (ytReady && ytPlayer) {
+        ytPlayer.setVolume(musicVolume);
+      }
+    }
+
+    function toggleYtMusic(enable, theme) {
+      musicEnabled = Boolean(enable);
+      if (theme && YT_TRACKS[theme]) {
+        currentMusicTheme = theme;
+      }
+      if (!ytReady || !ytPlayer) return musicEnabled;
+
+      const desiredId = YT_TRACKS[currentMusicTheme] || YT_TRACKS.discord;
       if (musicEnabled) {
-        ytPlayer.playVideo();
+        ytPlayer.setVolume(musicVolume);
+        const currentUrl = ytPlayer.getVideoUrl ? ytPlayer.getVideoUrl() : "";
+        if (!currentUrl.includes(desiredId)) {
+          ytPlayer.loadVideoById({ videoId: desiredId });
+        } else {
+          ytPlayer.playVideo();
+        }
       } else {
         ytPlayer.pauseVideo();
       }
+      return musicEnabled;
     }
 
-    // Call when switching themes
-    function switchThemeMusic(themeName) {
-      currentTheme = themeName;
-      if (!ytReady || !YT_TRACKS[themeName]) return;
+    function switchYtThemeMusic(themeName) {
+      if (!YT_TRACKS[themeName] || themeName === currentMusicTheme) return;
+      currentMusicTheme = themeName;
+      if (!ytReady || !ytPlayer) return;
 
       const videoId = YT_TRACKS[themeName];
       if (musicEnabled) {
-        ytPlayer.loadVideoById(videoId);
-        ytPlayer.setLoop(true);
+        ytPlayer.loadVideoById({ videoId });
       } else {
-        ytPlayer.cueVideoById(videoId);
+        ytPlayer.cueVideoById({ videoId });
       }
     }
 
-    // Call from your volume slider (expects 0–100)
-    function setMusicVolume(vol) {
-      musicVolume = vol;
-      if (ytReady) ytPlayer.setVolume(vol);
-    }
-
-
-
+    /* Theme Audio Engine (Web Audio API for SFX only; YouTube API for music) */
     const ThemeAudio = (() => {
       let ctx = null;
       let sfxEnabled = true;
-      let musicEnabled = false;
       let volume = 0.5;
-      let musicTimer = null;
-      let stepIdx = 0;
-
-      const TRACKS = {
-        pokeball: { wave: "square", tempoMs: 220, notes: [261.63, 329.63, 392.0, 523.25, 392.0, 329.63, 293.66, 392.0, 261.63, 392.0, 440.0, 523.25] },
-        grass: { wave: "triangle", tempoMs: 460, notes: [392.0, 440.0, 493.88, 392.0, 329.63, 392.0, 293.66, 329.63, 261.63, 329.63] },
-        discord: { wave: "sine", tempoMs: 380, notes: [220.0, 261.63, 329.63, 392.0, 329.63, 261.63, 246.94, 293.66] }
-      };
 
       function ensureCtx() {
         if (!ctx) {
@@ -1313,50 +1322,17 @@
         }
       }
 
-      function startMusic(theme) {
-        stopMusic();
-        const c = ensureCtx();
-        if (!c) return;
-        const tr = TRACKS[theme] || TRACKS.discord;
-        musicTimer = setInterval(() => {
-          if (!musicEnabled || volume <= 0) return;
-          const note = tr.notes[stepIdx % tr.notes.length];
-          stepIdx++;
-          const osc = c.createOscillator();
-          const g = c.createGain();
-          osc.type = tr.wave;
-          osc.frequency.setValueAtTime(note, c.currentTime);
-          const base = tr.wave === "square" ? 0.022 : 0.04;
-          g.gain.setValueAtTime(Math.max(0.0004, base * volume), c.currentTime);
-          g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + (tr.tempoMs / 1000) * 0.85);
-          osc.connect(g);
-          g.connect(c.destination);
-          osc.start();
-          osc.stop(c.currentTime + (tr.tempoMs / 1000) * 0.9);
-        }, tr.tempoMs);
-      }
-
-      function stopMusic() {
-        if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
-      }
-
       return {
         playSfx,
-        setVolume: (v) => { volume = Math.min(1, Math.max(0, Number(v) || 0)); },
+        setVolume: (v) => {
+          volume = Math.min(1, Math.max(0, Number(v) || 0));
+          setYtVolume(volume);
+        },
         setSfx: (v) => { sfxEnabled = Boolean(v); return sfxEnabled; },
         getSfx: () => sfxEnabled,
-        setMusic: (v, theme) => {
-          musicEnabled = Boolean(v);
-          /*if (musicEnabled) startMusic(theme);*/
-          if (musicEnabled) toggleMusic(theme);
-          /*else stopMusic();*/
-          else setMusicVolume(0);
-          
-          return musicEnabled;
-        },
+        setMusic: (v, theme) => toggleYtMusic(v, theme),
         getMusic: () => musicEnabled,
-        /*restartIfPlaying: (theme) => { if (musicEnabled) startMusic(theme); }*/
-        restartIfPlaying: (theme) => { if (musicEnabled) switchThemeMusic(theme); }
+        restartIfPlaying: (theme) => switchYtThemeMusic(theme)
       };
     })();
 
@@ -2356,7 +2332,7 @@
       });
 
       /*document.getElementById("volumeSlider").addEventListener("input", (e) => ThemeAudio.setVolume(e.target.value));*/
-      document.getElementById("volumeSlider").addEventListener("input", (e) => setMusicVolume(e.target.value));
+      document.getElementById("volumeSlider").addEventListener("input", (e) => ThemeAudio.setVolume(e.target.value));
 
 
       document.getElementById("bannerFileInput").addEventListener("change", (e) => {
