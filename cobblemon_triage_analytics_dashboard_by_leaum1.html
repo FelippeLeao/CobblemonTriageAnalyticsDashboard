@@ -669,6 +669,158 @@
       pointer-events: none;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Dynamic Analytics Overview */
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 11px;
+    }
+
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 220px;
+    }
+
+    .chart-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chart-title {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .chart-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .chart-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 165px;
+    }
+
+    .chart-donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .chart-donut-svg {
+      width: 124px;
+      height: 124px;
+      flex-shrink: 0;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      min-width: 0;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .chart-legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    .chart-legend-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .chart-legend-label span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chart-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .chart-bars {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+
+    .chart-bar-row {
+      display: grid;
+      grid-template-columns: minmax(85px, 120px) 1fr 48px;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+    }
+
+    .chart-bar-label {
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chart-bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .chart-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .chart-bar-val {
+      text-align: right;
+      color: var(--text-primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .chart-empty {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
   </style>
 </head>
 <body>
@@ -832,7 +984,14 @@
       </div>
     </section>
 
-    <!-- Dynamic Analytics Overview was here -->
+    <!-- Dynamic Analytics Overview -->
+    <section class="panel" aria-label="Dynamic Analytics Overview">
+      <div class="panel-header">
+        <div class="panel-title">Dynamic Analytics Overview</div>
+        <div id="analyticsSummaryMeta" class="panel-meta">Live charts reflecting current filtered dataset</div>
+      </div>
+      <div id="analyticsGrid" class="analytics-grid"></div>
+    </section>
 
     <!-- Specimens & Species Summary -->
     <section class="panel" aria-label="Listings & Species Summary">
@@ -1747,10 +1906,11 @@
       sel.innerHTML = `<option value="">-- Select Saved Preset --</option>` + Object.keys(custom).sort().map((n) => `<option value="${n}">${n}</option>`).join("");
     }
 
-    function renderAll() {
+function renderAll() {
       const rows = getFilteredRows();
       renderActiveFilterPills();
       renderKpis(rows);
+      renderAnalyticsCharts(rows);
       renderSpecimensTable(rows);
       renderSummaryTable(rows);
       const badge = document.getElementById("datasetBadge");
@@ -2084,6 +2244,167 @@
     populateSelects();
     bindEvents();
     applyTheme(initialTheme, false);
+    // Dynamic Analytics Overview section
+
+    const CHART_PALETTE = [
+          "#5865f2", "#23a559", "#f0b232", "#f23f42", "#38bdf8",
+          "#e879f9", "#22d3ee", "#a3e635", "#fb923c", "#94a3b8"
+        ];
+
+        function escapeHtml(str) {
+          return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function countBy(rows, keyFn) {
+          const map = new Map();
+          rows.forEach((r) => {
+            const key = String(keyFn(r) ?? "None").trim() || "None";
+            map.set(key, (map.get(key) || 0) + 1);
+          });
+          return [...map.entries()].sort((a, b) => b[1] - a[1]);
+        }
+
+        function buildDonutChartHtml(title, subtitle, entries, colorMap = {}) {
+          const total = entries.reduce((s, [, c]) => s + c, 0);
+          if (!total) {
+            return `<div class="chart-card"><div class="chart-card-head"><span class="chart-title">${title}</span><span class="chart-sub">${subtitle}</span></div><div class="chart-body"><div class="chart-empty">No matching data</div></div></div>`;
+          }
+
+          const radius = 44;
+          const circumference = 2 * Math.PI * radius;
+          let offset = 0;
+
+          const slices = entries.map(([label, count], i) => {
+            const pct = count / total;
+            const dash = pct * circumference;
+            const color = colorMap[label] || CHART_PALETTE[i % CHART_PALETTE.length];
+            const circle = `<circle cx="62" cy="62" r="${radius}" fill="none" stroke="${color}" stroke-width="18" stroke-dasharray="${dash.toFixed(2)} ${(circumference - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 62 62)"><title>${escapeHtml(label)}: ${count} (${(pct * 100).toFixed(1)}%)</title></circle>`;
+            offset += dash;
+            return circle;
+          }).join("");
+
+          const legend = entries.map(([label, count], i) => {
+            const color = colorMap[label] || CHART_PALETTE[i % CHART_PALETTE.length];
+            const pct = ((count / total) * 100).toFixed(1);
+            return `<div class="chart-legend-row">
+              <span class="chart-legend-label"><span class="chart-swatch" style="background:${color}"></span><span title="${escapeHtml(label)}">${escapeHtml(label)}</span></span>
+              <strong>${count} <span style="color:var(--text-muted);font-weight:500;">(${pct}%)</span></strong>
+            </div>`;
+          }).join("");
+
+          return `<div class="chart-card">
+            <div class="chart-card-head">
+              <span class="chart-title">${title}</span>
+              <span class="chart-sub">${subtitle}</span>
+            </div>
+            <div class="chart-body">
+              <div class="chart-donut-wrap">
+                <svg class="chart-donut-svg" viewBox="0 0 124 124" role="img" aria-label="${escapeHtml(title)}">
+                  <circle cx="62" cy="62" r="${radius}" fill="none" stroke="var(--bg-input)" stroke-width="18"></circle>
+                  ${slices}
+                  <text x="62" y="59" text-anchor="middle" fill="var(--text-primary)" font-size="16" font-weight="800">${total}</text>
+                  <text x="62" y="73" text-anchor="middle" fill="var(--text-muted)" font-size="9">Total</text>
+                </svg>
+                <div class="chart-legend">${legend}</div>
+              </div>
+            </div>
+          </div>`;
+        }
+
+        function buildBarChartHtml(title, subtitle, entries, colorMap = {}, singleColor = null) {
+          const total = entries.reduce((s, [, c]) => s + c, 0);
+          if (!total) {
+            return `<div class="chart-card"><div class="chart-card-head"><span class="chart-title">${title}</span><span class="chart-sub">${subtitle}</span></div><div class="chart-body"><div class="chart-empty">No matching data</div></div></div>`;
+          }
+
+          const maxVal = Math.max(...entries.map(([, c]) => c), 1);
+          const bars = entries.map(([label, count], i) => {
+            const pct = (count / maxVal) * 100;
+            const color = singleColor || colorMap[label] || CHART_PALETTE[i % CHART_PALETTE.length];
+            return `<div class="chart-bar-row" title="${escapeHtml(label)}: ${count}">
+              <span class="chart-bar-label">${escapeHtml(label)}</span>
+              <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${pct.toFixed(1)}%;background:${color}"></div></div>
+              <span class="chart-bar-val">${count}</span>
+            </div>`;
+          }).join("");
+
+          return `<div class="chart-card">
+            <div class="chart-card-head">
+              <span class="chart-title">${title}</span>
+              <span class="chart-sub">${subtitle}</span>
+            </div>
+            <div class="chart-body">
+              <div class="chart-bars">${bars}</div>
+            </div>
+          </div>`;
+        }
+
+        function renderAnalyticsCharts(rows) {
+          const meta = document.getElementById("analyticsSummaryMeta");
+          const grid = document.getElementById("analyticsGrid");
+          if (!grid) return;
+          if (meta) meta.textContent = `Live charts for ${rows.length} of ${state.dataset.length} specimens`;
+
+          const verdictColors = {
+            KEEP: "#23a559",
+            REVIEW: "#f0b232",
+            RELEASE: "#f23f42",
+            "Trade / Sell": "#38bdf8",
+            "Released / Sold / Traded": "#94a3b8"
+          };
+          const yesNoColors = { Yes: "#23a559", No: "#64748b" };
+
+          // 1. Verdict Breakdown
+          const verdictEntries = VERDICTS.map((v) => [v, rows.filter((r) => r.Verdict === v).length]).filter(([, c]) => c > 0);
+
+          // 2. Reason Breakdown (top 10)
+          const reasonEntries = countBy(rows, (r) => r.Reason || "Unspecified").slice(0, 10);
+
+          // 3. SkinType Distribution
+          const skinEntries = countBy(rows, (r) => r.SkinType || "none");
+
+          // 4. PerfectIvCount (ordered 0..6)
+          const perfectIvEntries = ["0", "1", "2", "3", "4", "5", "6"].map((k) => [
+            `${k} Perfect`,
+            rows.filter((r) => String(r.PerfectIvCount ?? "0") === k).length
+          ]);
+
+          // 5. Shiny Pokemon
+          const shinyYes = rows.filter((r) => toBool(r.IsShiny)).length;
+          const shinyEntries = [["Yes", shinyYes], ["No", rows.length - shinyYes]].filter(([, c]) => c > 0);
+
+          // 6. Alpha Pokemon
+          const alphaYes = rows.filter((r) => toBool(r.IsAlpha)).length;
+          const alphaEntries = [["Yes", alphaYes], ["No", rows.length - alphaYes]].filter(([, c]) => c > 0);
+
+          // 7. Scaled Pokemon (Effective Scale != 1.00 or Scale Modifier != 1.00)
+          const scaledYes = rows.filter((r) => Math.abs(toNum(r["Effective Scale"], 1) - 1) > 0.05).length;
+          const scaledEntries = [["Yes", scaledYes], ["No", rows.length - scaledYes]].filter(([, c]) => c > 0);
+
+          // 8. Event Pokemon (has EarnedMarks != "None" or has Skin)
+          const eventYes = rows.filter((r) => (r.EarnedMarks && r.EarnedMarks !== "None") || toBool(r.HasSkin)).length;
+          const eventEntries = [["Yes", eventYes], ["No", rows.length - eventYes]].filter(([, c]) => c > 0);
+
+          // 9. CaughtBall Distribution
+          const ballEntries = countBy(rows, (r) => r.CaughtBall || "Unknown");
+
+          grid.innerHTML = [
+            buildDonutChartHtml("Verdict Breakdown", `${verdictEntries.length} verdicts`, verdictEntries, verdictColors),
+            buildBarChartHtml("Reason Breakdown", `Top ${reasonEntries.length}`, reasonEntries),
+            buildBarChartHtml("SkinType Distribution", `${skinEntries.length} types`, skinEntries),
+            buildBarChartHtml("PerfectIvCount", "0–6 perfect IVs", perfectIvEntries, {}, "#38bdf8"),
+            buildDonutChartHtml("Shiny Pokemon", `${shinyYes} shiny`, shinyEntries, { Yes: "#22d3ee", No: "#475569" }),
+            buildDonutChartHtml("Alpha Pokemon", `${alphaYes} alpha`, alphaEntries, { Yes: "#e879f9", No: "#475569" }),
+            buildDonutChartHtml("Scaled Pokemon", `${scaledYes} scaled`, scaledEntries, { Yes: "#f0b232", No: "#475569" }),
+            buildDonutChartHtml("Event Pokemon", `${eventYes} marked/skinned`, eventEntries, yesNoColors),
+            buildBarChartHtml("CaughtBall Distribution", `${ballEntries.length} balls`, ballEntries)
+          ].join("");
+        }
+
     renderAll();
   </script>
 </body>
