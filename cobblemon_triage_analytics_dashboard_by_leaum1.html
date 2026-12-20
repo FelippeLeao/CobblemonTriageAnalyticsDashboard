@@ -2381,15 +2381,27 @@ function renderAll() {
           const alphaYes = rows.filter((r) => toBool(r.IsAlpha)).length;
           const alphaEntries = [["Yes", alphaYes], ["No", rows.length - alphaYes]].filter(([, c]) => c > 0);
 
-          // 7. Scaled Pokemon (Effective Scale != 1.00 or Scale Modifier != 1.00)
-          const scaledYes = rows.filter((r) => Math.abs(toNum(r["Effective Scale"], 1) - 1) > 0.05).length;
-          const scaledEntries = [["Yes", scaledYes], ["No", rows.length - scaledYes]].filter(([, c]) => c > 0);
+          // 7. Big Scaled Pokemon (Effective Scale > 2 OR Scale Modifier > 2)
+          const scaledBigYes = rows.filter((r) => {
+            const effBigScale = toNum(r["Effective Scale"], 1);
+            const scaleBigMod = toNum(r["Scale Modifier"], 1);
+            return effBigScale >= 2 || scaleBigMod >= 2;
+          }).length;
+          const scaledBigEntries = [["Yes", scaledBigYes], ["No", rows.length - scaledBigYes]].filter(([, c]) => c > 0);
 
-          // 8. Event Pokemon (has EarnedMarks != "None" or has Skin)
-          const eventYes = rows.filter((r) => (r.EarnedMarks && r.EarnedMarks !== "None") || toBool(r.HasSkin)).length;
+          // 8. Small Scaled Pokemon (Effective Scale < 1, OR Scale Modifier < 1)
+          const scaledSmallYes = rows.filter((r) => {
+            const effSmallScale = toNum(r["Effective Scale"], 1);
+            const scaleSmallMod = toNum(r["Scale Modifier"], 1);
+            return effSmallScale < 1 || scaleSmallMod < 1;
+          }).length;
+          const scaledSmallEntries = [["Yes", scaledSmallYes], ["No", rows.length - scaledSmallYes]].filter(([, c]) => c > 0);
+
+          // 9. Event Pokemon (CaughtBall equals "Cherish Ball")
+          const eventYes = rows.filter((r) => String(r.CaughtBall ?? "").trim().toLowerCase() === "cherish ball").length;
           const eventEntries = [["Yes", eventYes], ["No", rows.length - eventYes]].filter(([, c]) => c > 0);
 
-          // 9. CaughtBall Distribution
+          // 10. CaughtBall Distribution
           const ballEntries = countBy(rows, (r) => r.CaughtBall || "Unknown");
 
           grid.innerHTML = [
@@ -2399,9 +2411,9 @@ function renderAll() {
             buildBarChartHtml("PerfectIvCount", "0–6 perfect IVs", perfectIvEntries, {}, "#38bdf8"),
             buildDonutChartHtml("Shiny Pokemon", `${shinyYes} shiny`, shinyEntries, { Yes: "#22d3ee", No: "#475569" }),
             buildDonutChartHtml("Alpha Pokemon", `${alphaYes} alpha`, alphaEntries, { Yes: "#e879f9", No: "#475569" }),
-            buildDonutChartHtml("Scaled Pokemon", `${scaledYes} scaled`, scaledEntries, { Yes: "#f0b232", No: "#475569" }),
-            buildDonutChartHtml("Event Pokemon", `${eventYes} marked/skinned`, eventEntries, yesNoColors),
-            buildBarChartHtml("CaughtBall Distribution", `${ballEntries.length} balls`, ballEntries)
+            buildDonutChartHtml("Big Scaled Pokemon", `${scaledBigYes} scaled`, scaledBigEntries, { Yes: "#f0b232", No: "#475569" }),
+            buildDonutChartHtml("Small Scaled Pokemon", `${scaledSmallYes} scaled`, scaledSmallEntries, { Yes: "#f0b232", No: "#475569" }),
+            buildDonutChartHtml("Event Pokemon", `${eventYes} cherish ball`, eventEntries, yesNoColors),
           ].join("");
         }
 
