@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Painel de Análise de Triagem Cobblemon por Leaum1</title>
+  <title>Painel de Análise e Triagem Cobblemon por Leaum1</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
@@ -141,7 +141,7 @@
       padding: 16px 14px 56px;
     }
 
-    /* Banner Principal */
+    /* Hero Banner */
     .leaum-banner {
       position: relative;
       border-radius: var(--radius-lg);
@@ -463,141 +463,6 @@
       border-top: 1px solid var(--border);
     }
 
-    /* Visão Geral Dinâmica de Análises */
-    .analytics-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 11px;
-      padding: 9px 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-    }
-
-    .charts-grid {
-      display: grid;
-      grid-template-columns: repeat(var(--chart-cols, 3), minmax(0, 1fr));
-      gap: 11px;
-    }
-
-    @media (max-width: 1200px) {
-      .charts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 720px) {
-      .charts-grid { grid-template-columns: 1fr; }
-    }
-
-    .chart-card {
-      background: var(--bg-card);
-      border: 2px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      position: relative;
-    }
-
-    .chart-card-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .chart-title-input {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-primary);
-      font-weight: 700;
-      font-size: 12px;
-      padding: 2px 5px;
-      border-radius: 4px;
-      width: auto;
-      min-width: 140px;
-      flex: 1;
-    }
-
-    .chart-title-input:hover, .chart-title-input:focus {
-      border-color: var(--border);
-      background: var(--bg-input);
-    }
-
-    .chart-controls-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 5px;
-    }
-
-    .chart-controls-grid select, .chart-controls-grid input {
-      padding: 4px 6px;
-      font-size: 10px;
-    }
-
-    .chart-exclude-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 6px;
-      background: var(--bg-input);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-sm);
-    }
-
-    .chart-exclude-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      width: 100%;
-    }
-
-    .canvas-wrap {
-      position: relative;
-      width: 100%;
-      height: 230px;
-    }
-
-    canvas.chart-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      border-radius: var(--radius-sm);
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
-
-    .chart-foot {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 10px;
-      color: var(--text-muted);
-    }
-
-    .chart-tooltip {
-      position: fixed;
-      z-index: 95;
-      pointer-events: none;
-      background: var(--bg-panel);
-      border: 2px solid var(--accent-primary);
-      color: var(--text-primary);
-      padding: 7px 9px;
-      border-radius: var(--radius-sm);
-      font-size: 10px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
-      display: none;
-      max-width: 240px;
-      line-height: 1.45;
-    }
-
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .columns-drawer {
@@ -804,16 +669,630 @@
       pointer-events: none;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* =====================================================================
+       DYNAMIC ANALYTICS OVERVIEW — UPGRADED UX/UI
+       ===================================================================== */
+    .analytics-top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .manage-charts-drawer {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .manage-charts-drawer.open {
+      display: block;
+    }
+
+    .manage-charts-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .manage-charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 6px;
+    }
+
+    .manage-chart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 10px;
+      cursor: pointer;
+      transition: border-color 0.12s ease;
+    }
+
+    .manage-chart-item:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .manage-chart-item label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .manage-chart-item label span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .manage-chart-item input {
+      width: auto;
+      accent-color: var(--accent-primary);
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 12px;
+    }
+
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-height: 265px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+    }
+
+    .chart-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    .chart-card.is-enlarged {
+      grid-column: 1 / -1;
+      min-height: 360px;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 1px var(--accent-primary), var(--shadow-panel);
+    }
+
+    .chart-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chart-title-group {
+      min-width: 0;
+    }
+
+    .chart-title {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chart-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .chart-head-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .chart-icon-btn {
+      padding: 3px 6px;
+      font-size: 10px;
+      line-height: 1.2;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+    }
+
+    .chart-icon-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-primary);
+    }
+
+    .chart-icon-btn.active {
+      background: rgba(88, 101, 242, 0.22);
+      border-color: var(--accent-primary);
+      color: var(--text-primary);
+    }
+
+    .chart-controls-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .chart-type-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+
+    .chart-type-btn {
+      padding: 3px 6px;
+      font-size: 9px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 4px;
+    }
+
+    .chart-type-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-card);
+    }
+
+    .chart-type-btn.active {
+      background: var(--accent-primary);
+      color: #ffffff;
+      border-color: var(--accent-primary);
+    }
+
+    .chart-select-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .chart-mini-select {
+      width: auto;
+      padding: 2px 5px;
+      font-size: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 4px;
+    }
+
+    .chart-excluded-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      background: rgba(242, 63, 66, 0.08);
+      border: 1px dashed rgba(242, 63, 66, 0.45);
+      border-radius: var(--radius-sm);
+      font-size: 10px;
+    }
+
+    .chart-excluded-label {
+      color: var(--accent-rose);
+      font-weight: 700;
+      margin-right: 2px;
+    }
+
+    .chart-excluded-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(242, 63, 66, 0.16);
+      border: 1px solid var(--accent-rose);
+      color: var(--accent-rose);
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .chart-excluded-pill button {
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .chart-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 170px;
+      width: 100%;
+    }
+
+    .chart-card.is-enlarged .chart-body {
+      min-height: 250px;
+    }
+
+    /* Donut & Pie */
+    .chart-donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .chart-donut-svg {
+      width: 132px;
+      height: 132px;
+      flex-shrink: 0;
+    }
+
+    .chart-card.is-enlarged .chart-donut-svg,
+    .focus-modal-body .chart-donut-svg {
+      width: 210px;
+      height: 210px;
+    }
+
+    .chart-slice-interactive {
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      transform-origin: 62px 62px;
+    }
+
+    .chart-slice-interactive:hover {
+      opacity: 0.82;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 150px;
+      max-height: 170px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .chart-card.is-enlarged .chart-legend,
+    .focus-modal-body .chart-legend {
+      max-height: 260px;
+    }
+
+    .chart-legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--text-secondary);
+      padding: 3px 5px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .chart-legend-row:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .chart-legend-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .chart-legend-label span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chart-legend-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .chart-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .chart-exclude-x {
+      opacity: 0.55;
+      color: var(--accent-rose);
+      font-size: 11px;
+      line-height: 1;
+      padding: 0 2px;
+      border: none;
+      background: transparent;
+    }
+
+    .chart-legend-row:hover .chart-exclude-x,
+    .chart-bar-row:hover .chart-exclude-x,
+    .chart-data-table tr:hover .chart-exclude-x {
+      opacity: 1;
+    }
+
+    /* Horizontal Bars */
+    .chart-bars {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 190px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .chart-card.is-enlarged .chart-bars,
+    .focus-modal-body .chart-bars {
+      max-height: 300px;
+    }
+
+    .chart-bar-row {
+      display: grid;
+      grid-template-columns: minmax(80px, 125px) 1fr 78px;
+      align-items: center;
+      gap: 7px;
+      font-size: 10px;
+      padding: 2px 4px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .chart-bar-row:hover {
+      background: var(--bg-elevated);
+    }
+
+    .chart-bar-label {
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chart-bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .chart-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .chart-bar-val {
+      text-align: right;
+      color: var(--text-primary);
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    /* Vertical Columns */
+    .chart-columns {
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 165px;
+      padding: 18px 6px 6px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chart-card.is-enlarged .chart-columns,
+    .focus-modal-body .chart-columns {
+      height: 250px;
+    }
+
+    .chart-col-item {
+      flex: 1;
+      min-width: 44px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      cursor: pointer;
+      padding: 2px;
+      border-radius: 4px;
+      transition: background 0.12s ease;
+    }
+
+    .chart-col-item:hover {
+      background: var(--bg-elevated);
+    }
+
+    .chart-col-val {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .chart-col-track {
+      width: 100%;
+      max-width: 34px;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 4px 4px 0 0;
+      overflow: hidden;
+    }
+
+    .chart-col-fill {
+      width: 100%;
+      border-radius: 3px 3px 0 0;
+      transition: height 0.25s ease;
+    }
+
+    .chart-col-label {
+      font-size: 9px;
+      color: var(--text-secondary);
+      max-width: 58px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    /* Chart Data Table */
+    .chart-data-table-wrap {
+      width: 100%;
+      max-height: 190px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .chart-card.is-enlarged .chart-data-table-wrap,
+    .focus-modal-body .chart-data-table-wrap {
+      max-height: 310px;
+    }
+
+    .chart-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+    }
+
+    .chart-data-table th {
+      position: sticky;
+      top: 0;
+      background: var(--bg-elevated);
+      padding: 5px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 9px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      cursor: default;
+    }
+
+    .chart-data-table td {
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .chart-data-table tr:hover {
+      background: var(--bg-elevated);
+    }
+
+    .chart-empty {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 16px;
+    }
+
+    /* Focus / Fullscreen Modal */
+    .chart-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 80;
+      padding: 20px;
+    }
+
+    .chart-modal-backdrop.open {
+      display: flex;
+    }
+
+    .chart-modal {
+      width: min(980px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chart-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .focus-modal-body .chart-card {
+      border: none;
+      box-shadow: none;
+      background: transparent;
+      padding: 0;
+      min-height: 360px;
+    }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Banner Principal -->
-    <section class="leaum-banner" aria-label="Banner do Cabeçalho do Painel">
+    <!-- Hero Banner -->
+    <section class="leaum-banner" aria-label="Banner de Cabeçalho do Painel">
       <img id="bannerBgImg" class="leaum-banner-bg" src="img/cobblemon_triage_analytics_banner.jpeg" alt="Banner do Painel Leaum1" />
     </section>
 
-    <!-- Barra Superior -->
+    <!-- Top Toolbar -->
     <header class="topbar">
       <div>
         <div class="brand-title">
@@ -824,15 +1303,15 @@
         <div class="brand-sub">Jogar · Analisar · Organizar · Trocar</div>
       </div>
       <div class="toolbar-actions">
-        <a href="https://felippeleao.github.io/CobblemonTriageAnalyticsDashboard/cobblemon_triage_analytics_dashboard_by_leaum1.html"><button id="lnkENUS">US</button></a>
+        <a href="https://felippeleao.github.io/CobblemonTriageAnalyticsDashboard/ptbr_cobblemon_triage_analytics_dashboard_by_leaum1.html"><button id="lnkPTBR">BR</button></a>
         <select id="themeSelect" style="width:auto;min-width:165px;" aria-label="Selecionar Tema Visual">
           <option value="discord">Tema: Discord Escuro</option>
-          <option value="pokeball">Tema: Pokébola (Vermelho)</option>
+          <option value="pokeball">Tema: Poké Bola (Vermelho)</option>
           <option value="grass">Tema: Bloco de Grama (MC)</option>
         </select>
         <div class="audio-group" aria-label="Controles de Áudio">
-          <button id="sfxToggleBtn" type="button" class="small active">SFX: LIGADO</button>
-          <button id="musicToggleBtn" type="button" class="small">Música: DESLIGADA</button>
+          <button id="sfxToggleBtn" type="button" class="small active">Efeitos: LIG</button>
+          <button id="musicToggleBtn" type="button" class="small">Música: DESL</button>
           <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.05" style="width:68px;padding:0;" title="Volume do Áudio" aria-label="Volume do Áudio" />
         </div>
         <label class="btn-like" for="csvFileInput">Importar CSV/JSON</label>
@@ -843,27 +1322,27 @@
       </div>
     </header>
 
-    <!-- Grade de KPIs (inclui Shiny e Alpha separados) -->
+    <!-- KPI Grid (includes separate Shiny & Alpha) -->
     <section id="kpiGrid" class="kpi-grid" aria-label="Contadores de Veredito e Espécimes"></section>
 
-    <!-- Painel de Filtros -->
+    <!-- Filters Panel -->
     <section class="panel" aria-label="Filtros">
       <div class="panel-header">
         <div class="panel-title">Filtros de Triagem Multifacetados</div>
-        <div id="matchedSummary" class="panel-meta">Exibindo 60 de 60 espécimes</div>
+        <div id="matchedSummary" class="panel-meta">Mostrando 60 de 60 espécimes</div>
       </div>
 
       <div id="presetRow" class="preset-row">
         <button type="button" data-preset="ALL" class="active">Todos os Espécimes</button>
-        <button type="button" data-preset="KEEP">MANTER</button>
-        <button type="button" data-preset="REVIEW">REVISAR</button>
-        <button type="button" data-preset="RELEASE">SOLTAR</button>
-        <button type="button" data-preset="Trade / Sell">Trocar / Vender</button>
-        <button type="button" data-preset="Released / Sold / Traded">Solto / Vendido / Trocado</button>
+        <button type="button" data-preset="KEEP">KEEP</button>
+        <button type="button" data-preset="REVIEW">REVIEW</button>
+        <button type="button" data-preset="RELEASE">RELEASE</button>
+        <button type="button" data-preset="Trade / Sell">Trade / Sell</button>
+        <button type="button" data-preset="Released / Sold / Traded">Released / Sold / Traded</button>
         <button type="button" data-preset="SHINY">Shiny</button>
         <button type="button" data-preset="ALPHA">Alpha</button>
         <button type="button" data-preset="GMAX_DMAX">Dynamax / G-Max</button>
-        <button type="button" data-preset="SKINNED">Com Skin</button>
+        <button type="button" data-preset="SKINNED">Possui Skin</button>
       </div>
 
       <div class="filter-grid">
@@ -875,78 +1354,78 @@
           <label for="fVerdict">Veredito (5 Opções)</label>
           <select id="fVerdict">
             <option value="">Todos os Vereditos</option>
-            <option value="KEEP">MANTER (KEEP)</option>
-            <option value="REVIEW">REVISAR (REVIEW)</option>
-            <option value="RELEASE">SOLTAR (RELEASE)</option>
-            <option value="Trade / Sell">Trocar / Vender</option>
-            <option value="Released / Sold / Traded">Solto / Vendido / Trocado</option>
+            <option value="KEEP">KEEP</option>
+            <option value="REVIEW">REVIEW</option>
+            <option value="RELEASE">RELEASE</option>
+            <option value="Trade / Sell">Trade / Sell</option>
+            <option value="Released / Sold / Traded">Released / Sold / Traded</option>
           </select>
         </div>
-        <div class="field"><label for="fSpecies">Espécie (Species)</label><select id="fSpecies"><option value="">Todos</option></select></div>
-        <div class="field"><label for="fForm">Forma (Form)</label><select id="fForm"><option value="">Todos</option></select></div>
-        <div class="field"><label for="fGender">Gênero (Gender)</label><select id="fGender"><option value="">Todos</option></select></div>
+        <div class="field"><label for="fSpecies">Espécie</label><select id="fSpecies"><option value="">Todos</option></select></div>
+        <div class="field"><label for="fForm">Forma</label><select id="fForm"><option value="">Todos</option></select></div>
+        <div class="field"><label for="fGender">Gênero</label><select id="fGender"><option value="">Todos</option></select></div>
         <div class="field"><label for="fFertility">Status de Fertilidade</label><select id="fFertility"><option value="">Todos</option></select></div>
         <div class="field">
-          <label for="fTradeable">Trocável (Tradeable)</label>
-          <select id="fTradeable"><option value="">Todos</option><option value="true">Verdadeiro</option><option value="false">Falso</option></select>
+          <label for="fTradeable">Trocável</label>
+          <select id="fTradeable"><option value="">Todos</option><option value="true">Sim</option><option value="false">Não</option></select>
         </div>
-        <div class="field"><label for="fAbility">Habilidade (Ability)</label><select id="fAbility"><option value="">Todos</option></select></div>
+        <div class="field"><label for="fAbility">Habilidade</label><select id="fAbility"><option value="">Todos</option></select></div>
         <div class="field">
-          <label for="fHa">Tem Habilidade Oculta</label>
-          <select id="fHa"><option value="">Todos</option><option value="true">Verdadeiro</option><option value="false">Falso</option></select>
+          <label for="fHa">Habilidade Oculta</label>
+          <select id="fHa"><option value="">Todos</option><option value="true">Sim</option><option value="false">Não</option></select>
         </div>
         <div class="field">
           <label for="fShiny">É Shiny</label>
-          <select id="fShiny"><option value="">Todos</option><option value="true">Verdadeiro</option><option value="false">Falso</option></select>
+          <select id="fShiny"><option value="">Todos</option><option value="true">Sim</option><option value="false">Não</option></select>
         </div>
         <div class="field">
           <label for="fAlpha">É Alpha</label>
-          <select id="fAlpha"><option value="">Todos</option><option value="true">Verdadeiro</option><option value="false">Falso</option></select>
+          <select id="fAlpha"><option value="">Todos</option><option value="true">Sim</option><option value="false">Não</option></select>
         </div>
         <div class="field"><label for="fOrigNature">Natureza Original</label><select id="fOrigNature"><option value="">Todos</option></select></div>
-        <div class="field"><label for="fMintedNature">Natureza Alterada (Mint)</label><select id="fMintedNature"><option value="">Todos</option></select></div>
-        <div class="field"><label for="fBall">Pokébola de Captura</label><select id="fBall"><option value="">Todos</option></select></div>
+        <div class="field"><label for="fMintedNature">Natureza de Menta</label><select id="fMintedNature"><option value="">Todos</option></select></div>
+        <div class="field"><label for="fBall">Bola de Captura</label><select id="fBall"><option value="">Todos</option></select></div>
         <div class="field"><label for="fTeraType">Tipo Tera</label><select id="fTeraType"><option value="">Todos</option></select></div>
-        <div class="field"><label for="fHiddenPower">Tipo Poder Oculto</label><select id="fHiddenPower"><option value="">Todos</option></select></div>
+        <div class="field"><label for="fHiddenPower">Tipo de Hidden Power</label><select id="fHiddenPower"><option value="">Todos</option></select></div>
         <div class="field">
-          <label for="fHasDynamax">Tem Fator Dynamax</label>
-          <select id="fHasDynamax"><option value="">Todos</option><option value="true">Verdadeiro</option><option value="false">Falso</option></select>
+          <label for="fHasDynamax">Possui Fator Dynamax</label>
+          <select id="fHasDynamax"><option value="">Todos</option><option value="true">Sim</option><option value="false">Não</option></select>
         </div>
         <div class="field"><label for="fDynamaxFactor">Fator Dynamax</label><select id="fDynamaxFactor"><option value="">Todos</option></select></div>
         <div class="field">
-          <label for="fHasGmax">Tem Fator Gigantamax</label>
-          <select id="fHasGmax"><option value="">Todos</option><option value="true">Verdadeiro</option><option value="false">Falso</option></select>
+          <label for="fHasGmax">Possui Fator Gigantamax</label>
+          <select id="fHasGmax"><option value="">Todos</option><option value="true">Sim</option><option value="false">Não</option></select>
         </div>
         <div class="field">
-          <label for="fHasSkin">Tem Skin</label>
-          <select id="fHasSkin"><option value="">Todos</option><option value="true">Verdadeiro</option><option value="false">Falso</option></select>
+          <label for="fHasSkin">Possui Skin</label>
+          <select id="fHasSkin"><option value="">Todos</option><option value="true">Sim</option><option value="false">Não</option></select>
         </div>
         <div class="field"><label for="fSkinType">Tipo de Skin</label><select id="fSkinType"><option value="">Todos</option></select></div>
         <div class="field">
-          <label for="fHasHeldItem">Tem Item Segurado</label>
-          <select id="fHasHeldItem"><option value="">Todos</option><option value="true">Verdadeiro</option><option value="false">Falso</option></select>
+          <label for="fHasHeldItem">Segura Item</label>
+          <select id="fHasHeldItem"><option value="">Todos</option><option value="true">Sim</option><option value="false">Não</option></select>
         </div>
         <div class="field"><label for="fHeldItem">Item Segurado</label><select id="fHeldItem"><option value="">Todos</option></select></div>
         <div class="field">
-          <label for="fPasture">Está no Pasto</label>
-          <select id="fPasture"><option value="">Todos</option><option value="true">Verdadeiro</option><option value="false">Falso</option></select>
+          <label for="fPasture">No Pasto</label>
+          <select id="fPasture"><option value="">Todos</option><option value="true">Sim</option><option value="false">Não</option></select>
         </div>
-        <div class="field"><label for="fMarks">Marcas Obtidas</label><select id="fMarks"><option value="">Todos</option></select></div>
+        <div class="field"><label for="fMarks">Marcas Conquistadas</label><select id="fMarks"><option value="">Todos</option></select></div>
         <div class="field"><label for="fPerfectIv">Qtd. de IVs Perfeitos</label><select id="fPerfectIv"><option value="">Todos</option></select></div>
         <div class="field">
           <label>Nível (Mín - Máx)</label>
           <div class="range-pair"><input id="fLevelMin" type="number" min="1" max="100" placeholder="Mín" /><input id="fLevelMax" type="number" min="1" max="100" placeholder="Máx" /></div>
         </div>
         <div class="field">
-          <label>Total de IV (Mín - Máx)</label>
+          <label>Total de IVs (Mín - Máx)</label>
           <div class="range-pair"><input id="fIvMin" type="number" min="0" max="186" placeholder="Mín" /><input id="fIvMax" type="number" min="0" max="186" placeholder="Máx" /></div>
         </div>
         <div class="field">
-          <label>Total de EV (Mín - Máx)</label>
+          <label>Total de EVs (Mín - Máx)</label>
           <div class="range-pair"><input id="fEvMin" type="number" min="0" max="510" placeholder="Mín" /><input id="fEvMax" type="number" min="0" max="510" placeholder="Máx" /></div>
         </div>
         <div class="field">
-          <label>Mod. de Escala (Mín - Máx)</label>
+          <label>Modificador de Escala (Mín - Máx)</label>
           <div class="range-pair"><input id="fScaleModMin" type="number" step="0.05" placeholder="Mín" /><input id="fScaleModMax" type="number" step="0.05" placeholder="Máx" /></div>
         </div>
         <div class="field">
@@ -962,46 +1441,47 @@
       <div id="activeFiltersBar" class="active-filters-bar"></div>
 
       <div class="filter-footer">
-        <div class="panel-meta">Edições manuais de veredito ficam salvas no localStorage. Shift+Clique, Alt+Clique ou Clique Direito em qualquer barra exclui um grupo.</div>
+        <div class="panel-meta">Edições manuais de veredito ficam salvas no navegador (localStorage).</div>
         <button id="clearFiltersBtn" type="button">Limpar Todos os Filtros</button>
       </div>
     </section>
 
-    <!-- Visão Geral Dinâmica de Análises -->
-    <section class="panel" aria-label="Visão Geral Dinâmica de Análises">
+    <!-- Dynamic Analytics Overview (Upgraded) -->
+    <section class="panel" aria-label="Visão Geral de Análises Dinâmicas">
       <div class="panel-header">
-        <div class="panel-title">Visão Geral Dinâmica de Análises</div>
-        <div class="panel-meta">Adicionar/Duplicar/Remover Gráficos · Excluir Grupos por Gráfico · Clique na Barra para Filtrar · Shift/Alt/Direito para Excluir</div>
-      </div>
-      <div class="analytics-toolbar">
-        <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;">
-          <button id="addChartBtn" type="button" class="primary small">+ Adicionar Gráfico</button>
-          <button id="resetChartsBtn" type="button" class="small">Restaurar Gráficos Padrão</button>
-          <button id="clearAllChartExclusionsBtn" type="button" class="small danger">Limpar Todas as Exclusões</button>
+        <div>
+          <div class="panel-title">Visão Geral de Análises Dinâmicas <span id="visibleChartsBadge" class="badge">10 / 10</span></div>
+          <div id="analyticsSummaryMeta" class="panel-meta">Gráficos em tempo real refletindo o conjunto filtrado atual</div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;">
-          <label for="chartGridCols" class="panel-meta">Colunas da Grade:</label>
-          <select id="chartGridCols" style="width:auto;min-width:90px;">
-            <option value="1">1 Coluna</option>
-            <option value="2">2 Colunas</option>
-            <option value="3" selected>3 Colunas</option>
-            <option value="4">4 Colunas</option>
-          </select>
+        <div class="analytics-top-actions">
+          <button id="toggleManageChartsBtn" type="button" aria-expanded="false" aria-controls="manageChartsDrawer">Gerenciar Gráficos</button>
+          <button id="showAllChartsBtn" type="button" class="small">Mostrar Todos</button>
+          <button id="hideAllChartsBtn" type="button" class="small">Ocultar Todos</button>
+          <button id="resetAnalyticsBtn" type="button" class="small danger">Redefinir Análises</button>
         </div>
       </div>
-      <div id="chartsGrid" class="charts-grid"></div>
+
+      <div id="manageChartsDrawer" class="manage-charts-drawer" aria-label="Mostrar ou Ocultar Gráficos">
+        <div class="manage-charts-head">
+          <span class="panel-title">Alternar Visibilidade dos Gráficos</span>
+          <span class="panel-meta">Clique em qualquer item da legenda, barra, fatia ou linha do gráfico para excluir um grupo.</span>
+        </div>
+        <div id="manageChartsGrid" class="manage-charts-grid"></div>
+      </div>
+
+      <div id="analyticsGrid" class="analytics-grid"></div>
     </section>
 
-    <!-- Espécimes e Resumo por Espécie -->
+    <!-- Specimens & Species Summary -->
     <section class="panel" aria-label="Listagens e Resumo por Espécie">
       <div class="panel-header">
         <div class="tabs">
-          <button id="tabSpecimens" class="tab-btn active" type="button">Espécimes (58 Campos)</button>
+          <button id="tabSpecimens" class="tab-btn active" type="button">Espécimes (59 Campos)</button>
           <button id="tabSummary" class="tab-btn" type="button">Resumo por Espécie</button>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <button id="toggleColumnsBtn" type="button">Colunas, Visuais e Predefinições</button>
-          <span class="panel-meta">Clique na linha para abrir o inspetor de 58 campos</span>
+          <span class="panel-meta">Clique na linha para abrir o inspetor de 59 campos</span>
         </div>
       </div>
 
@@ -1017,7 +1497,7 @@
 
         <div class="visual-toggles-bar">
           <label class="col-check"><input type="checkbox" id="visSprites" checked /><span>Sprites das Espécies</span></label>
-          <label class="col-check"><input type="checkbox" id="visBalls" checked /><span>Ícones de Pokébola</span></label>
+          <label class="col-check"><input type="checkbox" id="visBalls" checked /><span>Ícones de Poké Bolas</span></label>
           <label class="col-check"><input type="checkbox" id="visBoolIcons" checked /><span>Ícones Booleanos (✔/✖)</span></label>
           <label class="col-check"><input type="checkbox" id="visIvEv" checked /><span>Barras de IV/EV</span></label>
           <label class="col-check"><input type="checkbox" id="visScale" checked /><span>Barra de Escala</span></label>
@@ -1026,12 +1506,12 @@
         </div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-          <div class="panel-title">Visibilidade e Ordenação de Colunas <span id="visibleColsCount" class="panel-meta"></span></div>
+          <div class="panel-title">Visibilidade e Ordem das Colunas <span id="visibleColsCount" class="panel-meta"></span></div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="small" data-col-preset="compact">Compacta</button>
-            <button type="button" class="small" data-col-preset="analytics">Análises</button>
+            <button type="button" class="small" data-col-preset="compact">Compacto</button>
+            <button type="button" class="small" data-col-preset="analytics">Análise</button>
             <button type="button" class="small" data-col-preset="scale">Escala e Skin</button>
-            <button type="button" class="small" data-col-preset="all">Todos os 58 Campos</button>
+            <button type="button" class="small" data-col-preset="all">Todos os 59 Campos</button>
           </div>
         </div>
         <div id="orderList" class="order-list"></div>
@@ -1057,7 +1537,7 @@
               <option value="100">100 / página</option>
             </select>
             <button id="prevPageBtn" type="button">Anterior</button>
-            <button id="nextPageBtn" type="button">Próxima</button>
+            <button id="nextPageBtn" type="button">Próximo</button>
           </div>
         </div>
       </div>
@@ -1073,14 +1553,14 @@
     </section>
   </div>
 
-  <!-- Gaveta de Inspeção de 58 Campos -->
+  <!-- 59-Field Specimen Inspector Drawer -->
   <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Inspetor de Espécime">
     <div class="drawer">
       <div class="drawer-header">
         <div class="entity-cell">
           <img id="drawerSpeciesIcon" class="species-icon" style="width:48px;height:48px;" alt="" />
           <div>
-            <h2 id="drawerTitle" style="margin:0;font-size:16px;">Espécie</h2>
+            <h2 id="drawerTitle" style="margin:0;font-size:16px;">Species</h2>
             <div id="drawerSubtitle" class="panel-meta"></div>
           </div>
         </div>
@@ -1093,18 +1573,28 @@
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <label for="drawerVerdictSelect" class="panel-meta" style="font-weight:700;">Substituição Manual de Veredito:</label>
         <select id="drawerVerdictSelect" style="width:auto;min-width:210px;">
-          <option value="KEEP">MANTER (KEEP)</option>
-          <option value="REVIEW">REVISAR (REVIEW)</option>
-          <option value="RELEASE">SOLTAR (RELEASE)</option>
-          <option value="Trade / Sell">Trocar / Vender</option>
-          <option value="Released / Sold / Traded">Solto / Vendido / Trocado</option>
+          <option value="KEEP">KEEP</option>
+          <option value="REVIEW">REVIEW</option>
+          <option value="RELEASE">RELEASE</option>
+          <option value="Trade / Sell">Trade / Sell</option>
+          <option value="Released / Sold / Traded">Released / Sold / Traded</option>
         </select>
       </div>
       <div id="drawerFields" class="kv-grid"></div>
     </div>
   </div>
 
-  <div id="chartTooltip" class="chart-tooltip"></div>
+  <!-- Enlarged Focus Modal for Any Chart -->
+  <div id="chartModalBackdrop" class="chart-modal-backdrop" role="dialog" aria-modal="true" aria-label="Visualização Focada do Gráfico">
+    <div class="chart-modal">
+      <div class="chart-modal-head">
+        <div class="panel-title" id="chartModalTitle">Visualização Focada do Gráfico</div>
+        <button id="closeChartModalBtn" type="button" class="small" aria-label="Close Focused Chart">Fechar</button>
+      </div>
+      <div id="chartModalBody" class="focus-modal-body"></div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <div id="yt-music-player" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;"></div>
@@ -1113,16 +1603,8 @@
   <script>
     const VERDICTS = ["KEEP", "REVIEW", "RELEASE", "Trade / Sell", "Released / Sold / Traded"];
 
-    const VERDICT_LABELS_PT = {
-      "KEEP": "MANTER",
-      "REVIEW": "REVISAR",
-      "RELEASE": "SOLTAR",
-      "Trade / Sell": "Trocar / Vender",
-      "Released / Sold / Traded": "Solto / Vendido / Trocado"
-    };
-
     const CSV_COLUMNS = [
-      "Box", "Slot", "UUID", "Species", "Form", "Level", "Gender", "IsUnbreedable",
+      "Box", "Slot", "UUID", "Dex Number", "Species", "Form", "Level", "Gender", "IsUnbreedable",
       "FertilityStatus", "Tradeable", "Ability", "HasHiddenAbility", "IsShiny", "IsAlpha",
       "Original Nature", "Minted Nature", "Size", "SizeUnit", "SizeModifiers",
       "Effective Scale", "Scale Modifier", "Base Scale", "TeraType", "HiddenPowerType",
@@ -1140,29 +1622,21 @@
       "HasSkin", "HasHeldItem", "IsInPasture", "IsTradeable"
     ]);
 
-    const COMPUTED_DIMENSIONS = [
-      { key: "__shinyAlpha", label: "Calculado: Traço Shiny/Alpha" },
-      { key: "__ivTier", label: "Calculado: Faixa de IV" },
-      { key: "__levelTier", label: "Calculado: Faixa de Nível" },
-      { key: "__scaleTier", label: "Calculado: Faixa de Escala Efetiva" },
-      { key: "__gmaxDmax", label: "Calculado: Status Dynamax/G-Max" }
-    ];
-
     const DEFAULT_COLUMN_ORDER = [
-      "Box", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "SkinType",
+      "Box", "Dex Number", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "SkinType",
       "CaughtBall", "HasHiddenAbility", "IsInPasture", "PerfectIvCount",
       "IvTotal", "EvTotal", "Effective Scale", "HeldItem", "Reason"
     ];
 
     const COLUMN_PRESETS = {
       compact: {
-        order: ["Box", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "CaughtBall", "IvTotal"],
-        visible: ["Box", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "CaughtBall", "IvTotal"]
+        order: ["Box", "Dex Number", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "CaughtBall", "IvTotal"],
+        visible: ["Box", "Dex Number", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "CaughtBall", "IvTotal"]
       },
       analytics: { order: DEFAULT_COLUMN_ORDER, visible: DEFAULT_COLUMN_ORDER },
       scale: {
-        order: ["Box", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "HasSkin", "SkinType", "Base Scale", "Scale Modifier", "Effective Scale", "HasDynamaxFactor", "DynamaxFactor", "HasGigantamaxFactor"],
-        visible: ["Box", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "HasSkin", "SkinType", "Base Scale", "Scale Modifier", "Effective Scale", "DynamaxFactor", "HasGigantamaxFactor"]
+        order: ["Box", "Dex Number", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "HasSkin", "SkinType", "Base Scale", "Scale Modifier", "Effective Scale", "HasDynamaxFactor", "DynamaxFactor", "HasGigantamaxFactor"],
+        visible: ["Box", "Dex Number", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "HasSkin", "SkinType", "Base Scale", "Scale Modifier", "Effective Scale", "DynamaxFactor", "HasGigantamaxFactor"]
       },
       all: { order: ["Visuals", ...CSV_COLUMNS], visible: ["Visuals", ...CSV_COLUMNS] }
     };
@@ -1179,11 +1653,11 @@
 
     const STORAGE_KEY_VERDICTS = "cobblemon_triage_verdicts_v6";
     const STORAGE_KEY_PRESETS = "cobblemon_triage_col_presets_v6";
-    const STORAGE_KEY_STATE = "cobblemon_triage_col_state_v6";
-    const STORAGE_KEY_ANALYTICS = "cobblemon_triage_analytics_v3";
+    const STORAGE_KEY_STATE = "cobblemon_triage_col_state_v7";
     const STORAGE_KEY_THEME = "cobblemon_triage_theme_v2";
+    const STORAGE_KEY_ANALYTICS = "cobblemon_triage_analytics_prefs_v1";
 
-    /* Player de Música via YouTube IFrame API */
+    /* YouTube IFrame API Music Player */
     const YT_TRACKS = {
       pokeball: "biLeC5D4S48",
       grass: "atgjKEgSqSU",
@@ -1194,7 +1668,7 @@
     let ytReady = false;
     let currentMusicTheme = "discord";
     let musicEnabled = false;
-    let musicVolume = 50;
+    let musicVolume = 5;
 
     function onYouTubeIframeAPIReady() {
       const videoId = YT_TRACKS[currentMusicTheme] || YT_TRACKS.discord;
@@ -1212,14 +1686,10 @@
           onReady: () => {
             ytReady = true;
             ytPlayer.setVolume(musicVolume);
-            if (musicEnabled) {
-              ytPlayer.playVideo();
-            }
+            if (musicEnabled) ytPlayer.playVideo();
           },
           onStateChange: (event) => {
-            if (event.data === YT.PlayerState.ENDED && musicEnabled) {
-              ytPlayer.playVideo();
-            }
+            if (event.data === YT.PlayerState.ENDED && musicEnabled) ytPlayer.playVideo();
           }
         }
       });
@@ -1228,27 +1698,20 @@
     function setYtVolume(normalizedVol) {
       const clamped = Math.min(1, Math.max(0, Number(normalizedVol) || 0));
       musicVolume = Math.round(clamped * 100);
-      if (ytReady && ytPlayer) {
-        ytPlayer.setVolume(musicVolume);
-      }
+      if (ytReady && ytPlayer) ytPlayer.setVolume(musicVolume);
     }
 
     function toggleYtMusic(enable, theme) {
       musicEnabled = Boolean(enable);
-      if (theme && YT_TRACKS[theme]) {
-        currentMusicTheme = theme;
-      }
+      if (theme && YT_TRACKS[theme]) currentMusicTheme = theme;
       if (!ytReady || !ytPlayer) return musicEnabled;
 
       const desiredId = YT_TRACKS[currentMusicTheme] || YT_TRACKS.discord;
       if (musicEnabled) {
         ytPlayer.setVolume(musicVolume);
         const currentUrl = ytPlayer.getVideoUrl ? ytPlayer.getVideoUrl() : "";
-        if (!currentUrl.includes(desiredId)) {
-          ytPlayer.loadVideoById({ videoId: desiredId });
-        } else {
-          ytPlayer.playVideo();
-        }
+        if (!currentUrl.includes(desiredId)) ytPlayer.loadVideoById({ videoId: desiredId });
+        else ytPlayer.playVideo();
       } else {
         ytPlayer.pauseVideo();
       }
@@ -1261,14 +1724,11 @@
       if (!ytReady || !ytPlayer) return;
 
       const videoId = YT_TRACKS[themeName];
-      if (musicEnabled) {
-        ytPlayer.loadVideoById({ videoId });
-      } else {
-        ytPlayer.cueVideoById({ videoId });
-      }
+      if (musicEnabled) ytPlayer.loadVideoById({ videoId });
+      else ytPlayer.cueVideoById({ videoId });
     }
 
-    /* Motor de Áudio do Tema (Web Audio API para SFX; YouTube API para música) */
+    /* Theme Audio Engine */
     const ThemeAudio = (() => {
       let ctx = null;
       let sfxEnabled = true;
@@ -1319,10 +1779,7 @@
 
       return {
         playSfx,
-        setVolume: (v) => {
-          volume = Math.min(1, Math.max(0, Number(v) || 0));
-          setYtVolume(volume);
-        },
+        setVolume: (v) => { volume = Math.min(1, Math.max(0, Number(v) || 0)); setYtVolume(volume); },
         setSfx: (v) => { sfxEnabled = Boolean(v); return sfxEnabled; },
         getSfx: () => sfxEnabled,
         setMusic: (v, theme) => toggleYtMusic(v, theme),
@@ -1339,7 +1796,6 @@
       try { localStorage.setItem(STORAGE_KEY_THEME, valid); } catch {}
       ThemeAudio.restartIfPlaying(valid);
       if (playSound) ThemeAudio.playSfx("theme", valid);
-      renderAnalyticsCards();
     }
 
     function createRng(seed) {
@@ -1351,24 +1807,19 @@
     function toBool(v) {
       if (typeof v === "boolean") return v;
       const s = String(v ?? "").trim().toLowerCase();
-      return s === "true" || s === "1" || s === "yes" || s === "verdadeiro";
+      return s === "true" || s === "1" || s === "yes";
     }
 
     function normalizeVerdict(v) {
       const s = String(v ?? "").trim();
       if (VERDICTS.includes(s)) return s;
       const low = s.toLowerCase();
-      if (low === "keep" || low === "manter") return "KEEP";
-      if (low === "review" || low === "revisar") return "REVIEW";
-      if (low === "release" || low === "soltar") return "RELEASE";
-      if ((low.includes("trade") || low.includes("trocar")) && (low.includes("sell") || low.includes("vender"))) return "Trade / Sell";
-      if (low.includes("released") || low.includes("sold") || low.includes("traded") || low.includes("solto") || low.includes("vendido") || low.includes("trocado")) return "Released / Sold / Traded";
+      if (low === "keep") return "KEEP";
+      if (low === "review") return "REVIEW";
+      if (low === "release") return "RELEASE";
+      if (low.includes("trade") && low.includes("sell")) return "Trade / Sell";
+      if (low.includes("released") || low.includes("sold") || low.includes("traded")) return "Released / Sold / Traded";
       return "REVIEW";
-    }
-
-    function formatVerdictLabel(v) {
-      const norm = normalizeVerdict(v);
-      return VERDICT_LABELS_PT[norm] || norm;
     }
 
     function verdictBadgeClass(v) {
@@ -1381,8 +1832,8 @@
 
     function renderBooleanBadge(val) {
       return toBool(val)
-        ? `<span class="bool-pill is-true" title="verdadeiro" aria-label="verdadeiro"><span class="bool-sym">✔</span><span>SIM</span></span>`
-        : `<span class="bool-pill is-false" title="falso" aria-label="falso"><span class="bool-sym">✖</span><span>NÃO</span></span>`;
+        ? `<span class="bool-pill is-true" title="sim" aria-label="sim"><span class="bool-sym">✔</span><span>SIM</span></span>`
+        : `<span class="bool-pill is-false" title="não" aria-label="não"><span class="bool-sym">✖</span><span>NÃO</span></span>`;
     }
 
     function showToast(msg) {
@@ -1393,8 +1844,10 @@
       showToast._t = setTimeout(() => el.classList.remove("show"), 2500);
     }
 
-    function getSpeciesSpriteUrl(species, isShiny) {
-      const dex = DEX_NUMBERS[String(species || "").trim()];
+    function getSpeciesSpriteUrl(species, isShiny, dexNumber) {
+      const dex = (dexNumber !== undefined && dexNumber !== null && String(dexNumber).trim() !== "")
+        ? String(dexNumber).trim()
+        : DEX_NUMBERS[String(species || "").trim()];
       if (!dex) return "";
       return isShiny
         ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/${dex}.png`
@@ -1418,6 +1871,7 @@
       else if (b.includes("moon")) { top = "#312e81"; accent = "#facc15"; }
       else if (b.includes("premier")) { top = "#f8fafc"; accent = "#ef4444"; }
       else if (b.includes("beast")) { top = "#1d4ed8"; accent = "#22d3ee"; }
+      else if (b.includes("cherish")) { top = "#dc2626"; accent = "#18181b"; }
       return `<svg class="ball-icon" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
         <path d="M2 12 A10 10 0 0 1 22 12 Z" fill="${top}"/>
@@ -1474,15 +1928,16 @@
         const tradeable = i % 10 !== 0;
         const isInPasture = i % 4 === 0;
         const verdict = VERDICTS[i % 5];
-        let reason = "Atributos equilibrados; verificação manual";
-        if (verdict === "KEEP") reason = isShiny ? "Item de colecionador Shiny" : hasGmax ? "Fator Gigantamax" : "IV alto / base competitiva";
-        else if (verdict === "REVIEW") reason = hasSkin ? "Skin cosmética pendente de verificação" : "IVs moderados; verificar natureza";
-        else if (verdict === "RELEASE") reason = "IVs baixos e sem traços especiais";
-        else if (verdict === "Trade / Sell") reason = isAlpha ? "Duplicata Alpha para mercado" : "HA extra / descarte de breed com marca";
-        else if (verdict === "Released / Sold / Traded") reason = "Destinação concluída no armazenamento";
+        let reason = "Balanced stats; manual check";
+        if (verdict === "KEEP") reason = isShiny ? "Shiny collector asset" : hasGmax ? "Gigantamax factor" : "High IV / competitive core";
+        else if (verdict === "REVIEW") reason = hasSkin ? "Cosmetic skin pending check" : "Moderate IVs; check nature";
+        else if (verdict === "RELEASE") reason = "Low IVs and no special traits";
+        else if (verdict === "Trade / Sell") reason = isAlpha ? "Alpha duplicate for market" : "Extra HA / mark breedject";
+        else if (verdict === "Released / Sold / Traded") reason = "Completed storage disposition";
 
         return {
           Box: String(box), Slot: String(slot), UUID: `cbl-60-${String(i + 1).padStart(3, "0")}`,
+          "Dex Number": String(DEX_NUMBERS[species] || ""),
           Species: species, Form: isAlpha ? "Alpha" : "Standard", Level: String(level), Gender: gender,
           IsUnbreedable: String(isUnbreedable), FertilityStatus: fertility, Tradeable: String(tradeable),
           Ability: hasHa ? "HiddenAbility" : "StandardAbility", HasHiddenAbility: String(hasHa),
@@ -1508,17 +1963,6 @@
           IsTradeable: String(tradeable), Verdict: verdict, Reason: reason
         };
       });
-    }
-
-    function getDefaultCharts() {
-      return [
-        { id: "c1", title: "Distribuição de Vereditos", field: "Verdict", type: "hbar", metric: "count", sort: "val_desc", topN: 10, excludedGroups: [] },
-        { id: "c2", title: "Distribuição de SkinType", field: "SkinType", type: "hbar", metric: "count", sort: "val_desc", topN: 10, excludedGroups: [] },
-        { id: "c3", title: "Distribuição de Motivos", field: "Reason", type: "hbar", metric: "count", sort: "val_desc", topN: 8, excludedGroups: [] },
-        { id: "c4", title: "IVs Perfeitos (PerfectIvCount)", field: "PerfectIvCount", type: "vbar", metric: "count", sort: "label_asc", topN: 10, excludedGroups: [] },
-        { id: "c5", title: "Traços Shiny/Alpha", field: "__shinyAlpha", type: "donut", metric: "count", sort: "val_desc", topN: 10, excludedGroups: [] },
-        { id: "c6", title: "Pokébola por Veredito", field: "CaughtBall", type: "stacked", metric: "count", sort: "val_desc", topN: 10, excludedGroups: [] }
-      ];
     }
 
     function loadJson(key, fallback) {
@@ -1555,6 +1999,7 @@
         CSV_COLUMNS.forEach((col) => { obj[col] = ""; });
         headers.forEach((h, idx) => { obj[h] = (r[idx] ?? "").trim(); });
         if (!obj.UUID) obj.UUID = `imp-${Math.random().toString(36).slice(2, 9)}`;
+        if (!obj["Dex Number"] && obj.Species && DEX_NUMBERS[obj.Species]) obj["Dex Number"] = String(DEX_NUMBERS[obj.Species]);
         obj.Verdict = normalizeVerdict(obj.Verdict);
         if (!obj.SkinType) obj.SkinType = "none";
         return obj;
@@ -1570,7 +2015,6 @@
     }
 
     const savedColState = loadJson(STORAGE_KEY_STATE, null);
-    const savedAnalytics = loadJson(STORAGE_KEY_ANALYTICS, null);
 
     const state = {
       dataset: (() => {
@@ -1591,12 +2035,6 @@
       page: 1,
       pageSize: 25,
       selectedUuid: null,
-      analytics: {
-        gridCols: savedAnalytics?.gridCols || 3,
-        charts: Array.isArray(savedAnalytics?.charts) && savedAnalytics.charts.length
-          ? savedAnalytics.charts.map((c) => ({ ...c, excludedGroups: Array.isArray(c.excludedGroups) ? c.excludedGroups : [] }))
-          : getDefaultCharts()
-      },
       filters: {
         search: "", verdict: "", species: "", form: "", gender: "", fertility: "",
         tradeable: "", ability: "", ha: "", shiny: "", alpha: "", origNature: "",
@@ -1608,64 +2046,8 @@
       }
     };
 
-    const chartHitboxes = new Map();
-
     function persistColState() {
       saveJson(STORAGE_KEY_STATE, { columnOrder: state.columnOrder, visibleCols: state.visibleCols, visuals: state.visuals });
-    }
-
-    function persistAnalytics() {
-      saveJson(STORAGE_KEY_ANALYTICS, state.analytics);
-    }
-
-    function getDimensionValue(row, field) {
-      if (field === "__shinyAlpha") {
-        const s = toBool(row.IsShiny), a = toBool(row.IsAlpha);
-        if (s && a) return "Shiny + Alpha";
-        if (s) return "Apenas Shiny";
-        if (a) return "Apenas Alpha";
-        return "Padrão";
-      }
-      if (field === "__ivTier") {
-        const iv = toNum(row.IvTotal);
-        if (iv >= 150) return "150–186 (Elite)";
-        if (iv >= 120) return "120–149 (Alto)";
-        if (iv >= 90) return "90–119 (Médio)";
-        return "0–89 (Baixo)";
-      }
-      if (field === "__levelTier") {
-        const lv = toNum(row.Level);
-        if (lv >= 90) return "Nv 90–100";
-        if (lv >= 70) return "Nv 70–89";
-        if (lv >= 50) return "Nv 50–69";
-        return "Nv 1–49";
-      }
-      if (field === "__scaleTier") {
-        const sc = toNum(row["Effective Scale"], 1);
-        if (sc >= 1.6) return "Gigante (1.6x+)";
-        if (sc >= 1.2) return "Grande (1.2–1.59x)";
-        if (sc >= 0.85) return "Normal (0.85–1.19x)";
-        return "Pequeno (<0.85x)";
-      }
-      if (field === "__gmaxDmax") {
-        if (toBool(row.HasGigantamaxFactor)) return "G-Max";
-        if (toBool(row.HasDynamaxFactor)) return "Dynamax";
-        return "Nenhum";
-      }
-      const raw = row[field];
-      if (raw === undefined || raw === null || String(raw).trim() === "") return "(Vazio)";
-      if (field === "Verdict") return formatVerdictLabel(raw);
-      return String(raw).trim();
-    }
-
-    function computeMetric(rows, metric) {
-      if (!rows.length) return 0;
-      if (metric === "count") return rows.length;
-      if (metric === "avgIv") return Number((rows.reduce((s, r) => s + toNum(r.IvTotal), 0) / rows.length).toFixed(1));
-      if (metric === "maxIv") return Math.max(...rows.map((r) => toNum(r.IvTotal)));
-      if (metric === "avgEv") return Number((rows.reduce((s, r) => s + toNum(r.EvTotal), 0) / rows.length).toFixed(1));
-      if (metric === "avgLevel") return Number((rows.reduce((s, r) => s + toNum(r.Level), 0) / rows.length).toFixed(1));
-      return rows.length;
     }
 
     function uniqueSorted(rows, col) {
@@ -1698,7 +2080,7 @@
         if (state.preset === "GMAX_DMAX" && !toBool(r.HasDynamaxFactor) && !toBool(r.HasGigantamaxFactor)) return false;
         if (state.preset === "SKINNED" && !toBool(r.HasSkin) && (!r.SkinType || r.SkinType === "none")) return false;
         if (q) {
-          const hay = `${r.Species} ${r.UUID} ${r.OriginalTrainer} ${r.Ability} ${r.SkinType} ${r.Verdict} ${formatVerdictLabel(r.Verdict)} ${r.Reason}`.toLowerCase();
+          const hay = `${r["Dex Number"]} ${r.Species} ${r.UUID} ${r.OriginalTrainer} ${r.Ability} ${r.SkinType} ${r.Verdict} ${r.Reason}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         if (f.verdict && r.Verdict !== f.verdict) return false;
@@ -1752,18 +2134,18 @@
       const f = state.filters;
       const pills = [];
       const add = (key, label, clearKeys) => { if (f[key] !== "") pills.push({ label, clearKeys }); };
-      add("verdict", `Veredito: ${formatVerdictLabel(f.verdict)}`, ["verdict"]);
+      add("verdict", `Verdict: ${f.verdict}`, ["verdict"]);
       add("shiny", `Shiny: ${f.shiny}`, ["shiny"]);
       add("alpha", `Alpha: ${f.alpha}`, ["alpha"]);
-      add("species", `Espécie: ${f.species}`, ["species"]);
+      add("species", `Species: ${f.species}`, ["species"]);
       add("skinType", `SkinType: ${f.skinType}`, ["skinType"]);
-      add("ball", `Pokébola: ${f.ball}`, ["ball"]);
-      add("origNature", `Natureza Orig.: ${f.origNature}`, ["origNature"]);
-      add("mintedNature", `Mint: ${f.mintedNature}`, ["mintedNature"]);
+      add("ball", `Ball: ${f.ball}`, ["ball"]);
+      add("origNature", `Orig Nature: ${f.origNature}`, ["origNature"]);
+      add("mintedNature", `Minted: ${f.mintedNature}`, ["mintedNature"]);
       add("dynFactor", `DynFactor: ${f.dynFactor}`, ["dynFactor"]);
-      add("perfectIv", `IVs Perfeitos: ${f.perfectIv}`, ["perfectIv"]);
+      add("perfectIv", `Perfect IVs: ${f.perfectIv}`, ["perfectIv"]);
       document.getElementById("activeFiltersBar").innerHTML = pills.map((p, idx) =>
-        `<span class="filter-pill">${p.label} <button type="button" data-pill-idx="${idx}" title="Remover">×</button></span>`
+        `<span class="filter-pill">${p.label} <button type="button" data-pill-idx="${idx}" title="Remove">×</button></span>`
       ).join("");
       renderActiveFilterPills._pills = pills;
     }
@@ -1776,11 +2158,11 @@
 
       const cards = [
         { label: "Total de Espécimes", value: total, sub: `de ${state.dataset.length} armazenados`, color: "#00a8fc", action: "clear", active: false },
-        { label: "MANTER", value: counts["KEEP"], sub: "Cofre / principal", color: "#22c55e", action: "verdict", val: "KEEP", active: state.filters.verdict === "KEEP" },
-        { label: "REVISAR", value: counts["REVIEW"], sub: "Checagem manual", color: "#f59e0b", action: "verdict", val: "REVIEW", active: state.filters.verdict === "REVIEW" },
-        { label: "SOLTAR", value: counts["RELEASE"], sub: "Fila de descarte", color: "#ef4444", action: "verdict", val: "RELEASE", active: state.filters.verdict === "RELEASE" },
-        { label: "Trocar / Vender", value: counts["Trade / Sell"], sub: "Pronto p/ mercado", color: "#38bdf8", action: "verdict", val: "Trade / Sell", active: state.filters.verdict === "Trade / Sell" },
-        { label: "Solto / Vendido / Trocado", value: counts["Released / Sold / Traded"], sub: "Concluído", color: "#94a3b8", action: "verdict", val: "Released / Sold / Traded", active: state.filters.verdict === "Released / Sold / Traded" },
+        { label: "KEEP", value: counts["KEEP"], sub: "Cofre / principal", color: "#22c55e", action: "verdict", val: "KEEP", active: state.filters.verdict === "KEEP" },
+        { label: "REVIEW", value: counts["REVIEW"], sub: "Verificação manual", color: "#f59e0b", action: "verdict", val: "REVIEW", active: state.filters.verdict === "REVIEW" },
+        { label: "RELEASE", value: counts["RELEASE"], sub: "Fila de descarte", color: "#ef4444", action: "verdict", val: "RELEASE", active: state.filters.verdict === "RELEASE" },
+        { label: "Trade / Sell", value: counts["Trade / Sell"], sub: "Pronto para mercado", color: "#38bdf8", action: "verdict", val: "Trade / Sell", active: state.filters.verdict === "Trade / Sell" },
+        { label: "Released / Sold / Traded", value: counts["Released / Sold / Traded"], sub: "Concluído", color: "#94a3b8", action: "verdict", val: "Released / Sold / Traded", active: state.filters.verdict === "Released / Sold / Traded" },
         { label: "Shiny", value: shinyCount, sub: "Clique para alternar", color: "#22d3ee", action: "shiny", active: state.filters.shiny === "true" },
         { label: "Alpha", value: alphaCount, sub: "Clique para alternar", color: "#e879f9", action: "alpha", active: state.filters.alpha === "true" }
       ];
@@ -1792,286 +2174,6 @@
           <div class="kpi-sub">${c.sub}</div>
         </div>
       `).join("");
-    }
-
-    function getChartPalette() {
-      const t = document.documentElement.dataset.theme || "discord";
-      if (t === "pokeball") return ["#dc2626", "#2563eb", "#16a34a", "#d97706", "#9333ea", "#0891b2", "#52525b"];
-      if (t === "grass") return ["#6ec433", "#38bdf8", "#eab308", "#a16207", "#ef4444", "#c084fc", "#86efac"];
-      return ["#5865f2", "#00a8fc", "#23a559", "#f0b232", "#f23f42", "#e879f9", "#949ba4"];
-    }
-
-    const VERDICT_COLORS = {
-      "KEEP": "#22c55e", "REVIEW": "#f59e0b", "RELEASE": "#ef4444",
-      "Trade / Sell": "#38bdf8", "Released / Sold / Traded": "#94a3b8",
-      "MANTER": "#22c55e", "REVISAR": "#f59e0b", "SOLTAR": "#ef4444",
-      "Trocar / Vender": "#38bdf8", "Solto / Vendido / Trocado": "#94a3b8"
-    };
-
-    function renderAnalyticsCards() {
-      const grid = document.getElementById("chartsGrid");
-      grid.style.setProperty("--chart-cols", String(state.analytics.gridCols || 3));
-      document.getElementById("chartGridCols").value = String(state.analytics.gridCols || 3);
-
-      const fieldOpts = [
-        ...CSV_COLUMNS.map((c) => `<option value="${c}">${c}</option>`),
-        ...COMPUTED_DIMENSIONS.map((d) => `<option value="${d.key}">${d.label}</option>`)
-      ].join("");
-
-      const allFiltered = getFilteredRows();
-
-      grid.innerHTML = state.analytics.charts.map((ch) => {
-        const uniqueGroups = [...new Set(allFiltered.map((r) => getDimensionValue(r, ch.field)))].sort();
-        const availableToExclude = uniqueGroups.filter((g) => !ch.excludedGroups.includes(g));
-        const excludeOpts = availableToExclude.map((g) => `<option value="${g}">${g}</option>`).join("");
-        const chips = ch.excludedGroups.map((g) =>
-          `<span class="filter-pill exclude">${g} <button type="button" data-unexclude="${g}" data-cid="${ch.id}" title="Restaurar">×</button></span>`
-        ).join("");
-
-        return `
-          <div class="chart-card" data-cid="${ch.id}">
-            <div class="chart-card-head">
-              <input class="chart-title-input" data-ch-prop="title" data-cid="${ch.id}" value="${ch.title}" />
-              <div style="display:flex;gap:3px;">
-                <button type="button" class="small" data-ch-act="dup" data-cid="${ch.id}" title="Duplicar">⧉</button>
-                <button type="button" class="small danger" data-ch-act="del" data-cid="${ch.id}" title="Remover">✕</button>
-              </div>
-            </div>
-            <div class="chart-controls-grid">
-              <select data-ch-prop="field" data-cid="${ch.id}" title="Campo de Dimensão">${fieldOpts}</select>
-              <select data-ch-prop="type" data-cid="${ch.id}" title="Tipo de Gráfico">
-                <option value="hbar">Barras Horizontais</option>
-                <option value="vbar">Barras Verticais</option>
-                <option value="donut">Rosca / Pizza</option>
-                <option value="stacked">Empilhado por Veredito</option>
-              </select>
-              <select data-ch-prop="metric" data-cid="${ch.id}" title="Métrica">
-                <option value="count">Contagem</option>
-                <option value="avgIv">Média Total de IV</option>
-                <option value="maxIv">Máx. Total de IV</option>
-                <option value="avgEv">Média Total de EV</option>
-                <option value="avgLevel">Média de Nível</option>
-              </select>
-              <select data-ch-prop="sort" data-cid="${ch.id}" title="Ordenação">
-                <option value="val_desc">Valor (Maior → Menor)</option>
-                <option value="val_asc">Valor (Menor → Maior)</option>
-                <option value="label_asc">Rótulo A→Z</option>
-                <option value="label_desc">Rótulo Z→A</option>
-              </select>
-            </div>
-            <div class="chart-exclude-bar">
-              <select data-exclude-sel="${ch.id}" style="flex:1;min-width:110px;">
-                <option value="">Excluir grupo...</option>
-                ${excludeOpts}
-              </select>
-              <button type="button" class="small danger" data-ch-act="exclude" data-cid="${ch.id}">Excluir</button>
-              ${ch.excludedGroups.length ? `<button type="button" class="small" data-ch-act="clearEx" data-cid="${ch.id}">Limpar (${ch.excludedGroups.length})</button>` : ""}
-              <div class="chart-exclude-chips">${chips}</div>
-            </div>
-            <div class="canvas-wrap">
-              <canvas class="chart-canvas" id="canvas-${ch.id}" data-cid="${ch.id}"></canvas>
-            </div>
-            <div class="chart-foot">
-              <span id="foot-${ch.id}"></span>
-              <button type="button" class="small" data-ch-act="showAll" data-cid="${ch.id}">${ch.topN >= 999 ? "Top 10" : "Mostrar Todos"}</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      state.analytics.charts.forEach((ch) => {
-        const card = grid.querySelector(`.chart-card[data-cid="${ch.id}"]`);
-        if (!card) return;
-        card.querySelector('[data-ch-prop="field"]').value = ch.field;
-        card.querySelector('[data-ch-prop="type"]').value = ch.type;
-        card.querySelector('[data-ch-prop="metric"]').value = ch.metric;
-        card.querySelector('[data-ch-prop="sort"]').value = ch.sort;
-      });
-
-      drawAllAnalyticsCharts(allFiltered);
-    }
-
-    function drawAllAnalyticsCharts(rows) {
-      const palette = getChartPalette();
-      const styles = getComputedStyle(document.documentElement);
-      const textMuted = styles.getPropertyValue("--text-secondary").trim() || "#94a3b8";
-      const textMain = styles.getPropertyValue("--text-primary").trim() || "#f1f5f9";
-
-      state.analytics.charts.forEach((ch) => {
-        const canvas = document.getElementById(`canvas-${ch.id}`);
-        if (!canvas) return;
-        const dpr = window.devicePixelRatio || 1;
-        const rect = canvas.getBoundingClientRect();
-        const w = Math.max(240, rect.width || 300);
-        const h = Math.max(200, rect.height || 230);
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        const ctx = canvas.getContext("2d");
-        ctx.scale(dpr, dpr);
-        ctx.clearRect(0, 0, w, h);
-
-        const excluded = new Set(ch.excludedGroups || []);
-        const groupMap = new Map();
-        rows.forEach((r) => {
-          const g = getDimensionValue(r, ch.field);
-          if (excluded.has(g)) return;
-          if (!groupMap.has(g)) groupMap.set(g, []);
-          groupMap.get(g).push(r);
-        });
-
-        let entries = [...groupMap.entries()].map(([label, grpRows]) => ({
-          label,
-          count: grpRows.length,
-          value: computeMetric(grpRows, ch.metric),
-          rows: grpRows
-        }));
-
-        if (ch.sort === "val_desc") entries.sort((a, b) => b.value - a.value);
-        else if (ch.sort === "val_asc") entries.sort((a, b) => a.value - b.value);
-        else if (ch.sort === "label_asc") entries.sort((a, b) => a.label.localeCompare(b.label));
-        else entries.sort((a, b) => b.label.localeCompare(a.label));
-
-        const totalGroups = entries.length;
-        const shown = entries.slice(0, ch.topN || 10);
-        const foot = document.getElementById(`foot-${ch.id}`);
-        if (foot) {
-          const hid = totalGroups - shown.length;
-          foot.textContent = `${shown.length}/${totalGroups} grupos${hid > 0 ? ` (+${hid} ocultos)` : ""}${excluded.size ? ` · ${excluded.size} excluídos` : ""}`;
-        }
-
-        const hits = [];
-        chartHitboxes.set(ch.id, hits);
-
-        if (!shown.length) {
-          ctx.fillStyle = textMuted;
-          ctx.font = "12px Inter, sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText("Sem dados (verifique filtros/exclusões)", w / 2, h / 2);
-          return;
-        }
-
-        const maxVal = Math.max(0.001, ...shown.map((e) => e.value));
-
-        if (ch.type === "donut") {
-          const totalSum = shown.reduce((s, e) => s + e.value, 0) || 1;
-          const cx = w * 0.36, cy = h * 0.5, rad = Math.min(w * 0.28, h * 0.38);
-          let start = -Math.PI / 2;
-          shown.forEach((e, i) => {
-            const slice = (e.value / totalSum) * Math.PI * 2;
-            ctx.beginPath();
-            ctx.moveTo(cx, cy);
-            ctx.arc(cx, cy, rad, start, start + slice);
-            ctx.closePath();
-            ctx.fillStyle = VERDICT_COLORS[e.label] || palette[i % palette.length];
-            ctx.fill();
-            hits.push({ kind: "arc", cx, cy, r: rad, innerR: rad * 0.52, start, end: start + slice, entry: e });
-            start += slice;
-          });
-          ctx.beginPath();
-          ctx.arc(cx, cy, rad * 0.52, 0, Math.PI * 2);
-          ctx.fillStyle = styles.getPropertyValue("--bg-input").trim() || "#0f172a";
-          ctx.fill();
-          ctx.fillStyle = textMain;
-          ctx.font = "bold 12px Inter, sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText(String(totalSum.toFixed(ch.metric === "count" ? 0 : 1)), cx, cy + 4);
-
-          shown.slice(0, 7).forEach((e, i) => {
-            const ly = 24 + i * 24;
-            ctx.fillStyle = VERDICT_COLORS[e.label] || palette[i % palette.length];
-            ctx.fillRect(w * 0.68, ly - 8, 10, 10);
-            ctx.fillStyle = textMuted;
-            ctx.font = "10px Inter, sans-serif";
-            ctx.textAlign = "left";
-            ctx.fillText(`${e.label.slice(0, 12)} (${e.value})`, w * 0.68 + 14, ly + 1);
-          });
-        } else if (ch.type === "vbar") {
-          const padL = 36, padR = 12, padT = 16, padB = 42;
-          const bw = Math.max(8, (w - padL - padR) / shown.length - 6);
-          shown.forEach((e, i) => {
-            const x = padL + i * ((w - padL - padR) / shown.length) + 3;
-            const bh = Math.max(3, ((h - padT - padB) * e.value) / maxVal);
-            const y = h - padB - bh;
-            ctx.fillStyle = VERDICT_COLORS[e.label] || palette[i % palette.length];
-            ctx.fillRect(x, y, bw, bh);
-            ctx.fillStyle = textMain;
-            ctx.font = "10px Inter, sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText(String(e.value), x + bw / 2, y - 4);
-            ctx.fillStyle = textMuted;
-            ctx.fillText(e.label.slice(0, 8), x + bw / 2, h - padB + 14);
-            hits.push({ kind: "rect", x, y, w: bw, h: bh, entry: e });
-          });
-        } else if (ch.type === "stacked") {
-          const padL = 108, padR = 32, padT = 10, padB = 12;
-          const rowH = (h - padT - padB) / shown.length;
-          const maxCnt = Math.max(1, ...shown.map((e) => e.count));
-          shown.forEach((e, i) => {
-            const y = padT + i * rowH;
-            const barMaxW = w - padL - padR;
-            ctx.fillStyle = textMuted;
-            ctx.font = "10px Inter, sans-serif";
-            ctx.textAlign = "right";
-            ctx.fillText(e.label.slice(0, 17), padL - 7, y + rowH * 0.65);
-            let curX = padL;
-            VERDICTS.forEach((v) => {
-              const cnt = e.rows.filter((r) => r.Verdict === v).length;
-              if (!cnt) return;
-              const segW = (cnt / maxCnt) * barMaxW;
-              ctx.fillStyle = VERDICT_COLORS[v];
-              ctx.fillRect(curX, y + 3, segW, Math.max(8, rowH - 7));
-              curX += segW;
-            });
-            ctx.fillStyle = textMain;
-            ctx.textAlign = "left";
-            ctx.fillText(String(e.count), curX + 4, y + rowH * 0.65);
-            hits.push({ kind: "rect", x: padL, y: y + 3, w: curX - padL, h: Math.max(8, rowH - 7), entry: e });
-          });
-        } else {
-          const padL = 112, padR = 36, padT = 10, padB = 12;
-          const rowH = (h - padT - padB) / shown.length;
-          shown.forEach((e, i) => {
-            const y = padT + i * rowH;
-            const bw = Math.max(3, ((w - padL - padR) * e.value) / maxVal);
-            ctx.fillStyle = VERDICT_COLORS[e.label] || palette[i % palette.length];
-            ctx.fillRect(padL, y + 3, bw, Math.max(8, rowH - 7));
-            ctx.fillStyle = textMain;
-            ctx.textAlign = "left";
-            ctx.fillText(String(e.value), padL + bw + 5, y + rowH * 0.65);
-            hits.push({ kind: "rect", x: padL, y: y + 3, w: bw, h: Math.max(8, rowH - 7), entry: e });
-          });
-        }
-      });
-    }
-
-    function hitTestChart(cid, mx, my) {
-      const hits = chartHitboxes.get(cid) || [];
-      for (const hb of hits) {
-        if (hb.kind === "rect") {
-          if (mx >= hb.x && mx <= hb.x + hb.w && my >= hb.y && my <= hb.y + hb.h) return hb.entry;
-        } else if (hb.kind === "arc") {
-          const dx = mx - hb.cx, dy = my - hb.cy;
-          const dist = Math.hypot(dx, dy);
-          if (dist >= hb.innerR && dist <= hb.r) {
-            let ang = Math.atan2(dy, dx);
-            if (ang < -Math.PI / 2) ang += Math.PI * 2;
-            if (ang >= hb.start && ang <= hb.end) return hb.entry;
-          }
-        }
-      }
-      return null;
-    }
-
-    function excludeGroupFromChart(cid, groupName) {
-      const ch = state.analytics.charts.find((c) => c.id === cid);
-      if (!ch || !groupName) return;
-      if (!ch.excludedGroups.includes(groupName)) {
-        ch.excludedGroups.push(groupName);
-        persistAnalytics();
-        renderAnalyticsCards();
-        ThemeAudio.playSfx("exclude");
-        showToast(`Grupo "${groupName}" excluído de ${ch.title}`);
-      }
     }
 
     function renderColumnsManager() {
@@ -2120,7 +2222,7 @@
         const dots = Array.from({ length: 5 }, (_, i) => `<span class="dmax-dot ${df >= (i + 1) * 2 ? (isGmax ? "gmax" : "on") : ""}"></span>`).join("");
         parts.push(`<div class="dmax-meter"><span class="dmax-dots">${dots}</span><span>${isGmax ? "G-MAX" : `DF ${df}`}</span></div>`);
       }
-      return parts.length ? `<div class="micro-stack">${parts.join("")}</div>` : `<span class="panel-meta">Desligado</span>`;
+      return parts.length ? `<div class="micro-stack">${parts.join("")}</div>` : `<span class="panel-meta">Off</span>`;
     }
 
     function syncTopScrollbar() {
@@ -2154,7 +2256,7 @@
 
       document.getElementById("specimensBody").innerHTML = pageRows.map((r) => {
         const isShiny = toBool(r.IsShiny);
-        const spriteUrl = getSpeciesSpriteUrl(r.Species, isShiny);
+        const spriteUrl = getSpeciesSpriteUrl(r.Species, isShiny, r["Dex Number"]);
         const fallbackUri = renderFallbackSpeciesSvgDataUri(r.Species, isShiny);
         const tags = [
           isShiny ? `<span class="badge cyan">Shiny</span>` : "",
@@ -2176,10 +2278,10 @@
           }
           if (col === "Verdict") {
             if (state.visuals.quickVerdict) {
-              const opts = VERDICTS.map((v) => `<option value="${v}" ${r.Verdict === v ? "selected" : ""}>${formatVerdictLabel(v)}</option>`).join("");
+              const opts = VERDICTS.map((v) => `<option value="${v}" ${r.Verdict === v ? "selected" : ""}>${v}</option>`).join("");
               return `<td${sticky}><select class="inline-verdict-select" data-quick-uuid="${r.UUID}">${opts}</select></td>`;
             }
-            return `<td${sticky}><span class="badge ${verdictBadgeClass(r.Verdict)}">${formatVerdictLabel(r.Verdict)}</span></td>`;
+            return `<td${sticky}><span class="badge ${verdictBadgeClass(r.Verdict)}">${r.Verdict}</span></td>`;
           }
           if (col === "Visuals") return `<td${sticky}>${renderInlineVisuals(r)}</td>`;
           if (BOOLEAN_COLUMNS.has(col) && state.visuals.boolIcons !== false) return `<td${sticky}>${renderBooleanBadge(r[col])}</td>`;
@@ -2190,20 +2292,21 @@
       }).join("");
 
       requestAnimationFrame(syncTopScrollbar);
-      document.getElementById("pageInfo").textContent = `Página ${state.page} de ${totalPages} · ${sorted.length} linhas correspondentes`;
-      document.getElementById("matchedSummary").textContent = `Exibindo ${sorted.length} de ${state.dataset.length} espécimes`;
+      document.getElementById("pageInfo").textContent = `Página ${state.page} de ${totalPages} · ${sorted.length} registros encontrados`;
+      document.getElementById("matchedSummary").textContent = `Mostrando ${sorted.length} de ${state.dataset.length} espécimes`;
     }
 
     function renderSummaryTable(rows) {
       const total = Math.max(1, rows.length);
       const groups = new Map();
       rows.forEach((r) => {
-        const k = r.Species || "Desconhecido";
+        const k = r.Species || "Unknown";
         if (!groups.has(k)) groups.set(k, []);
         groups.get(k).push(r);
       });
 
       const list = [...groups.entries()].map(([species, g]) => ({
+        dexNumber: g.find((x) => x["Dex Number"])?.["Dex Number"] || DEX_NUMBERS[species] || "",
         species, count: g.length, share: Number(((g.length / total) * 100).toFixed(1)),
         avgIv: Number((g.reduce((s, x) => s + toNum(x.IvTotal), 0) / g.length).toFixed(1)),
         maxIv: Math.max(...g.map((x) => toNum(x.IvTotal))),
@@ -2217,18 +2320,22 @@
         done: g.filter((x) => x.Verdict === "Released / Sold / Traded").length
       }));
 
-      list.sort((a, b) => state.summarySortKey === "species" ? a.species.localeCompare(b.species) * state.summarySortDir : (a[state.summarySortKey] - b[state.summarySortKey]) * state.summarySortDir);
+      list.sort((a, b) => {
+        if (state.summarySortKey === "species") return a.species.localeCompare(b.species) * state.summarySortDir;
+        if (state.summarySortKey === "dexNumber") return (toNum(a.dexNumber, 99999) - toNum(b.dexNumber, 99999)) * state.summarySortDir;
+        return (a[state.summarySortKey] - b[state.summarySortKey]) * state.summarySortDir;
+      });
 
       const cols = [
-        ["species", "Espécie"], ["count", "Espécimes"], ["share", "% do Total"],
-        ["avgIv", "Média IV"], ["maxIv", "Máx. IV"], ["shiny", "Shiny"], ["alpha", "Alpha"],
-        ["pasture", "Pasto"], ["keep", "MANTER"], ["review", "REVISAR"],
-        ["release", "SOLTAR"], ["trade", "Trocar / Vender"], ["done", "Solto / Vendido / Trocado"]
+        ["dexNumber", "Dex Number"], ["species", "Species"], ["count", "Specimens"], ["share", "Share %"],
+        ["avgIv", "Avg IV"], ["maxIv", "Max IV"], ["shiny", "Shiny"], ["alpha", "Alpha"],
+        ["pasture", "Pasture"], ["keep", "KEEP"], ["review", "REVIEW"],
+        ["release", "RELEASE"], ["trade", "Trade / Sell"], ["done", "Released / Sold / Traded"]
       ];
       document.getElementById("summaryHead").innerHTML = cols.map(([k, l]) => `<th data-sum-col="${k}">${l}${state.summarySortKey === k ? (state.summarySortDir === 1 ? " ▲" : " ▼") : ""}</th>`).join("");
       document.getElementById("summaryBody").innerHTML = list.map((s) => {
-        const img = state.visuals.sprites ? `<img class="species-icon" src="${getSpeciesSpriteUrl(s.species, false) || renderFallbackSpeciesSvgDataUri(s.species, false)}" onerror="this.onerror=null;this.src='${renderFallbackSpeciesSvgDataUri(s.species, false)}';" alt="" />` : "";
-        return `<tr><td><div class="entity-cell">${img}<strong>${s.species}</strong></div></td><td>${s.count}</td><td>${s.share}%</td><td>${s.avgIv}</td><td>${s.maxIv}</td><td>${s.shiny}</td><td>${s.alpha}</td><td>${s.pasture}</td><td>${s.keep}</td><td>${s.review}</td><td>${s.release}</td><td>${s.trade}</td><td>${s.done}</td></tr>`;
+        const img = state.visuals.sprites ? `<img class="species-icon" src="${getSpeciesSpriteUrl(s.species, false, s.dexNumber) || renderFallbackSpeciesSvgDataUri(s.species, false)}" onerror="this.onerror=null;this.src='${renderFallbackSpeciesSvgDataUri(s.species, false)}';" alt="" />` : "";
+        return `<tr><td>${s.dexNumber}</td><td><div class="entity-cell">${img}<strong>${s.species}</strong></div></td><td>${s.count}</td><td>${s.share}%</td><td>${s.avgIv}</td><td>${s.maxIv}</td><td>${s.shiny}</td><td>${s.alpha}</td><td>${s.pasture}</td><td>${s.keep}</td><td>${s.review}</td><td>${s.release}</td><td>${s.trade}</td><td>${s.done}</td></tr>`;
       }).join("");
     }
 
@@ -2240,9 +2347,9 @@
       const fb = renderFallbackSpeciesSvgDataUri(rec.Species, isShiny);
       const icon = document.getElementById("drawerSpeciesIcon");
       icon.onerror = () => { icon.onerror = null; icon.src = fb; };
-      icon.src = getSpeciesSpriteUrl(rec.Species, isShiny) || fb;
+      icon.src = getSpeciesSpriteUrl(rec.Species, isShiny, rec["Dex Number"]) || fb;
       document.getElementById("drawerTitle").textContent = `${rec.Species} (${rec.Form})`;
-      document.getElementById("drawerSubtitle").innerHTML = `Caixa ${rec.Box} · Slot ${rec.Slot} · Nv.${rec.Level} · ${rec.UUID}`;
+      document.getElementById("drawerSubtitle").innerHTML = `Box ${rec.Box} · Slot ${rec.Slot} · Lv.${rec.Level} · ${rec.UUID}`;
       document.getElementById("drawerVerdictSelect").value = normalizeVerdict(rec.Verdict);
       document.getElementById("drawerFields").innerHTML = CSV_COLUMNS.map((col) => {
         const val = BOOLEAN_COLUMNS.has(col) && state.visuals.boolIcons !== false ? renderBooleanBadge(rec[col]) : (rec[col] ?? "");
@@ -2265,7 +2372,7 @@
       saveJson(STORAGE_KEY_VERDICTS, map);
       ThemeAudio.playSfx("click");
       renderAll();
-      showToast(`${rec.Species} → ${formatVerdictLabel(v)}`);
+      showToast(`${rec.Species} → ${v}`);
     }
 
     function refreshSavedPresetDropdown() {
@@ -2274,13 +2381,551 @@
       sel.innerHTML = `<option value="">-- Selecionar Predefinição --</option>` + Object.keys(custom).sort().map((n) => `<option value="${n}">${n}</option>`).join("");
     }
 
+    /* =====================================================================
+       DYNAMIC ANALYTICS ENGINE (10 Charts, 5 Viz Types, Exclude, Enlarge)
+       ===================================================================== */
+    const CHART_PALETTE = [
+      "#5865f2", "#23a559", "#f0b232", "#f23f42", "#38bdf8",
+      "#e879f9", "#22d3ee", "#a3e635", "#fb923c", "#94a3b8"
+    ];
+
+    const CHART_TYPES = [
+      { id: "donut", label: "Rosca" },
+      { id: "bar", label: "Barra" },
+      { id: "column", label: "Col." },
+      { id: "pie", label: "Pizza" },
+      { id: "table", label: "Tabela" }
+    ];
+
+    const CHART_DEFS = [
+      {
+        id: "verdict",
+        title: "Distribuição de Vereditos",
+        defaultType: "donut",
+        defaultLimit: "all",
+        defaultSort: "count_desc",
+        colorMap: {
+          KEEP: "#23a559",
+          REVIEW: "#f0b232",
+          RELEASE: "#f23f42",
+          "Trade / Sell": "#38bdf8",
+          "Released / Sold / Traded": "#94a3b8"
+        },
+        getEntries: (rows) => VERDICTS.map((v) => [v, rows.filter((r) => r.Verdict === v).length]).filter(([, c]) => c > 0),
+        getSubtitle: (entries, total) => `${entries.length} vereditos · ${total} exibidos`
+      },
+      {
+        id: "reason",
+        title: "Distribuição de Motivos",
+        defaultType: "bar",
+        defaultLimit: "10",
+        defaultSort: "count_desc",
+        colorMap: {},
+        getEntries: (rows) => countBy(rows, (r) => r.Reason || "Unspecified"),
+        getSubtitle: (entries, total) => `${entries.length} motivos · ${total} exibidos`
+      },
+      {
+        id: "skinType",
+        title: "Distribuição por Tipo de Skin",
+        defaultType: "bar",
+        defaultLimit: "all",
+        defaultSort: "count_desc",
+        colorMap: {},
+        getEntries: (rows) => countBy(rows, (r) => r.SkinType || "none"),
+        getSubtitle: (entries, total) => `${entries.length} tipos · ${total} exibidos`
+      },
+      {
+        id: "perfectIv",
+        title: "Contagem de IVs Perfeitos",
+        defaultType: "column",
+        defaultLimit: "all",
+        defaultSort: "label_asc",
+        singleColor: "#38bdf8",
+        colorMap: {},
+        getEntries: (rows) => ["0", "1", "2", "3", "4", "5", "6"].map((k) => [
+          `${k} Perfect`,
+          rows.filter((r) => String(r.PerfectIvCount ?? "0") === k).length
+        ]),
+        getSubtitle: (_entries, total) => `0–6 IVs perfeitos · ${total} exibidos`
+      },
+      {
+        id: "shiny",
+        title: "Pokémon Shiny",
+        defaultType: "donut",
+        defaultLimit: "all",
+        defaultSort: "count_desc",
+        colorMap: { Yes: "#22d3ee", No: "#475569" },
+        getEntries: (rows) => {
+          const yes = rows.filter((r) => toBool(r.IsShiny)).length;
+          return [["Yes", yes], ["No", rows.length - yes]].filter(([, c]) => c > 0);
+        },
+        getSubtitle: (entries, total) => {
+          const yes = entries.find(([k]) => k === "Yes")?.[1] || 0;
+          return `${yes} shiny · ${total} exibidos`;
+        }
+      },
+      {
+        id: "alpha",
+        title: "Pokémon Alpha",
+        defaultType: "donut",
+        defaultLimit: "all",
+        defaultSort: "count_desc",
+        colorMap: { Yes: "#e879f9", No: "#475569" },
+        getEntries: (rows) => {
+          const yes = rows.filter((r) => toBool(r.IsAlpha)).length;
+          return [["Yes", yes], ["No", rows.length - yes]].filter(([, c]) => c > 0);
+        },
+        getSubtitle: (entries, total) => {
+          const yes = entries.find(([k]) => k === "Yes")?.[1] || 0;
+          return `${yes} alpha · ${total} exibidos`;
+        }
+      },
+      {
+        id: "bigScale",
+        title: "Pokémon de Escala Grande",
+        defaultType: "donut",
+        defaultLimit: "all",
+        defaultSort: "count_desc",
+        colorMap: { Yes: "#f0b232", No: "#475569" },
+        getEntries: (rows) => {
+          const yes = rows.filter((r) => toNum(r["Effective Scale"], 1) >= 2 || toNum(r["Scale Modifier"], 1) >= 2).length;
+          return [["Yes", yes], ["No", rows.length - yes]].filter(([, c]) => c > 0);
+        },
+        getSubtitle: (entries, total) => {
+          const yes = entries.find(([k]) => k === "Yes")?.[1] || 0;
+          return `${yes} escala grande · ${total} exibidos`;
+        }
+      },
+      {
+        id: "smallScale",
+        title: "Pokémon de Escala Pequena",
+        defaultType: "donut",
+        defaultLimit: "all",
+        defaultSort: "count_desc",
+        colorMap: { Yes: "#fb923c", No: "#475569" },
+        getEntries: (rows) => {
+          const yes = rows.filter((r) => toNum(r["Effective Scale"], 1) < 1 || toNum(r["Scale Modifier"], 1) < 1).length;
+          return [["Yes", yes], ["No", rows.length - yes]].filter(([, c]) => c > 0);
+        },
+        getSubtitle: (entries, total) => {
+          const yes = entries.find(([k]) => k === "Yes")?.[1] || 0;
+          return `${yes} escala pequena · ${total} exibidos`;
+        }
+      },
+      {
+        id: "event",
+        title: "Pokémon de Evento",
+        defaultType: "donut",
+        defaultLimit: "all",
+        defaultSort: "count_desc",
+        colorMap: { Yes: "#23a559", No: "#64748b" },
+        getEntries: (rows) => {
+          const yes = rows.filter((r) => String(r.CaughtBall ?? "").trim().toLowerCase() === "cherish ball").length;
+          return [["Yes", yes], ["No", rows.length - yes]].filter(([, c]) => c > 0);
+        },
+        getSubtitle: (entries, total) => {
+          const yes = entries.find(([k]) => k === "Yes")?.[1] || 0;
+          return `${yes} cherish ball · ${total} exibidos`;
+        }
+      },
+      {
+        id: "caughtBall",
+        title: "Distribuição por Bola de Captura",
+        defaultType: "bar",
+        defaultLimit: "all",
+        defaultSort: "count_desc",
+        colorMap: {},
+        getEntries: (rows) => countBy(rows, (r) => r.CaughtBall || "Unknown"),
+        getSubtitle: (entries, total) => `${entries.length} bolas · ${total} exibidos`
+      }
+    ];
+
+    function getDefaultAnalyticsPrefs() {
+      const prefs = {};
+      CHART_DEFS.forEach((d) => {
+        prefs[d.id] = {
+          visible: true,
+          type: d.defaultType,
+          enlarged: false,
+          limit: d.defaultLimit,
+          sort: d.defaultSort,
+          excluded: []
+        };
+      });
+      return prefs;
+    }
+
+    function loadAnalyticsPrefs() {
+      const defaults = getDefaultAnalyticsPrefs();
+      const saved = loadJson(STORAGE_KEY_ANALYTICS, null);
+      if (!saved || typeof saved !== "object") return defaults;
+      const merged = {};
+      CHART_DEFS.forEach((d) => {
+        const s = saved[d.id] || {};
+        merged[d.id] = {
+          visible: typeof s.visible === "boolean" ? s.visible : true,
+          type: CHART_TYPES.some((t) => t.id === s.type) ? s.type : d.defaultType,
+          enlarged: Boolean(s.enlarged),
+          limit: ["all", "5", "10", "15"].includes(String(s.limit)) ? String(s.limit) : d.defaultLimit,
+          sort: ["count_desc", "count_asc", "label_asc"].includes(s.sort) ? s.sort : d.defaultSort,
+          excluded: Array.isArray(s.excluded) ? s.excluded.map(String) : []
+        };
+      });
+      return merged;
+    }
+
+    let analyticsPrefs = loadAnalyticsPrefs();
+    let focusedChartId = null;
+
+    function saveAnalyticsPrefs() {
+      saveJson(STORAGE_KEY_ANALYTICS, analyticsPrefs);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function countBy(rows, keyFn) {
+      const map = new Map();
+      rows.forEach((r) => {
+        const key = String(keyFn(r) ?? "None").trim() || "None";
+        map.set(key, (map.get(key) || 0) + 1);
+      });
+      return [...map.entries()].sort((a, b) => b[1] - a[1]);
+    }
+
+    function processChartEntries(def, rows, pref) {
+      const rawEntries = def.getEntries(rows);
+      const excludedSet = new Set(pref.excluded || []);
+      let filtered = rawEntries.filter(([label]) => !excludedSet.has(label));
+
+      if (pref.sort === "count_desc") filtered.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      else if (pref.sort === "count_asc") filtered.sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]));
+      else if (pref.sort === "label_asc") filtered.sort((a, b) => a[0].localeCompare(b[0]));
+
+      if (pref.limit !== "all") {
+        const n = Number(pref.limit);
+        if (Number.isFinite(n) && n > 0) filtered = filtered.slice(0, n);
+      }
+
+      const total = filtered.reduce((s, [, c]) => s + c, 0);
+      return { entries: filtered, total, rawCount: rawEntries.length };
+    }
+
+    function renderVizContent(def, entries, total, type, chartId) {
+      if (!total) {
+        return `<div class="chart-empty">Sem dados visíveis (ajuste os filtros ou restaure grupos excluídos)</div>`;
+      }
+
+      const getColor = (label, idx) => def.singleColor || def.colorMap[label] || CHART_PALETTE[idx % CHART_PALETTE.length];
+
+      if (type === "donut" || type === "pie") {
+        const isPie = type === "pie";
+        const radius = isPie ? 28 : 44;
+        const strokeWidth = isPie ? 56 : 18;
+        const circumference = 2 * Math.PI * radius;
+        let offset = 0;
+
+        const slices = entries.map(([label, count], i) => {
+          const pct = count / total;
+          const dash = pct * circumference;
+          const color = getColor(label, i);
+          const circle = `<circle class="chart-slice-interactive" data-exclude-chart="${chartId}" data-exclude-label="${escapeHtml(label)}" cx="62" cy="62" r="${radius}" fill="none" stroke="${color}" stroke-width="${strokeWidth}" stroke-dasharray="${dash.toFixed(2)} ${(circumference - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 62 62)"><title>${escapeHtml(label)}: ${count} (${(pct * 100).toFixed(1)}%) — Click to exclude</title></circle>`;
+          offset += dash;
+          return circle;
+        }).join("");
+
+        const centerText = isPie ? "" : `
+          <text x="62" y="59" text-anchor="middle" fill="var(--text-primary)" font-size="16" font-weight="800">${total}</text>
+          <text x="62" y="73" text-anchor="middle" fill="var(--text-muted)" font-size="9">Total</text>
+        `;
+
+        const legend = entries.map(([label, count], i) => {
+          const color = getColor(label, i);
+          const pct = ((count / total) * 100).toFixed(1);
+          return `<div class="chart-legend-row" data-exclude-chart="${chartId}" data-exclude-label="${escapeHtml(label)}" title="Click to exclude '${escapeHtml(label)}'">
+            <span class="chart-legend-label"><span class="chart-swatch" style="background:${color}"></span><span title="${escapeHtml(label)}">${escapeHtml(label)}</span></span>
+            <span class="chart-legend-right">
+              <strong>${count} <span style="color:var(--text-muted);font-weight:500;">(${pct}%)</span></strong>
+              <span class="chart-exclude-x" aria-hidden="true">×</span>
+            </span>
+          </div>`;
+        }).join("");
+
+        return `<div class="chart-donut-wrap">
+          <svg class="chart-donut-svg" viewBox="0 0 124 124" role="img" aria-label="${escapeHtml(def.title)}">
+            ${isPie ? "" : `<circle cx="62" cy="62" r="${radius}" fill="none" stroke="var(--bg-input)" stroke-width="${strokeWidth}"></circle>`}
+            ${slices}
+            ${centerText}
+          </svg>
+          <div class="chart-legend">${legend}</div>
+        </div>`;
+      }
+
+      if (type === "bar") {
+        const maxVal = Math.max(...entries.map(([, c]) => c), 1);
+        const bars = entries.map(([label, count], i) => {
+          const pct = (count / maxVal) * 100;
+          const share = ((count / total) * 100).toFixed(1);
+          const color = getColor(label, i);
+          return `<div class="chart-bar-row" data-exclude-chart="${chartId}" data-exclude-label="${escapeHtml(label)}" title="${escapeHtml(label)}: ${count} (${share}%) — Click to exclude">
+            <span class="chart-bar-label">${escapeHtml(label)}</span>
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${pct.toFixed(1)}%;background:${color}"></div></div>
+            <span class="chart-bar-val">${count} <span style="color:var(--text-muted);font-weight:500;">(${share}%)</span><span class="chart-exclude-x" aria-hidden="true">×</span></span>
+          </div>`;
+        }).join("");
+        return `<div class="chart-bars">${bars}</div>`;
+      }
+
+      if (type === "column") {
+        const maxVal = Math.max(...entries.map(([, c]) => c), 1);
+        const cols = entries.map(([label, count], i) => {
+          const pct = Math.max(2, (count / maxVal) * 100);
+          const share = ((count / total) * 100).toFixed(1);
+          const color = getColor(label, i);
+          return `<div class="chart-col-item" data-exclude-chart="${chartId}" data-exclude-label="${escapeHtml(label)}" title="${escapeHtml(label)}: ${count} (${share}%) — Click to exclude">
+            <span class="chart-col-val">${count}</span>
+            <div class="chart-col-track"><div class="chart-col-fill" style="height:${pct.toFixed(1)}%;background:${color}"></div></div>
+            <span class="chart-col-label">${escapeHtml(label)}</span>
+          </div>`;
+        }).join("");
+        return `<div class="chart-columns">${cols}</div>`;
+      }
+
+      // Data Table / Breakdown List
+      const trs = entries.map(([label, count], i) => {
+        const share = ((count / total) * 100).toFixed(1);
+        const color = getColor(label, i);
+        return `<tr>
+          <td><span class="chart-legend-label"><span class="chart-swatch" style="background:${color}"></span><span>${escapeHtml(label)}</span></span></td>
+          <td style="text-align:right;font-weight:700;">${count}</td>
+          <td style="text-align:right;color:var(--text-secondary);">${share}%</td>
+          <td style="text-align:right;"><button type="button" class="chart-exclude-x" data-exclude-chart="${chartId}" data-exclude-label="${escapeHtml(label)}" aria-label="Exclude ${escapeHtml(label)}">×</button></td>
+        </tr>`;
+      }).join("");
+
+      return `<div class="chart-data-table-wrap">
+        <table class="chart-data-table">
+          <thead><tr><th>Grupo</th><th style="text-align:right;">Qtd.</th><th style="text-align:right;">%</th><th style="text-align:right;">Excl.</th></tr></thead>
+          <tbody>${trs}</tbody>
+        </table>
+      </div>`;
+    }
+
+    function buildChartCardHtml(def, rows, options = {}) {
+      const { inModal = false } = options;
+      const pref = analyticsPrefs[def.id];
+      const { entries, total } = processChartEntries(def, rows, pref);
+      const sub = def.getSubtitle(entries, total);
+      const typeBtns = CHART_TYPES.map((t) =>
+        `<button type="button" class="chart-type-btn ${pref.type === t.id ? "active" : ""}" data-chart-type="${t.id}" data-chart-id="${def.id}" aria-label="Switch ${def.title} to ${t.label}">${t.label}</button>`
+      ).join("");
+
+      const excludedHtml = pref.excluded.length ? `
+        <div class="chart-excluded-bar">
+          <span class="chart-excluded-label">Excluídos:</span>
+          ${pref.excluded.map((lbl) =>
+            `<span class="chart-excluded-pill">${escapeHtml(lbl)} <button type="button" data-restore-chart="${def.id}" data-restore-label="${escapeHtml(lbl)}" aria-label="Restore ${escapeHtml(lbl)}">×</button></span>`
+          ).join("")}
+          <button type="button" class="small" style="padding:2px 6px;font-size:9px;margin-left:auto;" data-clear-excluded="${def.id}">Restaurar Todos</button>
+        </div>
+      ` : "";
+
+      const headBtns = inModal ? "" : `
+        <div class="chart-head-btns">
+          <button type="button" class="chart-icon-btn ${pref.enlarged ? "active" : ""}" data-toggle-enlarge="${def.id}" title="${pref.enlarged ? "Collapse width" : "Expand full width"}" aria-label="${pref.enlarged ? "Collapse" : "Enlarge"} ${def.title}">${pref.enlarged ? "⤡" : "⤢"}</button>
+          <button type="button" class="chart-icon-btn" data-open-focus="${def.id}" title="Open enlarged focus view" aria-label="Focus ${def.title}">⛶</button>
+          <button type="button" class="chart-icon-btn" data-hide-chart="${def.id}" title="Hide chart" aria-label="Hide ${def.title}">✕</button>
+        </div>
+      `;
+
+      return `<div class="chart-card ${!inModal && pref.enlarged ? "is-enlarged" : ""}" data-card-id="${def.id}">
+        <div class="chart-card-head">
+          <div class="chart-title-group">
+            <div class="chart-title">${escapeHtml(def.title)}</div>
+            <div class="chart-sub">${escapeHtml(sub)}</div>
+          </div>
+          ${headBtns}
+        </div>
+        <div class="chart-controls-toolbar">
+          <div class="chart-type-group" role="group" aria-label="Chart visualization type">${typeBtns}</div>
+          <div class="chart-select-group">
+            <select class="chart-mini-select" data-chart-limit="${def.id}" aria-label="Limit groups for ${def.title}">
+              <option value="all" ${pref.limit === "all" ? "selected" : ""}>Todos</option>
+              <option value="5" ${pref.limit === "5" ? "selected" : ""}>Top 5</option>
+              <option value="10" ${pref.limit === "10" ? "selected" : ""}>Top 10</option>
+              <option value="15" ${pref.limit === "15" ? "selected" : ""}>Top 15</option>
+            </select>
+            <select class="chart-mini-select" data-chart-sort="${def.id}" aria-label="Sort order for ${def.title}">
+              <option value="count_desc" ${pref.sort === "count_desc" ? "selected" : ""}>Qtd. ↓</option>
+              <option value="count_asc" ${pref.sort === "count_asc" ? "selected" : ""}>Qtd. ↑</option>
+              <option value="label_asc" ${pref.sort === "label_asc" ? "selected" : ""}>Rótulo A–Z</option>
+            </select>
+          </div>
+        </div>
+        ${excludedHtml}
+        <div class="chart-body">${renderVizContent(def, entries, total, pref.type, def.id)}</div>
+      </div>`;
+    }
+
+    function renderManageChartsGrid() {
+      const grid = document.getElementById("manageChartsGrid");
+      if (!grid) return;
+      grid.innerHTML = CHART_DEFS.map((d) => {
+        const pref = analyticsPrefs[d.id];
+        return `<div class="manage-chart-item">
+          <label>
+            <input type="checkbox" data-manage-chart="${d.id}" ${pref.visible ? "checked" : ""} />
+            <span title="${escapeHtml(d.title)}">${escapeHtml(d.title)}</span>
+          </label>
+          ${pref.excluded.length ? `<span class="badge" style="padding:1px 5px;font-size:9px;border-color:var(--accent-rose);color:var(--accent-rose);">${pref.excluded.length} excl</span>` : ""}
+        </div>`;
+      }).join("");
+    }
+
+    function renderAnalyticsCharts(rows) {
+      const meta = document.getElementById("analyticsSummaryMeta");
+      const badge = document.getElementById("visibleChartsBadge");
+      const grid = document.getElementById("analyticsGrid");
+      if (!grid) return;
+
+      const visibleDefs = CHART_DEFS.filter((d) => analyticsPrefs[d.id].visible);
+      if (meta) meta.textContent = `Gráficos em tempo real para ${rows.length} de ${state.dataset.length} espécimes`;
+      if (badge) badge.textContent = `${visibleDefs.length} / ${CHART_DEFS.length}`;
+
+      renderManageChartsGrid();
+
+      if (!visibleDefs.length) {
+        grid.innerHTML = `<div class="chart-empty" style="grid-column:1 / -1;background:var(--bg-card);border:1px dashed var(--border);border-radius:var(--radius-md);padding:28px;">Todos os gráficos estão ocultos no momento. Use <strong>Gerenciar Gráficos</strong> ou <strong>Mostrar Todos</strong> acima para exibi-los.</div>`;
+      } else {
+        grid.innerHTML = visibleDefs.map((def) => buildChartCardHtml(def, rows)).join("");
+      }
+
+      if (focusedChartId) {
+        const fDef = CHART_DEFS.find((d) => d.id === focusedChartId);
+        const modalBody = document.getElementById("chartModalBody");
+        const modalTitle = document.getElementById("chartModalTitle");
+        if (fDef && modalBody) {
+          modalTitle.textContent = fDef.title;
+          modalBody.innerHTML = buildChartCardHtml(fDef, rows, { inModal: true });
+        }
+      }
+    }
+
+    function handleAnalyticsClick(e) {
+      const typeBtn = e.target.closest("[data-chart-type]");
+      if (typeBtn) {
+        const id = typeBtn.dataset.chartId;
+        analyticsPrefs[id].type = typeBtn.dataset.chartType;
+        saveAnalyticsPrefs();
+        ThemeAudio.playSfx("click");
+        renderAnalyticsCharts(getFilteredRows());
+        return;
+      }
+
+      const enlargeBtn = e.target.closest("[data-toggle-enlarge]");
+      if (enlargeBtn) {
+        const id = enlargeBtn.dataset.toggleEnlarge;
+        analyticsPrefs[id].enlarged = !analyticsPrefs[id].enlarged;
+        saveAnalyticsPrefs();
+        ThemeAudio.playSfx("click");
+        renderAnalyticsCharts(getFilteredRows());
+        return;
+      }
+
+      const focusBtn = e.target.closest("[data-open-focus]");
+      if (focusBtn) {
+        focusedChartId = focusBtn.dataset.openFocus;
+        document.getElementById("chartModalBackdrop").classList.add("open");
+        ThemeAudio.playSfx("click");
+        renderAnalyticsCharts(getFilteredRows());
+        return;
+      }
+
+      const hideBtn = e.target.closest("[data-hide-chart]");
+      if (hideBtn) {
+        const id = hideBtn.dataset.hideChart;
+        analyticsPrefs[id].visible = false;
+        saveAnalyticsPrefs();
+        ThemeAudio.playSfx("exclude");
+        renderAnalyticsCharts(getFilteredRows());
+        showToast("Gráfico oculto. Restaure em Gerenciar Gráficos.");
+        return;
+      }
+
+      const restoreBtn = e.target.closest("[data-restore-chart]");
+      if (restoreBtn) {
+        const id = restoreBtn.dataset.restoreChart;
+        const lbl = restoreBtn.dataset.restoreLabel;
+        analyticsPrefs[id].excluded = analyticsPrefs[id].excluded.filter((x) => x !== lbl);
+        saveAnalyticsPrefs();
+        ThemeAudio.playSfx("click");
+        renderAnalyticsCharts(getFilteredRows());
+        return;
+      }
+
+      const clearExclBtn = e.target.closest("[data-clear-excluded]");
+      if (clearExclBtn) {
+        const id = clearExclBtn.dataset.clearExcluded;
+        analyticsPrefs[id].excluded = [];
+        saveAnalyticsPrefs();
+        ThemeAudio.playSfx("click");
+        renderAnalyticsCharts(getFilteredRows());
+        showToast("Grupos excluídos restaurados.");
+        return;
+      }
+
+      const exclEl = e.target.closest("[data-exclude-chart]");
+      if (exclEl) {
+        const id = exclEl.dataset.excludeChart;
+        const lbl = exclEl.dataset.excludeLabel;
+        if (!analyticsPrefs[id].excluded.includes(lbl)) {
+          analyticsPrefs[id].excluded.push(lbl);
+          saveAnalyticsPrefs();
+          ThemeAudio.playSfx("exclude");
+          renderAnalyticsCharts(getFilteredRows());
+          showToast(`Excluído: "${lbl}"`);
+        }
+      }
+    }
+
+    function handleAnalyticsChange(e) {
+      const limitSel = e.target.closest("[data-chart-limit]");
+      if (limitSel) {
+        analyticsPrefs[limitSel.dataset.chartLimit].limit = limitSel.value;
+        saveAnalyticsPrefs();
+        renderAnalyticsCharts(getFilteredRows());
+        return;
+      }
+
+      const sortSel = e.target.closest("[data-chart-sort]");
+      if (sortSel) {
+        analyticsPrefs[sortSel.dataset.chartSort].sort = sortSel.value;
+        saveAnalyticsPrefs();
+        renderAnalyticsCharts(getFilteredRows());
+        return;
+      }
+
+      const manageCb = e.target.closest("[data-manage-chart]");
+      if (manageCb) {
+        analyticsPrefs[manageCb.dataset.manageChart].visible = manageCb.checked;
+        saveAnalyticsPrefs();
+        ThemeAudio.playSfx("click");
+        renderAnalyticsCharts(getFilteredRows());
+      }
+    }
+
     function renderAll() {
       const rows = getFilteredRows();
       renderActiveFilterPills();
       renderKpis(rows);
+      renderAnalyticsCharts(rows);
       renderSpecimensTable(rows);
       renderSummaryTable(rows);
-      renderAnalyticsCards();
       const badge = document.getElementById("datasetBadge");
       badge.textContent = state.isCustomDataset ? `Conjunto Importado (${state.dataset.length} Pokémon)` : `Conjunto de Exemplo (${state.dataset.length} Pokémon)`;
       badge.classList.toggle("custom", state.isCustomDataset);
@@ -2289,12 +2934,12 @@
     function bindEvents() {
       document.getElementById("themeSelect").addEventListener("change", (e) => {
         applyTheme(e.target.value, true);
-        showToast(`Tema: ${e.target.options[e.target.selectedIndex].text}`);
+        showToast(`${e.target.options[e.target.selectedIndex].text}`);
       });
 
       document.getElementById("sfxToggleBtn").addEventListener("click", (e) => {
         const next = ThemeAudio.setSfx(!ThemeAudio.getSfx());
-        e.currentTarget.textContent = next ? "SFX: LIGADO" : "SFX: DESLIGADO";
+        e.currentTarget.textContent = next ? "Efeitos: LIG" : "Efeitos: DESL";
         e.currentTarget.classList.toggle("active", next);
         if (next) ThemeAudio.playSfx("click");
       });
@@ -2302,12 +2947,61 @@
       document.getElementById("musicToggleBtn").addEventListener("click", (e) => {
         const theme = document.documentElement.dataset.theme || "discord";
         const next = ThemeAudio.setMusic(!ThemeAudio.getMusic(), theme);
-        e.currentTarget.textContent = next ? "Música: LIGADA" : "Música: DESLIGADA";
+        e.currentTarget.textContent = next ? "Música: LIG" : "Música: DESL";
         e.currentTarget.classList.toggle("active", next);
-        showToast(next ? `Tocando loop musical do tema ${theme}.` : "Música pausada.");
+        showToast(next ? `Tocando música tema: ${theme}.` : "Música parada.");
       });
 
       document.getElementById("volumeSlider").addEventListener("input", (e) => ThemeAudio.setVolume(e.target.value));
+
+      // Analytics Top Controls
+      document.getElementById("toggleManageChartsBtn").addEventListener("click", (e) => {
+        const drawer = document.getElementById("manageChartsDrawer");
+        const open = drawer.classList.toggle("open");
+        e.currentTarget.setAttribute("aria-expanded", String(open));
+        e.currentTarget.classList.toggle("active", open);
+      });
+
+      document.getElementById("showAllChartsBtn").addEventListener("click", () => {
+        CHART_DEFS.forEach((d) => { analyticsPrefs[d.id].visible = true; });
+        saveAnalyticsPrefs();
+        ThemeAudio.playSfx("click");
+        renderAnalyticsCharts(getFilteredRows());
+        showToast("Todos os gráficos visíveis.");
+      });
+
+      document.getElementById("hideAllChartsBtn").addEventListener("click", () => {
+        CHART_DEFS.forEach((d) => { analyticsPrefs[d.id].visible = false; });
+        saveAnalyticsPrefs();
+        ThemeAudio.playSfx("exclude");
+        renderAnalyticsCharts(getFilteredRows());
+        showToast("Todos os gráficos ocultos.");
+      });
+
+      document.getElementById("resetAnalyticsBtn").addEventListener("click", () => {
+        analyticsPrefs = getDefaultAnalyticsPrefs();
+        saveAnalyticsPrefs();
+        ThemeAudio.playSfx("click");
+        renderAnalyticsCharts(getFilteredRows());
+        showToast("Preferências de análise redefinidas.");
+      });
+
+      document.getElementById("analyticsGrid").addEventListener("click", handleAnalyticsClick);
+      document.getElementById("analyticsGrid").addEventListener("change", handleAnalyticsChange);
+      document.getElementById("manageChartsGrid").addEventListener("change", handleAnalyticsChange);
+
+      document.getElementById("chartModalBody").addEventListener("click", handleAnalyticsClick);
+      document.getElementById("chartModalBody").addEventListener("change", handleAnalyticsChange);
+      document.getElementById("closeChartModalBtn").addEventListener("click", () => {
+        focusedChartId = null;
+        document.getElementById("chartModalBackdrop").classList.remove("open");
+      });
+      document.getElementById("chartModalBackdrop").addEventListener("click", (e) => {
+        if (e.target.id === "chartModalBackdrop") {
+          focusedChartId = null;
+          e.currentTarget.classList.remove("open");
+        }
+      });
 
       const filterMap = [
         ["fSearch", "search"], ["fVerdict", "verdict"], ["fSpecies", "species"], ["fForm", "form"],
@@ -2383,128 +3077,7 @@
         renderAll();
       });
 
-      /* Controles de Análises Dinâmicas */
-      document.getElementById("chartGridCols").addEventListener("change", (e) => {
-        state.analytics.gridCols = Number(e.target.value) || 3;
-        persistAnalytics();
-        renderAnalyticsCards();
-      });
-
-      document.getElementById("addChartBtn").addEventListener("click", () => {
-        state.analytics.charts.push({
-          id: `c-${Date.now()}`, title: "Nova Análise", field: "CaughtBall",
-          type: "hbar", metric: "count", sort: "val_desc", topN: 10, excludedGroups: []
-        });
-        persistAnalytics();
-        renderAnalyticsCards();
-        ThemeAudio.playSfx("click");
-      });
-
-      document.getElementById("resetChartsBtn").addEventListener("click", () => {
-        state.analytics.charts = getDefaultCharts();
-        persistAnalytics();
-        renderAnalyticsCards();
-        showToast("Gráficos padrão restaurados.");
-      });
-
-      document.getElementById("clearAllChartExclusionsBtn").addEventListener("click", () => {
-        state.analytics.charts.forEach((c) => { c.excludedGroups = []; });
-        persistAnalytics();
-        renderAnalyticsCards();
-        showToast("Todas as exclusões de gráficos foram removidas.");
-      });
-
-      const chartsGrid = document.getElementById("chartsGrid");
-      chartsGrid.addEventListener("change", (e) => {
-        const prop = e.target.dataset.chProp;
-        const cid = e.target.dataset.cid;
-        if (!prop || !cid) return;
-        const ch = state.analytics.charts.find((c) => c.id === cid);
-        if (!ch) return;
-        ch[prop] = e.target.value;
-        if (prop === "field") ch.excludedGroups = [];
-        persistAnalytics();
-        renderAnalyticsCards();
-      });
-
-      chartsGrid.addEventListener("click", (e) => {
-        const unex = e.target.closest("button[data-unexclude]");
-        if (unex) {
-          const ch = state.analytics.charts.find((c) => c.id === unex.dataset.cid);
-          if (ch) {
-            ch.excludedGroups = ch.excludedGroups.filter((g) => g !== unex.dataset.unexclude);
-            persistAnalytics();
-            renderAnalyticsCards();
-          }
-          return;
-        }
-        const btn = e.target.closest("button[data-ch-act]");
-        if (btn) {
-          const act = btn.dataset.chAct, cid = btn.dataset.cid;
-          const idx = state.analytics.charts.findIndex((c) => c.id === cid);
-          if (idx < 0) return;
-          const ch = state.analytics.charts[idx];
-          if (act === "dup") state.analytics.charts.splice(idx + 1, 0, { ...ch, id: `c-${Date.now()}`, title: `${ch.title} (Cópia)`, excludedGroups: [...ch.excludedGroups] });
-          else if (act === "del") state.analytics.charts.splice(idx, 1);
-          else if (act === "showAll") ch.topN = ch.topN >= 999 ? 10 : 999;
-          else if (act === "clearEx") ch.excludedGroups = [];
-          else if (act === "exclude") {
-            const sel = chartsGrid.querySelector(`select[data-exclude-sel="${cid}"]`);
-            if (sel && sel.value) excludeGroupFromChart(cid, sel.value);
-            return;
-          }
-          persistAnalytics();
-          renderAnalyticsCards();
-          return;
-        }
-        const canvas = e.target.closest("canvas.chart-canvas");
-        if (canvas) {
-          const rect = canvas.getBoundingClientRect();
-          const entry = hitTestChart(canvas.dataset.cid, e.clientX - rect.left, e.clientY - rect.top);
-          if (!entry) return;
-          if (e.shiftKey || e.altKey) {
-            excludeGroupFromChart(canvas.dataset.cid, entry.label);
-            return;
-          }
-          const ch = state.analytics.charts.find((c) => c.id === canvas.dataset.cid);
-          if (ch && ch.field === "Verdict") {
-            const rawKey = VERDICTS.find((v) => formatVerdictLabel(v) === entry.label) || entry.label;
-            state.filters.verdict = state.filters.verdict === rawKey ? "" : rawKey;
-            document.getElementById("fVerdict").value = state.filters.verdict;
-            renderAll();
-          } else if (ch && ch.field === "Species") { state.filters.species = state.filters.species === entry.label ? "" : entry.label; document.getElementById("fSpecies").value = state.filters.species; renderAll(); }
-          else if (ch && ch.field === "CaughtBall") { state.filters.ball = state.filters.ball === entry.label ? "" : entry.label; document.getElementById("fBall").value = state.filters.ball; renderAll(); }
-          else if (ch && ch.field === "SkinType") { state.filters.skinType = state.filters.skinType === entry.label ? "" : entry.label; document.getElementById("fSkinType").value = state.filters.skinType; renderAll(); }
-          ThemeAudio.playSfx("click");
-        }
-      });
-
-      chartsGrid.addEventListener("contextmenu", (e) => {
-        const canvas = e.target.closest("canvas.chart-canvas");
-        if (!canvas) return;
-        const rect = canvas.getBoundingClientRect();
-        const entry = hitTestChart(canvas.dataset.cid, e.clientX - rect.left, e.clientY - rect.top);
-        if (entry) {
-          e.preventDefault();
-          excludeGroupFromChart(canvas.dataset.cid, entry.label);
-        }
-      });
-
-      const tip = document.getElementById("chartTooltip");
-      chartsGrid.addEventListener("mousemove", (e) => {
-        const canvas = e.target.closest("canvas.chart-canvas");
-        if (!canvas) { tip.style.display = "none"; return; }
-        const rect = canvas.getBoundingClientRect();
-        const entry = hitTestChart(canvas.dataset.cid, e.clientX - rect.left, e.clientY - rect.top);
-        if (!entry) { tip.style.display = "none"; return; }
-        tip.innerHTML = `<strong>${entry.label}</strong><br/>Valor: ${entry.value} · Linhas: ${entry.count}<br/><span style="opacity:.75">Clique: filtrar · Shift/Direito: excluir</span>`;
-        tip.style.left = `${e.clientX + 12}px`;
-        tip.style.top = `${e.clientY + 12}px`;
-        tip.style.display = "block";
-      });
-      chartsGrid.addEventListener("mouseleave", () => { tip.style.display = "none"; });
-
-      /* Abas, Colunas e Predefinições */
+      /* Tabs, Columns & Presets */
       document.getElementById("tabSpecimens").addEventListener("click", () => {
         state.activeTab = "specimens";
         document.getElementById("tabSpecimens").classList.add("active");
@@ -2691,15 +3264,15 @@
             } else {
               parsed = parseCsv(raw);
             }
-            if (!parsed.length) { showToast("Nenhuma linha encontrada."); return; }
+            if (!parsed.length) { showToast("Nenhum registro encontrado."); return; }
             const overrides = loadJson(STORAGE_KEY_VERDICTS, {});
             state.dataset = parsed.map((r) => overrides[r.UUID] ? { ...r, Verdict: normalizeVerdict(overrides[r.UUID]) } : r);
             state.isCustomDataset = true;
             state.page = 1;
             populateSelects();
             renderAll();
-            showToast(`${parsed.length} linhas importadas.`);
-          } catch { showToast("Falha ao processar o arquivo."); }
+            showToast(`${parsed.length} registros importados.`);
+          } catch { showToast("Falha ao ler o arquivo."); }
         };
         reader.readAsText(file);
         e.target.value = "";
@@ -2721,13 +3294,10 @@
         state.page = 1;
         populateSelects();
         renderAll();
-        showToast("Exemplo de 60 Pokémon restaurado.");
+        showToast("Redefinido para o exemplo de 60 Pokémon.");
       });
 
-      window.addEventListener("resize", () => {
-        drawAllAnalyticsCharts(getFilteredRows());
-        syncTopScrollbar();
-      });
+      window.addEventListener("resize", () => { syncTopScrollbar(); });
     }
 
     const initialTheme = (() => { try { return localStorage.getItem(STORAGE_KEY_THEME) || "discord"; } catch { return "discord"; } })();
