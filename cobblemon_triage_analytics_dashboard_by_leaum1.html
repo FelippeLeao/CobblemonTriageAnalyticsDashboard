@@ -1009,12 +1009,12 @@
     <section class="panel" aria-label="Listings & Species Summary">
       <div class="panel-header">
         <div class="tabs">
-          <button id="tabSpecimens" class="tab-btn active" type="button">Specimens (58 Fields)</button>
+          <button id="tabSpecimens" class="tab-btn active" type="button">Specimens (59 Fields)</button>
           <button id="tabSummary" class="tab-btn" type="button">Species Summary</button>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <button id="toggleColumnsBtn" type="button">Columns, Visuals &amp; Saved Presets</button>
-          <span class="panel-meta">Click row for 58-field inspector</span>
+          <span class="panel-meta">Click row for 59-field inspector</span>
         </div>
       </div>
 
@@ -1044,7 +1044,7 @@
             <button type="button" class="small" data-col-preset="compact">Compact</button>
             <button type="button" class="small" data-col-preset="analytics">Analytics</button>
             <button type="button" class="small" data-col-preset="scale">Scale &amp; Skin</button>
-            <button type="button" class="small" data-col-preset="all">All 58 Fields</button>
+            <button type="button" class="small" data-col-preset="all">All 59 Fields</button>
           </div>
         </div>
         <div id="orderList" class="order-list"></div>
@@ -1086,7 +1086,7 @@
     </section>
   </div>
 
-  <!-- 58-Field Specimen Inspector Drawer -->
+  <!-- 59-Field Specimen Inspector Drawer -->
   <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Specimen Inspector">
     <div class="drawer">
       <div class="drawer-header">
@@ -1127,7 +1127,7 @@
     const VERDICTS = ["KEEP", "REVIEW", "RELEASE", "Trade / Sell", "Released / Sold / Traded"];
 
     const CSV_COLUMNS = [
-      "Box", "Slot", "UUID", "Species", "Form", "Level", "Gender", "IsUnbreedable",
+      "Box", "Slot", "UUID", "Dex Number", "Species", "Form", "Level", "Gender", "IsUnbreedable",
       "FertilityStatus", "Tradeable", "Ability", "HasHiddenAbility", "IsShiny", "IsAlpha",
       "Original Nature", "Minted Nature", "Size", "SizeUnit", "SizeModifiers",
       "Effective Scale", "Scale Modifier", "Base Scale", "TeraType", "HiddenPowerType",
@@ -1154,20 +1154,20 @@
     ];
 
     const DEFAULT_COLUMN_ORDER = [
-      "Box", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "SkinType",
+      "Box", "Dex Number", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "SkinType",
       "CaughtBall", "HasHiddenAbility", "IsInPasture", "PerfectIvCount",
       "IvTotal", "EvTotal", "Effective Scale", "HeldItem", "Reason"
     ];
 
     const COLUMN_PRESETS = {
       compact: {
-        order: ["Box", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "CaughtBall", "IvTotal"],
-        visible: ["Box", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "CaughtBall", "IvTotal"]
+        order: ["Box", "Dex Number", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "CaughtBall", "IvTotal"],
+        visible: ["Box", "Dex Number", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "CaughtBall", "IvTotal"]
       },
       analytics: { order: DEFAULT_COLUMN_ORDER, visible: DEFAULT_COLUMN_ORDER },
       scale: {
-        order: ["Box", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "HasSkin", "SkinType", "Base Scale", "Scale Modifier", "Effective Scale", "HasDynamaxFactor", "DynamaxFactor", "HasGigantamaxFactor"],
-        visible: ["Box", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "HasSkin", "SkinType", "Base Scale", "Scale Modifier", "Effective Scale", "DynamaxFactor", "HasGigantamaxFactor"]
+        order: ["Box", "Dex Number", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "HasSkin", "SkinType", "Base Scale", "Scale Modifier", "Effective Scale", "HasDynamaxFactor", "DynamaxFactor", "HasGigantamaxFactor"],
+        visible: ["Box", "Dex Number", "Species", "Verdict", "IsShiny", "IsAlpha", "Visuals", "HasSkin", "SkinType", "Base Scale", "Scale Modifier", "Effective Scale", "DynamaxFactor", "HasGigantamaxFactor"]
       },
       all: { order: ["Visuals", ...CSV_COLUMNS], visible: ["Visuals", ...CSV_COLUMNS] }
     };
@@ -1184,7 +1184,7 @@
 
     const STORAGE_KEY_VERDICTS = "cobblemon_triage_verdicts_v6";
     const STORAGE_KEY_PRESETS = "cobblemon_triage_col_presets_v6";
-    const STORAGE_KEY_STATE = "cobblemon_triage_col_state_v6";
+    const STORAGE_KEY_STATE = "cobblemon_triage_col_state_v7";
     const STORAGE_KEY_ANALYTICS = "cobblemon_triage_analytics_v3";
     const STORAGE_KEY_THEME = "cobblemon_triage_theme_v2";
     // const STORAGE_KEY_BANNER = "cobblemon_triage_banner_v2";
@@ -1418,8 +1418,10 @@
       showToast._t = setTimeout(() => el.classList.remove("show"), 2500);
     }
 
-    function getSpeciesSpriteUrl(species, isShiny) {
-      const dex = DEX_NUMBERS[String(species || "").trim()];
+    function getSpeciesSpriteUrl(species, isShiny, dexNumber) {
+      const dex = (dexNumber !== undefined && dexNumber !== null && String(dexNumber).trim() !== "")
+        ? String(dexNumber).trim()
+        : DEX_NUMBERS[String(species || "").trim()];
       if (!dex) return "";
       return isShiny
         ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/${dex}.png`
@@ -1508,6 +1510,7 @@
 
         return {
           Box: String(box), Slot: String(slot), UUID: `cbl-60-${String(i + 1).padStart(3, "0")}`,
+          "Dex Number": String(DEX_NUMBERS[species] || ""),
           Species: species, Form: isAlpha ? "Alpha" : "Standard", Level: String(level), Gender: gender,
           IsUnbreedable: String(isUnbreedable), FertilityStatus: fertility, Tradeable: String(tradeable),
           Ability: hasHa ? "HiddenAbility" : "StandardAbility", HasHiddenAbility: String(hasHa),
@@ -1580,6 +1583,7 @@
         CSV_COLUMNS.forEach((col) => { obj[col] = ""; });
         headers.forEach((h, idx) => { obj[h] = (r[idx] ?? "").trim(); });
         if (!obj.UUID) obj.UUID = `imp-${Math.random().toString(36).slice(2, 9)}`;
+        if (!obj["Dex Number"] && obj.Species && DEX_NUMBERS[obj.Species]) obj["Dex Number"] = String(DEX_NUMBERS[obj.Species]);
         obj.Verdict = normalizeVerdict(obj.Verdict);
         if (!obj.SkinType) obj.SkinType = "none";
         return obj;
@@ -1721,7 +1725,7 @@
         if (state.preset === "GMAX_DMAX" && !toBool(r.HasDynamaxFactor) && !toBool(r.HasGigantamaxFactor)) return false;
         if (state.preset === "SKINNED" && !toBool(r.HasSkin) && (!r.SkinType || r.SkinType === "none")) return false;
         if (q) {
-          const hay = `${r.Species} ${r.UUID} ${r.OriginalTrainer} ${r.Ability} ${r.SkinType} ${r.Verdict} ${r.Reason}`.toLowerCase();
+          const hay = `${r["Dex Number"]} ${r.Species} ${r.UUID} ${r.OriginalTrainer} ${r.Ability} ${r.SkinType} ${r.Verdict} ${r.Reason}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         if (f.verdict && r.Verdict !== f.verdict) return false;
@@ -2179,7 +2183,7 @@
 
       document.getElementById("specimensBody").innerHTML = pageRows.map((r) => {
         const isShiny = toBool(r.IsShiny);
-        const spriteUrl = getSpeciesSpriteUrl(r.Species, isShiny);
+        const spriteUrl = getSpeciesSpriteUrl(r.Species, isShiny, r["Dex Number"]);
         const fallbackUri = renderFallbackSpeciesSvgDataUri(r.Species, isShiny);
         const tags = [
           isShiny ? `<span class="badge cyan">Shiny</span>` : "",
@@ -2229,6 +2233,7 @@
       });
 
       const list = [...groups.entries()].map(([species, g]) => ({
+        dexNumber: g.find((x) => x["Dex Number"])?.["Dex Number"] || DEX_NUMBERS[species] || "",
         species, count: g.length, share: Number(((g.length / total) * 100).toFixed(1)),
         avgIv: Number((g.reduce((s, x) => s + toNum(x.IvTotal), 0) / g.length).toFixed(1)),
         maxIv: Math.max(...g.map((x) => toNum(x.IvTotal))),
@@ -2242,18 +2247,22 @@
         done: g.filter((x) => x.Verdict === "Released / Sold / Traded").length
       }));
 
-      list.sort((a, b) => state.summarySortKey === "species" ? a.species.localeCompare(b.species) * state.summarySortDir : (a[state.summarySortKey] - b[state.summarySortKey]) * state.summarySortDir);
+      list.sort((a, b) => {
+        if (state.summarySortKey === "species") return a.species.localeCompare(b.species) * state.summarySortDir;
+        if (state.summarySortKey === "dexNumber") return (toNum(a.dexNumber, 99999) - toNum(b.dexNumber, 99999)) * state.summarySortDir;
+        return (a[state.summarySortKey] - b[state.summarySortKey]) * state.summarySortDir;
+      });
 
       const cols = [
-        ["species", "Species"], ["count", "Specimens"], ["share", "Share %"],
+        ["dexNumber", "Dex Number"], ["species", "Species"], ["count", "Specimens"], ["share", "Share %"],
         ["avgIv", "Avg IV"], ["maxIv", "Max IV"], ["shiny", "Shiny"], ["alpha", "Alpha"],
         ["pasture", "Pasture"], ["keep", "KEEP"], ["review", "REVIEW"],
         ["release", "RELEASE"], ["trade", "Trade / Sell"], ["done", "Released / Sold / Traded"]
       ];
       document.getElementById("summaryHead").innerHTML = cols.map(([k, l]) => `<th data-sum-col="${k}">${l}${state.summarySortKey === k ? (state.summarySortDir === 1 ? " ▲" : " ▼") : ""}</th>`).join("");
       document.getElementById("summaryBody").innerHTML = list.map((s) => {
-        const img = state.visuals.sprites ? `<img class="species-icon" src="${getSpeciesSpriteUrl(s.species, false) || renderFallbackSpeciesSvgDataUri(s.species, false)}" onerror="this.onerror=null;this.src='${renderFallbackSpeciesSvgDataUri(s.species, false)}';" alt="" />` : "";
-        return `<tr><td><div class="entity-cell">${img}<strong>${s.species}</strong></div></td><td>${s.count}</td><td>${s.share}%</td><td>${s.avgIv}</td><td>${s.maxIv}</td><td>${s.shiny}</td><td>${s.alpha}</td><td>${s.pasture}</td><td>${s.keep}</td><td>${s.review}</td><td>${s.release}</td><td>${s.trade}</td><td>${s.done}</td></tr>`;
+        const img = state.visuals.sprites ? `<img class="species-icon" src="${getSpeciesSpriteUrl(s.species, false, s.dexNumber) || renderFallbackSpeciesSvgDataUri(s.species, false)}" onerror="this.onerror=null;this.src='${renderFallbackSpeciesSvgDataUri(s.species, false)}';" alt="" />` : "";
+        return `<tr><td>${s.dexNumber}</td><td><div class="entity-cell">${img}<strong>${s.species}</strong></div></td><td>${s.count}</td><td>${s.share}%</td><td>${s.avgIv}</td><td>${s.maxIv}</td><td>${s.shiny}</td><td>${s.alpha}</td><td>${s.pasture}</td><td>${s.keep}</td><td>${s.review}</td><td>${s.release}</td><td>${s.trade}</td><td>${s.done}</td></tr>`;
       }).join("");
     }
 
@@ -2265,7 +2274,7 @@
       const fb = renderFallbackSpeciesSvgDataUri(rec.Species, isShiny);
       const icon = document.getElementById("drawerSpeciesIcon");
       icon.onerror = () => { icon.onerror = null; icon.src = fb; };
-      icon.src = getSpeciesSpriteUrl(rec.Species, isShiny) || fb;
+      icon.src = getSpeciesSpriteUrl(rec.Species, isShiny, rec["Dex Number"]) || fb;
       document.getElementById("drawerTitle").textContent = `${rec.Species} (${rec.Form})`;
       document.getElementById("drawerSubtitle").innerHTML = `Box ${rec.Box} · Slot ${rec.Slot} · Lv.${rec.Level} · ${rec.UUID}`;
       document.getElementById("drawerVerdictSelect").value = normalizeVerdict(rec.Verdict);
